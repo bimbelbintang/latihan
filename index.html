@@ -1555,7 +1555,7 @@ const _gt2=gameTick;gameTick=function(dt,t){_gt2(dt,t);
  const p=cur.position,id=THEMES[S.theme].id;
  p.x=clamp(p.x,id==="daki"?-24:-30,30);p.z=clamp(p.z,-34,16);
  if(KEYS["="]||KEYS["+"])CAMZ=clamp(CAMZ-dt*.8,.7,1.7);if(KEYS["-"])CAMZ=clamp(CAMZ+dt*.8,.7,1.7);
- if(G.st==="ask"){
+ if(G.st==="ask"&&(!G.W||G.W.ph==="ask")){
   if(G.rd>0)setT("🧠 Baca soalnya dulu… "+Math.ceil(G.rd)+" dtk");
   else{if(!G.armed&&!G.pads.some(pd=>Math.hypot(p.x-pd.x,p.z-pd.z)<1.6))G.armed=true;
    setT(G.pads.some(pd=>pd.dw>0)?"👆 Tekan jawaban yang benar di layar":G.armed?"👆 Tekan jawaban yang benar di layar":"👆 Tekan jawaban yang benar di layar")}}
@@ -2066,7 +2066,7 @@ function wAnswer(i){const W=G.W,pd=W.pads[i],px=pd.x-W.wx,pz=pd.z-W.wz;
  else{G.fc++;G.lives=Math.max(0,G.lives-1);pd.m.material.color.setHex(0xe74c3c);fbSprite("❌ SALAH",px,5-W.hy,pz,"#c62828");hud();if(G.lives<=0){W.dying=true;W.ph="scene";sfx("bad");flash("#e74c3c");WK[W.id].bad(G.room);if(W.id==="resto")wDie(1600);return}
   sfx("bad");flash("#e74c3c");if(G.fc>=3){W.ph="help";helpCard();return}W.ph="scene";WK[W.id].bad(G.room)}}
 function wDie(ms){const W=G.W;if(!W||!W.dying)return;setTimeout(()=>{if(G.W!==W||!W.dying)return;W.dying=false;W.ph="dead";fail("Jawabanmu belum tepat.","ans")},ms||0)}
-function wNext(){const W=G.W;if(!W)return;wClr();G.rd=0;G.cd=0;W.goal=null;W.armed=false;G.room++;W.armed=false;hud();if(G.room>=QN()){W.ph="fin";setTimeout(()=>{if(G.W&&G.mode==="play")done()},1000);return}W.ph="go";WK[W.id].begin(G.room)}
+function wNext(){const W=G.W;if(!W)return;wClr();G.rd=0;G.cd=0;W.goal=null;W.armed=false;G.room++;W.armed=false;hud();if(G.room>=QN()){W.ph="fin";setTimeout(()=>{if(G.W&&G.mode==="play")done()},1000);return}W.ph="go";W.begin(G.room)}
 function wCol(ox,oz,nx,nz){const W=G.W,r=.7,hit=(x,z)=>{for(const s of W.sol){if(s.r!==undefined){if(Math.hypot(x-s.x,z-s.z)<s.r+r)return true}else if(x>s.x0-r&&x<s.x1+r&&z>s.z0-r&&z<s.z1+r)return true}return false};
  if(!hit(nx,nz))return[nx,nz];if(!hit(nx,oz))return[nx,oz];if(!hit(ox,nz))return[ox,nz];return[ox,oz]}
 function wStep(dt,t){const W=G.W,p=cur.position;let nx=W.wx+p.x,nz=W.wz+p.z;p.x=0;p.z=0;if(W.zc>0)W.zc-=dt;
@@ -2292,7 +2292,7 @@ const MP=[
 
 /* ---------- penyusunan dunia ---------- */
 function mBuild(){
- const N=QN(),lv=G.lvl||0,sol=[],gob=[],coins=[],hearts=[],bush=[],sg=[],cl=[],hl=[];
+ const N=QN(),lv=G.lvl||0,sol=[],gob=[],coins=[],hearts=[],bush=[],sg=[],cl=[],hl=[],pits=[],mv=[],pir=[];
  for(let i=0;i<=N;i++){
   const x0=i*SEGL,qx=x0+QX,s={i,x0,qx,qb:null};sg.push(s);
   if(i>0)sol.push({x:x0+30,y:-64,w:64,h:64,k:"pipe",ex:1});
@@ -2300,22 +2300,14 @@ function mBuild(){
   if(i<N){
    const qb={x:qx-22,y:-174,w:44,h:44,k:"q",used:false,bump:0};s.qb=qb;sol.push(qb);
    [qx-54,qx-86,qx+22,qx+54].forEach(a=>sol.push({x:a,y:-162,w:32,h:32,k:"brick",bump:0}));
-   const px=x0+mRnd(250,380);for(let k=0;k<3;k++)sol.push({x:px+k*32,y:-96,w:32,h:32,k:"brick",bump:0});
-   for(let k=0;k<3;k++)coins.push({x:px+16+k*32,y:-132,ph:Math.random()*6});
-   if(Math.random()<.45)hearts.push({x:px+48,y:-148,ph:Math.random()*6});
    for(let k=0;k<5;k++)coins.push({x:x0+140+k*34,y:-52-Math.sin(Math.PI*k/4)*54,ph:Math.random()*6});
-   {const vr=(i+lv)%4;
-    if(vr===0){for(let k=0;k<4;k++){sol.push({x:x0+700+k*36,y:-96-k*28,w:32,h:32,k:"brick",bump:0});coins.push({x:x0+716+k*36,y:-132-k*28,ph:k})}}
-    else if(vr===1){for(let k=0;k<6;k++)coins.push({x:x0+720+k*30,y:-110,ph:k*.7,mv:34});sol.push({x:x0+880,y:-96,w:32,h:32,k:"brick",bump:0})}
-    else if(vr===2){for(let k=0;k<5;k++)sol.push({x:x0+700+k*32,y:-130,w:32,h:32,k:"brick",bump:0});for(let k=0;k<5;k++)coins.push({x:x0+716+k*32,y:-166,ph:k})}
-    else{for(let k=0;k<2;k++)sol.push({x:x0+700+k*170,y:-100-k*34,w:32,h:32,k:"brick",bump:0});for(let k=0;k<4;k++)coins.push({x:x0+700+k*60,y:-150,ph:k,mv:20});if(lv>0)hearts.push({x:x0+870,y:-170,ph:1})}}
-   const gc=i===0?0:lv===0?(Math.random()<.55?1:0):lv===1?1+(Math.random()<.4?1:0):1+(Math.random()<.7?1:0);
-   for(let g=0;g<gc;g++){const gx=x0+mRnd(300,450);gob.push({x:gx,x1:gx-((i+lv)%4===3?140:70),x2:gx+((i+lv)%4===3?140:70),dir:Math.random()<.5?-1:1,sp:(32+lv*8)*((i+lv)%4>=2?1.45:1),dead:0,gone:0,seg:i,ph:Math.random()*6})}
+   mMods(i,lv,x0,{sol,gob,coins,hearts,pits,mv,pir});
   }else{s.pole=x0+520;s.castle=x0+860}
  }
  for(let x=0;x<N*SEGL*.3+1200;x+=mRnd(150,260))cl.push({x,y:mRnd(40,130),s:mRnd(.8,1.4)});
  for(let x=-200;x<N*SEGL*.5+1400;x+=mRnd(380,520))hl.push({x,w:mRnd(220,320),h:mRnd(80,130),big:Math.random()<.5});
- return{sol,gob,coinsA:coins,hearts,bush,sg,cl,hl}}
+ for(let q=bush.length-1;q>=0;q--)if(pits.some(p=>bush[q].x<p.x1+8&&bush[q].x+bush[q].w>p.x0-8))bush.splice(q,1);
+ return{sol,gob,coinsA:coins,hearts,bush,sg,cl,hl,pits,mv,pir}}
 
 /* ---------- gambar: Mario, Goomba, blok, pipa, dll ---------- */
 function mRR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
@@ -2373,6 +2365,33 @@ function mCastle(c,x,gy){c.fillStyle="#b9602b";c.fillRect(x,gy-130,150,130);c.fi
  c.fillStyle="#9a9a9a";c.fillRect(x+73,gy-190,4,40);c.fillStyle="#e53935";c.beginPath();c.moveTo(x+77,gy-190);c.lineTo(x+101,gy-180);c.lineTo(x+77,gy-170);c.fill()}
 
 /* ---------- dunia: tahapan soal ---------- */
+
+/* ---------- variasi rintangan Mario: jurang, platform bergerak/bertingkat, musuh, piranha, blok tantangan ---------- */
+function mMods(i,lv,x0,o){
+ const{sol,gob,coins,hearts,pits,mv,pir}=o,br=(x,y)=>sol.push({x,y,w:32,h:32,k:"brick",bump:0}),cn=(x,y,m)=>coins.push({x,y,ph:Math.random()*6,mv:m}),
+  T=i===0?["pit","pir"]:["pit","mvpit","tiers","pir","mvpit","tiers"],ty=T[(i+lv*2)%T.length],gap=66+((i+lv)%3)*22+lv*6;let s0,e0;
+ if(ty==="pit"){const a=x0+250;pits.push({x0:a,x1:a+gap});for(let k=0;k<5;k++)cn(a+gap*k/4,-70-Math.sin(Math.PI*k/4)*58);s0=a-30;e0=a+gap+40;
+  if(i>1||lv>0){const b=x0+430+(i%3)*14,g2=60+((i+lv)%2)*30;pits.push({x0:b,x1:b+g2});cn(b+g2/2,-110);e0=b+g2+30}}
+ else if(ty==="mvpit"){const g=206+((i+lv)%3)*10,a=x0+230,vert=(i+lv)%2===1;pits.push({x0:a,x1:a+g});s0=a-30;e0=a+g+40;
+  if(vert)mv.push({mv:1,ax:"y",bx:a+g/2-34,by:-66,amp:40,sp:1.5,ph:0,x:a+g/2-34,y:-66,w:68,h:14,dx:0,dy:0,py:-66});
+  else mv.push({mv:1,ax:"x",bx:a+g/2-34,by:-20,amp:(g-68-22)/2,sp:1.35+lv*.15,ph:0,x:a+g/2-34,y:-20,w:68,h:14,dx:0,dy:0,py:-20});
+  for(let k=0;k<4;k++)cn(a+30+k*(g-60)/3,-150+(k%2)*16);if(lv>0&&(i%2))hearts.push({x:a+g/2,y:-150,ph:1})}
+ else if(ty==="tiers"){const bx=x0+200;for(let t=0;t<3;t++){for(let k=0;k<3;k++){br(bx+t*92+k*32,-96-t*58);cn(bx+t*92+k*32+16,-132-t*58)}}s0=bx-20;e0=bx+3*92+40;if(lv>0)hearts.push({x:bx+2*92+48,y:-250,ph:2})}
+ else{const h1=64+(i%2)*24,h2=88-(i%2)*24,p1=x0+250,p2=p1+170+((i+lv)%3)*20;[[p1,h1,0],[p2,h2,1.7]].forEach(q=>{sol.push({x:q[0],y:-q[1],w:64,h:q[1],k:"pipe",ex:1});pir.push({x:q[0]+32,h:q[1],ph:q[2]})});s0=p1-30;e0=p2+100;cn(p1+110,-100);cn(p1+130,-120)}
+ /* musuh bervariasi di ruang kosong */
+ const fr=[[x0+150,s0-20],[e0+10,x0+545]].filter(r=>r[1]-r[0]>=110),kinds=[[0],[1,0],[2,1],[3,2,1]][Math.min(3,lv+(i>2?1:0))],gc=i===0?1:1+((i+lv)%3===0?1:0)+(lv>1?1:0);
+ for(let g=0;g<gc&&fr.length;g++){const r=fr[g%fr.length],w=r[1]-r[0],c=r[0]+w/2+mRnd(-10,10),rg=Math.min(70,w/2-16),kd=kinds[(i+g+lv)%kinds.length];
+  gob.push({x:c,x1:c-rg,x2:c+rg,dir:g%2?1:-1,sp:(28+lv*8)*(kd===1?1.5:kd===2?1.2:1)*((i+lv)%4>=2?1.3:1),dead:0,gone:0,seg:i,ph:Math.random()*6,kind:kd,oy:kd===3?mRnd(50,78):0,ey:0})}
+ /* blok tantangan: koin / hati */
+ const fb=fr.find(r=>r[1]-r[0]>=110);if(fb){const c=fb[0]+(fb[1]-fb[0])/2-48;[0,1,2].forEach(k=>{if(k===1)br(c+k*32,-118);else sol.push({x:c+k*32,y:-118,w:32,h:32,k:"q",ch:1,rw:(k===2&&(i+lv)%2)?"heart":"coin",used:false,bump:0})})}}
+function mPit(x){for(const p of M.pits)if(x>p.x0+5&&x<p.x1-5)return p;return null}
+function mFall(){if(M.ph!=="go"&&M.ph!=="ask")return;G.lives=Math.max(0,G.lives-1);hud();
+ if(G.lives<=0){M.ph="die";M.dk="haz";M.dm="Jatuh ke jurang!";M.wt=0;M.vx=0;M.vy=0;M.dieJ=0;msfx("die");flash("#e74c3c");setT("");return}
+ msfx("hurt");sfx("bad");flash("#e74c3c");toast("💔 Jatuh ke jurang! Hati berkurang!");M.x=M.sx;M.y=0;M.vx=0;M.vy=0;M.on=true;G.inv=2.5}
+function drawKoopa(c,x,y,t,dead){c.save();c.translate(Math.round(x),Math.round(y));if(dead){c.fillStyle="#2e9d3a";c.fillRect(-11,-13,22,13);c.fillStyle="#fff";c.fillRect(-8,-9,16,3)}else{const b=Math.sin(t*10)>0?1:0;c.fillStyle="#fdd835";c.fillRect(-4,-38,10,9);c.fillStyle="#000";c.fillRect(2,-35,2,2);c.fillRect(-5+b,-6,8,6);c.fillRect(3-b,-6,8,6);c.fillStyle="#fdd835";c.fillRect(-3,-30,8,10);c.fillStyle="#2e9d3a";c.beginPath();c.ellipse(-2,-17,13,13,0,0,7);c.fill();c.fillStyle="#fff";c.fillRect(-9,-18,14,3)}c.restore()}
+function drawSpiny(c,x,y,t,dead){c.save();c.translate(Math.round(x),Math.round(y));c.fillStyle="#d32f2f";c.beginPath();c.ellipse(0,-12,14,12,0,Math.PI,0);c.fill();c.fillRect(-14,-12,28,6);c.fillStyle="#fff";[-9,-3,3,9].forEach(a=>{c.beginPath();c.moveTo(a-4,-18);c.lineTo(a,-30);c.lineTo(a+4,-18);c.fill()});c.fillStyle="#ffcc80";c.fillRect(-12,-6,24,6);const b=Math.sin(t*10)>0?2:0;c.fillStyle="#000";c.fillRect(-9+b,-2,7,2);c.fillRect(3-b,-2,7,2);c.restore()}
+function drawPiranha(c,x,gt,k){const h=34*k;c.save();c.beginPath();c.rect(x-20,gt-60,40,60);c.clip();c.fillStyle="#2e9d3a";c.fillRect(x-3,gt-h+14,6,h);c.fillStyle="#e53935";c.beginPath();c.arc(x,gt-h+8,15,0,7);c.fill();c.fillStyle="#fff";[[-7,-4],[6,-6],[0,6]].forEach(a=>{c.beginPath();c.arc(x+a[0],gt-h+8+a[1],3,0,7);c.fill()});c.fillStyle="#222";c.fillRect(x-9,gt-h+8,18,3);c.restore()}
+function drawMvp(c,x,y,w,h){c.fillStyle="#6d4c41";c.fillRect(x,y,w,h);c.fillStyle="#a1887f";c.fillRect(x,y,w,4);c.fillStyle="#3e2723";for(let a=6;a<w;a+=14)c.fillRect(x+a,y+6,6,3)}
 function mQ(){return G.q&&G.q.o?G.q.o.length:3}
 function setPipes(){
  M.sol=M.sol.filter(s=>s.opt===undefined);M.pipes=[];
@@ -2383,11 +2402,11 @@ function setPipes(){
  if(M.hide===false&&M.pipes.some(p=>Math.abs(p.cx-M.x)<70))M.x=sg.qx-30}
 function qHtml(){return "❓ "+G.q.t+(G.q.ill?ILLR(G.q.ill,56):"")}
 function mAsk(){G.q=nextQ();G.fc=0;M.ph="qwait";
- const show=()=>{$("#hq").innerHTML=qHtml();setPipes();M.ph="ask";M.fz=1.4;M.armed=false;M.hintAsk=false;M.qShown=true;sfx("ding");setT("👀 Baca soalnya dulu… lalu tekan jawabannya")};
+ const show=()=>{$("#hq").innerHTML=qHtml();setPipes();M.ph="ask";M.fz=1.4;M.armed=false;M.hintAsk=false;M.qShown=true;sfx("ding");setT("👀 Baca soalnya dulu… lalu lompat & berdiri di pipa jawaban")};
  if(G.q.ill)openDg(G.q,show);else show()}
 function mRetry(m){reopts(G.q);const sg=M.sg[G.room];M.pipes.forEach((p,i)=>{p.flash=0;p.dw=0;p.born=M.t-1});
  M.x=sg.qx+60;M.y=0;M.vx=0;M.vy=0;M.on=true;M.hide=false;M.ph="ask";M.fz=.9;M.armed=false;M.dwell=0;M.hintAsk=true;M.emo=null;G.inv=2;M.wg=null;
- $("#hq").innerHTML=qHtml();setT(m||"Coba lagi! Tekan jawaban yang benar di layar 👇")}
+ $("#hq").innerHTML=qHtml();setT(m||"Coba lagi! Berdiri di pipa jawaban yang benar 👇")}
 function mRespawn(){const sg=M.sg[G.room];M.wg=null;M.gob.forEach(g=>{if(g.seg===sg.i&&!g.dead)g.gone=1});M.x=sg.x0+(sg.i>0?120:110);M.y=0;M.vx=0;M.vy=0;M.on=true;M.hide=false;M.ph="go";M.fz=.5;G.inv=2.5;M.emo=null}
 function mAnswer(i){const p=M.pipes[i];M.vx=0;M.vy=0;M.x=p.cx;M.y=p.y;M.dwell=0;M.emo=null;
  if(i===G.q.ci){G.score+=10;G.fc=0;sfx("ok");msfx("pipe");flash("#2ecc71");hud();M.ph="enter";M.wt=0;M.pi=i;mTxt(p.cx,p.y-128,"+10 ✅","#2e7d32");$("#hq").textContent="";setT("✅ Benar! Masuk pipa ➡️")}
@@ -2417,6 +2436,7 @@ function mPhys(dt,I,free){
  const hw=12;M.duck=free&&M.on&&I.dn&&M.ph!=="enter";const mh=M.duck?30:44,mx=free?I.mx:0,maxV=M.duck?70:190;
  if(mx){M.vx+=mx*(M.on?1500:1100)*dt;if(M.vx>maxV)M.vx=maxV;if(M.vx<-maxV)M.vx=-maxV;M.face=mx>0?1:-1}
  else{const f=(M.on?1500:260)*dt;M.vx=Math.abs(M.vx)<=f?0:M.vx-Math.sign(M.vx)*f}
+ if(M.stand&&M.stand.mv&&M.on){M.x+=M.stand.dx;M.y+=M.stand.dy}
  M.coy=M.on?.09:M.coy-dt;M.jb=(free&&I.jp)?.12:M.jb-dt;if(M.jq>0)M.jq-=dt;
  if(free&&M.jb>0&&M.coy>0&&!M.duck){M.vy=-660;M.on=false;M.coy=0;M.jb=0;M.jumping=true;M.emo=null;msfx("jump")}
  M.vy=Math.min(900,M.vy+1700*dt);M.px=M.x;M.py=M.y;
@@ -2424,37 +2444,43 @@ function mPhys(dt,I,free){
  for(const s of M.sol){if(Math.abs(s.x+s.w/2-M.x)>90)continue;if(ov(M.x-hw,M.y-mh,M.x+hw,M.y,s.x,s.y,s.x+s.w,s.y+s.h)){if(M.vx>0||(M.vx===0&&M.x<s.x+s.w/2))M.x=s.x-hw;else M.x=s.x+s.w+hw;M.vx=0}}
  if(M.x<M.minX){M.x=M.minX;M.vx=0}if(M.x>M.maxX){M.x=M.maxX;M.vx=0}
  M.y+=M.vy*dt;M.on=false;M.stand=null;
- if(M.y>=0){M.y=0;M.vy=0;M.on=true;M.jumping=false}
+ if(M.y>=0&&!mPit(M.x)){M.y=0;M.vy=0;M.on=true;M.jumping=false}
+ for(const s of M.mv){if(M.vy>=0&&M.x+hw>s.x&&M.x-hw<s.x+s.w&&M.y>=s.y&&M.py<=s.py+6){M.y=s.y;M.vy=0;M.on=true;M.stand=s;M.jumping=false}}
  for(const s of M.sol){if(Math.abs(s.x+s.w/2-M.x)>90)continue;if(ov(M.x-hw,M.y-mh,M.x+hw,M.y,s.x,s.y,s.x+s.w,s.y+s.h)){
    if(M.vy>=0&&M.py<=s.y+2){M.y=s.y;M.vy=0;M.on=true;M.stand=s;M.jumping=false}
    else if(M.vy<0){M.y=s.y+s.h+mh;M.vy=0;M.jumping=false;mBump(s)}}}
 }
-function mBump(s){if(s.k==="q"&&!s.used&&M.ph==="go"&&!M.final){s.used=true;s.bump=.28;M.ph="bump";M.wt=.55;M.vx=0;M.vy=0;M.emo=null;mCoinPop(s.x+s.w/2,s.y-6);msfx("block");sfx("coin")}
+function mBump(s){if(s.ch){if(!s.used){s.used=true;s.bump=.28;if(s.rw==="heart"&&G.lives<MAXHEART){M.hearts.push({x:s.x+16,y:s.y-34,ph:0});msfx("block")}else{M.coins+=3;mCoinPop(s.x+16,s.y-6);msfx("coin");hud()}}else{s.bump=.15;msfx("tick")}return}
+ if(s.k==="q"&&!s.used&&M.ph==="go"&&!M.final){s.used=true;s.bump=.28;M.ph="bump";M.wt=.55;M.vx=0;M.vy=0;M.emo=null;mCoinPop(s.x+s.w/2,s.y-6);msfx("block");sfx("coin")}
  else if(s.k==="brick"||s.k==="q"){s.bump=.15;msfx("tick")}}
 
 function mUpdate(dt){
  M.t+=dt;if(G.inv>0)G.inv-=dt;if(M.fz>0)M.fz-=dt;
  M.sol.forEach(s=>{if(s.bump>0)s.bump-=dt});
- M.gob.forEach(g=>{if(g.gone)return;if(g.dead>0){g.dead-=dt;if(g.dead<=0)g.gone=1;return}if(g.hit)return;g.x+=g.dir*g.sp*dt;if(g.x<g.x1){g.x=g.x1;g.dir=1}if(g.x>g.x2){g.x=g.x2;g.dir=-1}});
+ M.mv.forEach(s=>{const ox=s.x,oy=s.y;if(s.ax==="x")s.x=s.bx+Math.sin(M.t*s.sp+s.ph)*s.amp;else s.y=s.by+Math.sin(M.t*s.sp+s.ph)*s.amp;s.dx=s.x-ox;s.dy=s.y-oy;s.py=oy});
+ M.pir.forEach(p=>{p.k=Math.max(0,Math.sin((M.t+p.ph)*1.6))});
+ M.gob.forEach(g=>{if(g.gone)return;if(g.dead>0){g.dead-=dt;if(g.dead<=0)g.gone=1;return}if(g.hit)return;g.ey=g.oy?-g.oy+Math.sin(M.t*2+g.ph)*22:0;g.x+=g.dir*g.sp*dt;if(g.x<g.x1){g.x=g.x1;g.dir=1}if(g.x>g.x2){g.x=g.x2;g.dir=-1}});
  if(M.emo){M.emo.t+=dt;if(M.emo.t>M.emo.e)M.emo=null}
  if(!emj.hidden&&(M.t>M.emjT||Math.abs(M.vx)>40))emj.hidden=true;
  const ph=M.ph,I=inp();
  if(ph==="go"||ph==="ask"){
   const free=M.fz<=0&&!(ph==="go"&&M.t<.5);mPhys(dt,I,free);
+  if(M.y>70)mFall();else if(M.on&&M.y===0&&!M.stand&&!M.pits.some(p=>M.x>p.x0-40&&M.x<p.x1+40))M.sx=M.x;
   if(M.emo&&(Math.abs(M.vx)>20||!M.on))M.emo=null;
   /* Goomba */
   const mh=M.duck?30:44;
   for(const g of M.gob){if(g.gone||g.dead>0||Math.abs(g.x-M.x)>34)continue;
-   if(M.y>-26&&M.y-mh<0&&Math.abs(g.x-M.x)<25){if(M.vy>40&&M.py<=-14){g.dead=.5;M.vy=-430;M.on=false;msfx("stomp");mTxt(g.x,-40,"💥","#e65100")}else mHurt("Ditabrak Goomba!")}}
+   const ey=g.ey||0;if(M.y>ey-26&&M.y-mh<ey&&Math.abs(g.x-M.x)<25){if(g.kind!==2&&M.vy>40&&M.py<=ey-14){g.dead=.5;M.vy=-430;M.on=false;msfx("stomp");mTxt(g.x,-40,"💥","#e65100")}else mHurt(g.kind===2?"Terkena duri!":"Ditabrak musuh!")}}
+  for(const p of M.pir){if(p.k>.25&&Math.abs(M.x-p.x)<20&&M.y>-p.h-p.k*34&&M.y-mh<-p.h){mHurt("Digigit piranha!");break}}
   /* koin & hati */
   M.coinsA=M.coinsA.filter(k=>{if(Math.hypot(k.x-M.x,k.y+(k.mv?Math.sin(M.t*2.2+k.ph)*k.mv:0)-(M.y-22))<26){M.coins++;msfx("coin");hud();mBurst(k.x,k.y,3,["#ffd700","#fff3a0"]);return false}return true});
   M.hearts=M.hearts.filter(h=>{if(G.lives<MAXHEART&&Math.hypot(h.x-M.x,h.y-(M.y-22))<28){G.lives++;hud();msfx("up");sfx("life");flash("#ff4081");toast("❤️ +1 hati!");return false}return true});
   if(ph==="ask"){
-   if(M.fz<=0&&!M.hintAsk){M.hintAsk=true;setT("Tekan jawaban yang benar di layar 👇")}
+   if(M.fz<=0&&!M.hintAsk){M.hintAsk=true;setT("🧍 Berdiri di atas pipa jawaban yang benar 👇")}
    const onP=M.on&&M.stand&&M.stand.opt!==undefined&&Math.abs(M.x-M.stand.cx)<24;
    if(M.fz<=0&&!onP)M.armed=true;
    M.pipes.forEach(p=>{p.dw=0});
-   if(false&&onP&&M.armed&&M.fz<=0){M.dwell+=dt*(I.dn?3:1);M.stand.dw=M.dwell;if(M.dwell>=.55)mAnswer(M.stand.opt)}else M.dwell=0}
+   if(onP&&M.armed&&M.fz<=0){M.dwell+=dt*(I.dn?3:1);M.stand.dw=M.dwell;if(M.dwell>=.55)mAnswer(M.stand.opt)}else M.dwell=0}
   if(M.final&&ph==="go"){const sg=M.sg[M.sg.length-1];if(M.x+12>sg.pole-3&&M.y>-250){M.ph="flag";M.wt=0;M.fy0=Math.min(0,M.y);M.x=sg.pole-14;M.vx=0;M.vy=0;M.face=1;M.emo=null;msfx("flag");sfx("fan");$("#hq").textContent="🚩 Hebat!";setT("")}}
  }
  else if(ph==="bump"){mPhys(dt,I,false);M.wt-=dt;if(M.wt<=0)mAsk()}
@@ -2463,7 +2489,7 @@ function mUpdate(dt){
   if(M.wt>=.55){M.ph="die";M.dk="ans";M.dm="";M.wt=0;M.dieJ=0;msfx("die");M.vx=0;M.vy=0}}
  else if(ph==="die"){M.wt+=dt;if(M.wg)M.wg.t+=dt;if(M.wt>.4){if(!M.dieJ){M.dieJ=1;M.vy=-540}M.vy+=1500*dt;M.y+=M.vy*dt}if(M.wt>1.8)mDeadResolve()}
  else if(ph==="warp"){M.wt+=dt;const sg=M.sg[Math.min(G.room,M.sg.length-1)];if(M.wt>1.05&&Math.abs(M.cam-(sg.x0+62-M.vw*.32))<14){M.ph="emerge";M.wt=0;M.x=sg.x0+62;M.y=-64+52;M.hide=false;msfx("pipe")}}
- else if(ph==="emerge"){M.wt+=dt;const k=Math.min(1,M.wt/.55);M.y=-64+52*(1-k);M.face=1;if(M.wt>=.55){M.y=-64;M.vy=-380;M.vx=130;M.on=false;M.ph="go";M.fz=0;G.inv=1;msfx("jump");const sg=M.sg[Math.min(G.room,M.sg.length-1)];setT(M.final?"🚩 Lari ke tiang bendera!":"Lompat & sundul blok ❓ untuk soal berikutnya")}}
+ else if(ph==="emerge"){M.wt+=dt;const k=Math.min(1,M.wt/.55);M.y=-64+52*(1-k);M.face=1;if(M.wt>=.55){M.y=-64;M.vy=-380;M.vx=130;M.on=false;M.ph="go";M.fz=0;G.inv=1;msfx("jump");const sg=M.sg[Math.min(G.room,M.sg.length-1)];setT(M.final?"🚩 Lari ke tiang bendera!":"Lompat & sundul blok ❓ untuk soal berikutnya (awas jurang & musuh!)")}}
  else if(ph==="flag"){M.wt+=dt;const sg=M.sg[M.sg.length-1],k=Math.min(1,M.wt/1.2);M.y=M.fy0*(1-k);M.fk=k;if(M.wt>=1.5){M.x=sg.pole+18;M.y=0;M.face=1;M.ph="walk";M.wt=0}}
  else if(ph==="walk"){M.wt+=dt;const sg=M.sg[M.sg.length-1];if(M.wt>.3){M.x+=110*dt;M.vx=110}if(M.x>=sg.castle+75){M.ph="cin";M.wt=0;M.vx=0}}
  else if(ph==="cin"){M.wt+=dt;if(M.wt>.6){M.ph="end";M.hide=true;M.ft=0;if(G.st==="mario")done()}}
@@ -2489,6 +2515,7 @@ function mDraw(){const c=cx,s=M.s,vw=M.vw,vh=M.vh,GY=vh-GH,cam=M.cam,t=M.t,P=MP[
  M.cl.forEach(k=>{const x=k.x-cam*.3;if(x>vw+60||x<-80)return;mCloud(c,x,k.y,k.s,P.cloud)});
  /* tanah */
  c.save();c.translate(-((cam%64)+64)%64,GY);if(!gpat)gpat=mGp();c.fillStyle=gpat;c.fillRect(0,0,vw+130,GH+4);c.restore();
+ M.pits.forEach(p=>{const x=p.x0-cam,w=p.x1-p.x0;if(x>vw+20||x+w<-20)return;c.fillStyle="#150b2a";c.fillRect(x,GY,w,GH+4);c.fillStyle="#ff6a1f";for(let a=0;a<w;a+=8)c.fillRect(x+a,GY+GH-12+Math.sin(t*4+a*.4)*3,8,14);c.fillStyle="#2a1a4a";c.fillRect(x,GY,3,GH);c.fillRect(x+w-3,GY,3,GH)});
  M.bush.forEach(b=>{const x=b.x-cam;if(x>vw+20||x+b.w<-20)return;mBush(c,x,b.w,GY+1,P.bush)});
  const L=M.sg[M.sg.length-1];
  { /* tiang bendera + kastil */
@@ -2498,9 +2525,11 @@ function mDraw(){const c=cx,s=M.s,vw=M.vw,vh=M.vh,GY=vh-GH,cam=M.cam,t=M.t,P=MP[
    const fy=GY-236+(M.fk||0)*196;c.fillStyle="#fff";c.beginPath();c.moveTo(px-3,fy);c.lineTo(px-44,fy+16);c.lineTo(px-3,fy+32);c.fill();c.fillStyle="#e52521";c.beginPath();c.arc(px-20,fy+16,6,0,7);c.fill()}}
  /* blok & bata */
  M.sol.forEach(q=>{if(q.opt!==undefined||q.ex)return;const x=q.x-cam;if(x>vw+60||x+q.w<-60)return;if(q.k==="q")drawQ(c,x,GY+q.y,q.w,q.h,q.used,q.bump,t);else drawBrick(c,x,GY+q.y,q.w,q.h,q.bump)});
+ M.mv.forEach(q=>{const x=q.x-cam;if(x>vw+60||x+q.w<-60)return;drawMvp(c,x,GY+q.y,q.w,q.h)});
  M.sg.forEach(g=>{if(g.qb&&!g.qb.used&&g.i===G.room&&M.ph==="go"){const x=g.qb.x+22-cam,b=Math.sin(t*5)*5;c.fillStyle="#fff";c.strokeStyle="#23264a";c.lineWidth=2;c.beginPath();c.moveTo(x,GY-186+b);c.lineTo(x-9,GY-202+b);c.lineTo(x+9,GY-202+b);c.closePath();c.fill();c.stroke()}});
  /* musuh, koin, hati */
- M.gob.forEach(g=>{if(g.gone)return;const x=g.x-cam;if(x>vw+40||x<-40)return;drawGoomba(c,x,GY,t+g.ph,g.dead>0)});
+ M.gob.forEach(g=>{if(g.gone)return;const x=g.x-cam;if(x>vw+40||x<-40)return;{const k=g.kind||0;if(k===1)drawKoopa(c,x,GY,t+g.ph,g.dead>0);else if(k===2)drawSpiny(c,x,GY,t+g.ph,g.dead>0);else{drawGoomba(c,x,GY+(g.ey||0),t+g.ph,g.dead>0);if(k===3&&!(g.dead>0)){c.fillStyle="#fff";const fl=Math.sin(t*14)*5;c.fillRect(x-20,GY+g.ey-26+fl,10,5);c.fillRect(x+10,GY+g.ey-26-fl,10,5)}}}});
+ M.pir.forEach(p=>{const x=p.x-cam;if(x>vw+40||x<-40)return;drawPiranha(c,x,GY-p.h,p.k)});
  if(M.wg){const p=M.pipes[M.pi];if(p){const k=Math.min(1,M.wg.t/.35);drawGoomba(c,p.cx+18-cam,GY+p.y+(1-k)*34,t,false,true)}}
  M.coinsA.forEach(k=>{const x=k.x-cam;if(x>vw+20||x<-20)return;mCoin(c,x,GY+k.y+(k.mv?Math.sin(t*2.2+k.ph)*k.mv:0),t,k.ph)});
  M.hearts.forEach(h=>{const x=h.x-cam;if(x>vw+20||x<-20)return;mHeart(c,x,GY+h.y,t,h.ph)});
@@ -2516,7 +2545,7 @@ function mDraw(){const c=cx,s=M.s,vw=M.vw,vh=M.vh,GY=vh-GH,cam=M.cam,t=M.t,P=MP[
  c.globalAlpha=1;
  /* pipa & label jawaban (di depan Mario agar tampak masuk pipa) */
  M.sol.forEach(q=>{if(q.k!=="pipe")return;const x=q.cx!==undefined?q.cx:q.x+32;if(x-cam>vw+80||x-cam<-80)return;
-  if(q.ex)drawPipe(c,x-cam,GY-64,GY,1,null,0);
+  if(q.ex)drawPipe(c,x-cam,GY-(q.h||64),GY,1,null,0);
   else{const k=Math.min(1,(M.t-q.born)/.5);drawPipe(c,x-cam,GY+q.y,GY,k,q.flash||(q.dw>0?"#f2d64b":null),q.dw||0)}});
  M.pipes.forEach(p=>{const k=Math.min(1,(M.t-p.born)/.5);if(k<1)return;mLabel(c,G.q.o[p.opt],p.cx-cam,GY+p.y-54,PIPEC[p.opt%4],p.pw)});
  /* partikel */
@@ -2552,7 +2581,7 @@ function mStart(i){
  G.lives=1;G.inv=0;G.cd=0;G.fc=0;G.rec=null;G.aw=null;G.pads=[];G.q=null;G.st="mario";
  if(renderer&&!renderer._mp){const o=renderer.render.bind(renderer);renderer.render=function(a,b){if(G.M)return;return o(a,b)};renderer._mp=1}
  const W=mBuild();
- M=G.M={...W,t:0,x:W.sg[0].x0+110,y:0,vx:0,vy:0,face:1,on:true,ph:"go",fz:0,wt:0,coins:0,pt:[],pipes:[],cam:-60,vw:640,vh:360,s:1,hide:false,minX:W.sg[0].x0+8,maxX:W.sg[0].x0+SEGL-24,
+ M=G.M={...W,t:0,x:W.sg[0].x0+110,sx:W.sg[0].x0+110,y:0,vx:0,vy:0,face:1,on:true,ph:"go",fz:0,wt:0,coins:0,pt:[],pipes:[],cam:-60,vw:640,vh:360,s:1,hide:false,minX:W.sg[0].x0+8,maxX:W.sg[0].x0+SEGL-24,
   coy:0,jb:0,jq:0,jprev:false,jumping:false,final:false,emo:null,emjT:0,armed:false,dwell:0,stars:Array.from({length:50},()=>({x:Math.random(),y:Math.random(),s:Math.random()<.2?3:2}))};
  mSize();M.cam=M.x-M.vw*.32;
  cv.style.display="block";cv.style.animation="none";void cv.offsetWidth;cv.style.animation="mfade .45s";bt.hidden=false;$("#hk").style.display="none";
@@ -2575,7 +2604,7 @@ const _rl=resumeLife;
 resumeLife=function(){if(!G.M)return _rl();G.lives=1;backToPlay();G.st="mario";hud();if(M.qShown&&G.failKind==="ans")mRetry("❤️ Hati baru! Lanjut soal tadi 👇");else if(M.qShown)mRetry("❤️ Hati baru! Lanjut soal tadi 👇");else mRespawn()};
 const _sk=skipTopic;
 skipTopic=function(){if(!G.M)return _sk();backToPlay();G.st="mario";G.lives=Math.max(1,G.lives);hud();G.q=nextQ();G.fc=0;const sg=M.sg[G.room];setPipes();M.pipes.forEach(p=>p.born=M.t-1);
- M.x=sg.qx+60;M.y=0;M.vx=0;M.vy=0;M.on=true;M.hide=false;M.ph="ask";M.fz=1.2;M.armed=false;M.dwell=0;M.hintAsk=false;M.wg=null;G.inv=2;$("#hq").innerHTML=qHtml();sfx("ding");setT("👀 Soal baru! Baca dulu, lalu tekan jawabannya")};
+ M.x=sg.qx+60;M.y=0;M.vx=0;M.vy=0;M.on=true;M.hide=false;M.ph="ask";M.fz=1.2;M.armed=false;M.dwell=0;M.hintAsk=false;M.wg=null;G.inv=2;$("#hq").innerHTML=qHtml();sfx("ding");setT("👀 Soal baru! Baca dulu, lalu berdiri di pipa jawaban")};
 
 /* ---------- ketuk Mario: ekspresi/gerakan emoji ---------- */
 const ctlEl=$("#ctl");
@@ -2603,7 +2632,7 @@ gp.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!b)r
 ["pointerup","pointercancel","lostpointercapture"].forEach(n=>gp.addEventListener(n,e=>{const b=e.target.closest("button");if(b)setB(b,0)}));
 const aq=document.createElement("div");aq.id="aq";aq.hidden=true;document.body.appendChild(aq);let sig="";
 function qMode(){if(!G.on||G.paused||G.dg||!G.q||!G.q.o||G.mode!=="play")return null;
- if(G.M)return window.__M&&__M.ph()==="ask"?"m":null;
+ if(G.M)return null; /* Mario: jawab dengan menginjak pipa, tanpa tombol klik */
  if(G.W)return G.W.ph==="ask"?"w":null;
  if(G.drive)return G.st==="ask"&&D.st==="ask"?"c":null;
  return G.st==="ask"?"p":null}
@@ -2611,7 +2640,7 @@ aq.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||aq.hid
  aq.hidden=true;sig="";
  if(m==="m")__M.ans(i);else if(m==="w")wAnswer(i);else if(m==="c")cityAnswer(i);else answer(i);
  G.rd=0;if(G.drive)D.rd=0});
-const COLS3=["#ffccbc","#bbdefb","#e1bee7"];
+const COLS3=["#ffccbc","#bbdefb","#e1bee7"];let wdc=0;
 setInterval(()=>{
  const m=qMode(),ctl=$("#ctl");
  gp.hidden=!(G.on&&!G.M&&G.mode==="play"&&!G.paused&&!G.dg&&ctl&&!ctl.hidden&&!m);if(gp.hidden)clr();
@@ -2619,6 +2648,7 @@ setInterval(()=>{
  if(W&&G.on&&!G.paused&&!G.dg&&!G.rec&&G.mode==="play"&&W.ph==="go"&&W.goal&&W.goal.cb&&W.goal.r>0){
   if(G.rd>0)G.rd=Math.max(0,G.rd-.12);
   const gl=W.goal;if(Math.hypot(gl.x-W.wx,gl.z-W.wz)<gl.r*1.1){W.goal=null;$("#nv").style.display="none";G.rd=0;gl.cb()}}
+ const Wd=G.W;if(Wd&&G.on&&!G.paused&&!G.dg&&!G.rec&&!G.aw&&G.mode==="play"&&Wd.ph==="go"&&!Wd.goal&&!Wd.sc&&G.room<QN()){if(++wdc>10){wdc=0;try{Wd.begin(G.room)}catch(e){}}}else wdc=0; /* pengaman: pemicu pos/target berikutnya selalu aktif lagi */
  if(!m){aq.hidden=true;sig="";return}
  if(m==="m")__M.hold();else if(m==="c")D.rd=Math.max(D.rd||0,1);else{G.rd=Math.max(G.rd,1);G.inv=Math.max(G.inv,.5)}
  const o=G.q.o,sg=m+"|"+G.q.t+"|"+o.join("|");
