@@ -69,6 +69,13 @@ input{-webkit-user-select:text!important;user-select:text!important}
 #aq{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 54px);z-index:6;display:flex;gap:6px;width:min(96vw,520px)}
 #aq .b{flex:1;font-size:14px;padding:10px 4px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .av{padding:3px!important;line-height:0}.lv1{width:100%;display:flex;justify-content:flex-start;gap:6px;margin-top:5px;padding:7px 10px}
+#aq{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;flex-wrap:wrap;justify-content:center;gap:8px!important}
+#aq .b{flex:1 1 30%!important;white-space:normal!important;overflow:visible!important;font-size:clamp(15px,4vw,20px)!important;padding:14px 8px!important;min-height:52px;border:3px solid #23264a}
+#gp{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px calc(env(safe-area-inset-bottom,0px) + 14px);pointer-events:none}
+#gp button{pointer-events:auto;touch-action:none;border-radius:50%;border:3px solid #fff9;background:#0008;color:#fff;font-weight:700;padding:0;line-height:1}
+#gp button.on{background:#ffb400cc}#gl{display:flex;flex-direction:column;gap:12px}#gl button{width:72px;height:72px;font-size:28px}#gl small{display:block;font-size:9px;margin-top:2px}
+#gr{display:grid;grid-template-areas:". u ." "l . r" ". d .";grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);gap:4px}#gr button{width:58px;height:58px;font-size:22px;border-radius:14px}
+#ap{bottom:calc(env(safe-area-inset-bottom,0px) + 170px)!important}#fc{bottom:calc(env(safe-area-inset-bottom,0px) + 200px)!important}
 </style>
 </head>
 <body>
@@ -308,7 +315,7 @@ $("#hx").onclick=()=>leave();
 addEventListener("keydown",e=>{KEYS[e.key.toLowerCase()]=1;if(e.key===" "&&G.on)e.preventDefault()});
 addEventListener("keyup",e=>KEYS[e.key.toLowerCase()]=0);
 const ctl=$("#ctl"),jr=$("#jr"),jk=$("#jk"),jm=$("#jm"),jc=$("#jc"),pos=(el,x,y)=>{el.style.left=x+"px";el.style.top=y+"px"};
-ctl.addEventListener("pointerdown",e=>{const left=e.pointerType!=="mouse"&&e.clientX<innerWidth/2;P[e.pointerId]={m:left,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};ctl.setPointerCapture(e.pointerId);
+ctl.addEventListener("pointerdown",e=>{const left=false;P[e.pointerId]={m:left,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};ctl.setPointerCapture(e.pointerId);
  if(left){[jr,jk,jm,jc].forEach(el=>el.style.display="block");pos(jr,e.clientX,e.clientY);pos(jk,e.clientX,e.clientY);pos(jm,e.clientX,e.clientY-80);pos(jc,e.clientX,e.clientY+80);jk.style.transform=""}});
 ctl.addEventListener("pointermove",e=>{const p=P[e.pointerId];if(!p)return;
  if(p.m){const dx=e.clientX-p.sx,dy=e.clientY-p.sy,l=Math.hypot(dx,dy),k=l>48?48/l:1;JS.ix=dx*k/48;JS.iy=-dy*k/48;JS.jump=dy<-80;JS.crawl=dy>80;if(JS.crawl)JS.iy=.6;jk.style.transform="translate("+dx*k+"px,"+dy*k+"px)"}
@@ -434,7 +441,7 @@ function buildRoom(){clearRoom();const T=THEMES[S.theme],id=T.id,B=T.blocks,g=ne
 function boom(n,x,y,z){for(let i=0;i<n;i++){const m=new THREE.Mesh(CFG,CFM[i%8]);m.position.set(x,y,z);m.v=new THREE.Vector3((Math.random()-.5)*9,6+Math.random()*7,(Math.random()-.5)*9);scene.add(m);G.cf.push(m)}}
 function detach(){if(G.car){G.car.remove(cur);G.car=null;stage.add(cur);cur.scale.set(1,1,1);cur.position.set(0,0,0);cur.rotation.set(0,0,0)}}
 function uiPlay(){$("#pz").hidden=true;$("#card").hidden=true;$("#top").style.display="none";$("#hud").hidden=false;$("#ctl").hidden=false;pedestal.visible=false;blocks.forEach(b=>b.visible=false);camera.fov=74;camera.far=220;camera.clearViewOffset();camera.updateProjectionMatrix();CAM.yaw=0;CAM.pit=.45}
-function hint(m){const h=$("#hint");h.textContent=m||(("ontouchstart" in window)?"☝️ Kiri: gerak tanpa lepas jari (⤒ atas = lompat, ⤓ bawah = tiarap) · Kanan: geser = putar kamera 360°":"WASD/panah gerak · Spasi lompat · C/Shift tiarap · seret mouse/Q-E = kamera");h.style.opacity=1;setTimeout(()=>h.style.opacity=0,7000)}
+function hint(m){const h=$("#hint");h.textContent=m||(("ontouchstart" in window)?"☝️ Kanan: ▲▼◀▶ gerak (▼ = mundur) · Kiri: ⬆ lompat, ⬇ tiarap · Geser layar = putar kamera 360°":"W/↑ maju · S/↓ mundur · A/D kiri-kanan · Spasi lompat · C/Shift tiarap · seret mouse/Q-E = kamera");h.style.opacity=1;setTimeout(()=>h.style.opacity=0,7000)}
 function startLevel(i){detach();G.lvl=i;G.on=true;G.drive=false;G.mode="play";G.score=0;G.room=0;G.dirty=false;G.ttl="";G.bag=0;uiPlay();const id=THEMES[S.theme].id;
  G.paused=false;G.ord=[];G.seen=seenLoad();pickVar();au();bgStart(id);scene.fog.near=id==="zombi"?8:22;scene.fog.far=id==="zombi"?32:58;applyMod(S.char);cur=charObjs[S.char];clearHold();endEmote();G.fl=false;G.fen=12;updFc();apClose();G.lives=1;G.inv=0;G.cd=0;setHand(id);buildRoom();hint(G.hintMsg)}
 function exitGame(){try{speechSynthesis.cancel()}catch(e){}G.paused=false;G.dg=false;$("#dg").hidden=true;$("#pz").hidden=true;bgStart("home");detach();clearHold();endEmote();G.fl=false;updFc();apClose();setHand("");G.on=false;G.drive=false;G.mode="";clearRoom();G.cf.forEach(c=>scene.remove(c));G.cf=[];pedestal.visible=true;blocks.forEach(b=>b.visible=true);
@@ -444,7 +451,7 @@ function openLevels(){flushLapor();const pr=prog();let h='<h2>🗺️ Pilih '+(S
  $("#card").innerHTML=h+'</div>'+(mapelNote()?'<div class="lbl">📚 '+mapelNote()+"</div>":"")+'<button class="back" data-a="themes">← Kembali</button>';$("#card").hidden=false}
 
 /* --- Alur soal SD & TK Menghitung --- */
-function ask(){G.st="ask";sfx("ding");const show=()=>{$("#hq").innerHTML="❓ "+G.q.t+(G.q.ill?ILLR(G.q.ill,56):"");G.pads.forEach(p=>p.s.visible=true);setT("Jalan ke pad jawaban yang benar 👇")};if(G.q.ill)openDg(G.q,show);else show()}
+function ask(){G.st="ask";sfx("ding");const show=()=>{$("#hq").innerHTML="❓ "+G.q.t+(G.q.ill?ILLR(G.q.ill,56):"");G.pads.forEach(p=>p.s.visible=true);setT("Tekan jawaban yang benar di layar 👇")};if(G.q.ill)openDg(G.q,show);else show()}
 function answer(i){const pd=G.pads[i],p=cur.position;
  if(i===G.q.ci){G.score+=10;G.fc=0;sfx("ok");flash("#2ecc71");pd.m.material.color.setHex(0x2ecc71);G.st="door";G.portal.material.color.setHex(0xffd54f);G.portal.material.opacity=.85;boom(25,p.x,2,p.z);
   if(THEMES[S.theme].id==="mall"){G.bag++;const m=item(pd.k);m.scale.setScalar(1.2);m.position.set(pd.x,1,pd.po.position.z);G.rg.add(m);G.fly.push({m,t:0,k:pd.k,from:m.position.clone()});pd.po.children[pd.po.children.length-1].visible=false}
@@ -545,7 +552,7 @@ function gameTick(dt,t){aqSync();if(G.paused||G.dg)return;if(G.drive)return driv
    if(Math.abs(p.z-c.z)<1.1&&Math.abs(p.x-c.x)<1.4&&p.y<.8)return hazard("Tertabrak mobil 🚗! Seberang saat lampu merah.")}}}
  if(G.st==="role"){G.rt+=dt;if(!G.cross&&p.z<G.hz[G.hz.length-1]-.8)G.cross=true;const j=Math.max(0,18-G.rt);
   if(j<=0&&G.cross)ask();else setT(G.cross?"✅ Bagus! Soal muncul dalam "+Math.ceil(j)+"s":(j>0?"⏳ "+Math.ceil(j)+"s · ":"")+"Gerakkan karakter: "+TASKS[id])}
- else if(G.st==="ask"){G.pads.forEach((pd,i)=>{if(G.st!=="ask")return;if(!(G.cd>0)&&G.armed&&Math.hypot(p.x-pd.x,p.z-pd.z)<1.3&&p.y<.7){pd.dw+=dt;pd.m.material.color.setHex(0xffe082);if(pd.dw>.55)answer(i)}else{pd.dw=0;pd.m.material.color.setHex(pd.c)}})}
+ else if(G.st==="ask"){G.pads.forEach((pd,i)=>{if(G.st!=="ask")return;if(!(G.cd>0)&&false&&G.armed&&Math.hypot(p.x-pd.x,p.z-pd.z)<1.3&&p.y<.7){pd.dw+=dt;pd.m.material.color.setHex(0xffe082);if(pd.dw>.55)answer(i)}else{pd.dw=0;pd.m.material.color.setHex(pd.c)}})}
  else if(G.st==="door"&&Math.hypot(p.x-G.gx,p.z-G.gz)<1.9)nextRoom();
  cam(p,CAMD*CAMZ,CAM.pit)}
 
@@ -1494,7 +1501,7 @@ let CAMZ=1,CAMH=1.75;
 /* --- Kamera ala Roblox: karakter ~15% tinggi layar, sekeliling terlihat sejak awal --- */
 function camFit(){const a=innerWidth/innerHeight;if(a<1){camera.fov=80;CAMD=14.5+(1-a)*2}else{camera.fov=66;CAMD=a>1.7?10.5:11.5}camera.updateProjectionMatrix()}
 const _sl2=startLevel;startLevel=function(i){const t=("ontouchstart" in window);
- G.hintMsg=t?"☝️ Ikuti panah di atas · Kiri: gerak (⤒ lompat) · Kanan: geser = putar kamera 360° · Berdiri di pad jawaban · Ketuk karaktermu untuk ekspresi 😄":"Ikuti panah di atas · WASD/panah gerak · Spasi lompat · seret mouse/Q-E putar kamera · roda mouse zoom · berdiri di pad jawaban · klik karaktermu untuk ekspresi 😄";
+ G.hintMsg=t?"☝️ Ikuti panah di atas · Kanan: ▲▼◀▶ gerak (▼ mundur) · Kiri: ⬆ lompat ⬇ tiarap · Geser = putar kamera 360° · Tekan jawaban di layar · Ketuk karaktermu untuk ekspresi 😄":"Ikuti panah di atas · WASD/panah gerak · Spasi lompat · seret mouse/Q-E putar kamera · roda mouse zoom · tekan jawaban di layar · klik karaktermu untuk ekspresi 😄";
  _sl2(i);cur.scale.setScalar(.66);CAMZ=1;CAMH=1.75;camFit();CAM.pit=innerWidth<innerHeight?.5:.42};
 const _sz=size;size=function(){_sz();if(G.on&&!G.drive)camFit()};
 ctl.addEventListener("wheel",e=>{e.preventDefault();CAMZ=clamp(CAMZ*(1+Math.sign(e.deltaY)*.08),.7,1.7)},{passive:false});
@@ -1551,7 +1558,7 @@ const _gt2=gameTick;gameTick=function(dt,t){_gt2(dt,t);
  if(G.st==="ask"){
   if(G.rd>0)setT("🧠 Baca soalnya dulu… "+Math.ceil(G.rd)+" dtk");
   else{if(!G.armed&&!G.pads.some(pd=>Math.hypot(p.x-pd.x,p.z-pd.z)<1.6))G.armed=true;
-   setT(G.pads.some(pd=>pd.dw>0)?"⏳ Tahan di pad ini…":G.armed?"👣 Jalan ke pad jawaban yang benar lalu berdiri di atasnya":"↩️ Mundur dari pad dulu")}}
+   setT(G.pads.some(pd=>pd.dw>0)?"👆 Tekan jawaban yang benar di layar":G.armed?"👆 Tekan jawaban yang benar di layar":"👆 Tekan jawaban yang benar di layar")}}
  G.pads.forEach((pd,i)=>{const k=Math.min((pd.dw||0)/.55,1),sc=1+k*.22;pd.m.scale.set(sc,1,sc);pd.m.position.y=.1+k*.06;if(pd.s&&pd.s.visible)pd.s.position.y=2.9+Math.sin(t*3+i)*.1});
  for(let i=(G.fb||[]).length-1;i>=0;i--){const f=G.fb[i];f.t+=dt;f.s.position.y+=dt*1.1;f.s.material.opacity=Math.min(1,(1.9-f.t)*2);
   if(f.t>1.9){G.rg.remove(f.s);f.s.material.map.dispose();f.s.material.dispose();G.fb.splice(i,1)}}
@@ -1696,7 +1703,7 @@ function cityRefresh(){G.pads.forEach((pd,i)=>{const o=pd.s;if(o.parent)o.parent
 function cityAsk(){const S0=D.S[D.ci];cityClearPads();G.q=nextQ();G.fc=0;cityPads(S0);D.st="ask";G.st="ask";D.rd=1.2;D.armed=false;sfx("ding");
  const show=()=>{$("#hq").innerHTML="❓ "+G.q.t+(G.q.ill?ILLR(G.q.ill,56):"");G.pads.forEach(p=>p.s.visible=true)};
  if(G.q.ill)openDg(G.q,show);else show()}
-function cityRetry(m){if(!D.S||!D.S[D.ci])return;reopts(G.q);cityRefresh();D.st="ask";G.st="ask";D.rd=0;D.armed=false;G.mode="play";$("#card").hidden=true;$("#ctl").hidden=false;G.pads.forEach(p=>p.s.visible=true);setT(m||"Coba lagi! Setir ke pad jawaban yang benar 👇")}
+function cityRetry(m){if(!D.S||!D.S[D.ci])return;reopts(G.q);cityRefresh();D.st="ask";G.st="ask";D.rd=0;D.armed=false;G.mode="play";$("#card").hidden=true;$("#ctl").hidden=false;G.pads.forEach(p=>p.s.visible=true);setT(m||"Coba lagi! Tekan jawaban yang benar di layar 👇")}
 function cityAnswer(i){const pd=G.pads[i],S0=D.S[D.ci];if(!pd||D.st!=="ask")return;
  if(i===G.q.ci){G.score+=10;G.fc=0;sfx("ok");flash("#2ecc71");pd.m.material.color.setHex(0x2ecc71);boom(25,pd.x,2,pd.z);fbSprite("✅ BENAR! +10",pd.x,6,pd.z,"#2e7d32");D.st="open";G.st="door";S0.ot=1.2;
   setT(S0.t==="L"?"✅ Benar! Segera hijau…":S0.t==="P"?"✅ Benar! Isi nyawa ⛽":"✅ Benar! Palang tol membuka…");if(S0.t==="P"){D.fuel=100;if(G.lives<MAXHEART){G.lives++;fbSprite("❤️ Nyawa +1",pd.x,8,pd.z,"#d81b60")}}hud()}
@@ -1722,9 +1729,9 @@ function cityTick(dt,t){const c=G.car,p=c.position,u=cur.userData;conf(dt);animA
  if(st==="cruise"){if(S0){if(S0.t==="L"?(near<=27.2||(near<50&&Math.abs(D.v)<1.2)):near<38)cityAsk();else setT(S0.t==="L"?"🚦 Lampu merah: berhenti di garis":S0.t==="P"?"⛽ SPBU kanan: isi nyawa ❤️":"🛣️ Gerbang tol: pelan")}}
  else if(st==="ask"){if(D.rd>0){D.rd-=dt;setT("🧠 Baca soal dulu… "+Math.ceil(D.rd)+" dtk")}
   else{if(!D.armed&&!G.pads.some(pd=>Math.hypot(p.x-pd.x,p.z-pd.z)<2.9))D.armed=true;
-   G.pads.forEach((pd,i)=>{if(D.st!=="ask")return;const on=D.armed&&Math.hypot(p.x-pd.x,p.z-pd.z)<2.3&&Math.abs(D.v)<9;
+   G.pads.forEach((pd,i)=>{if(D.st!=="ask")return;const on=false;
     if(on){pd.dw+=dt;pd.m.material.color.setHex(0xffe082);if(pd.dw>.45)cityAnswer(i)}else{pd.dw=0;pd.m.material.color.setHex(pd.c)}});
-   if(D.st==="ask")setT(G.pads.some(pd=>pd.dw>0)?"⏳ Tahan di pad ini…":D.armed?"🚗 Ke pad jawaban benar":"↩️ Keluar pad dulu")}}
+   if(D.st==="ask")setT(G.pads.some(pd=>pd.dw>0)?"👆 Tekan jawaban yang benar di layar":D.armed?"👆 Tekan jawaban yang benar di layar":"👆 Tekan jawaban yang benar di layar")}}
  else if(st==="open"){S0.ot-=dt;if(S0.ot<=0)cityOpen(S0)}
  else if(st==="wrongfx"){D.wt-=dt;if(D.wt<=0)cityRetry()}
  else if(st==="fin"){setT("🏁 Menuju garis finis!");if(p.z<cz(19)-24){D.st="end";G.ttl="🏁 Perjalanan selesai! Level "+(G.lvl+1)+" tuntas!";done()}}
@@ -2019,7 +2026,7 @@ const _nr8=nextRoom;nextRoom=function(){if(!isW()||G.room+1>=QN())return _nr8();
 const CONS={
  zombi:()=>{G.zw=0;G.zx=(G.zx||0)+1;const R=Math.random,a=R()*6.28,z=makeZ();z.position.set(Math.cos(a)*12,0,-Math.abs(Math.sin(a))*10-2);G.rg.add(z);G.zb.push(z);
   const d=cyl(3.4,.06,0xe53935,R()*14-7,.05,-4+R()*6,3.4);d.material.transparent=true;d.material.opacity=.35;G.rg.add(d);G.dzs.push(d);toast("🧟 Zombie bangun! ☣️ Zona merah");retryQ("Hindari zombie & zona merah 👇")},
- mall:()=>{G.bag=Math.max(0,G.bag-1);hud();toast("🛒 Barang dikembalikan");autoWalk(0,9,7,"↩️ Putar balik",()=>{reopts(G.q);refreshPads();G.cd=1.2;G.armed=false;G.st="ask";G.rd=0;setT("Jalan ke pad jawaban 👇")})},
+ mall:()=>{G.bag=Math.max(0,G.bag-1);hud();toast("🛒 Barang dikembalikan");autoWalk(0,9,7,"↩️ Putar balik",()=>{reopts(G.q);refreshPads();G.cd=1.2;G.armed=false;G.st="ask";G.rd=0;setT("Tekan jawaban yang benar di layar 👇")})},
  resto:()=>{if(G.foodObj){const o=G.foodObj;if(o.parent)o.parent.remove(o);G.foodObj=null}G.pick=null;G.got=false;(G.foodPos||[]).forEach(q=>{if(q.o)q.o.visible=true});G.pads.forEach(p=>p.s.visible=false);$("#hq").textContent="";
   const q=G.foodPos[G.foodI];toast("🍽️ Pesanan tumpah!");autoWalk(q.x,q.z+2.6,7,"↩️ Ambil lagi "+G.foodName,()=>{G.st="role";G.rt=14;G.cross=true;G.armed=false})},
  moba:()=>{const t=G.et;if(t&&t.visible){const m=sph(.45,0xff7043,t.position.x,3,t.position.z);G.rg.add(m);G.bolts.push({m,from:{x:t.position.x,y:3,z:t.position.z},to:{x:0,y:1.2,z:-3},t:0,cb:()=>{const p=cur.position;p.z=Math.min(14,p.z+3);G.slow=1.6;G.vy=5;sfx("bad");flash("#ff7043");toast("🔥 Turret menembak!")}})}
@@ -2050,7 +2057,7 @@ function wInit(){const id=THEMES[S.theme].id;wKill();clearRoom();const g=new THR
  W.heart=(x,z)=>{const m=heartMesh();m.scale.setScalar(1.1);W.put(m,x,z,(W.H?W.H(x,z):0)+1.5);W.ht.push({m,x,z,y0:m.position.y})};
  WB[id](W,QN());cur.position.set(0,0,0);cur.rotation.y=Math.PI;CAM.yaw=0;G.vy=0;if(scene.fog){scene.fog.near=40;scene.fog.far=id==="zombi"?95:130}W.begin(0);hud()}
 function wAsk(i){const W=G.W;W.goal=null;$("#nv").style.display="none";if(W.redo){reopts(G.q);W.redo=false}else{if(W.q0)W.q0=false;else G.q=nextQ();G.fc=0}
- const sl=W.slots(i);if(W.id==="daki")W.safe={x:sl[1][0],z:sl[1][1]+6};wPads(sl);W.ph="ask";G.rd=1.2;W.armed=false;sfx("ding");setT("Jalan ke pad jawaban 👇");
+ const sl=W.slots(i);if(W.id==="daki")W.safe={x:sl[1][0],z:sl[1][1]+6};wPads(sl);W.ph="ask";G.rd=1.2;W.armed=false;sfx("ding");setT("Tekan jawaban yang benar di layar 👇");
  const show=()=>{$("#hq").innerHTML="❓ "+G.q.t+(G.q.ill?ILLR(G.q.ill,56):"");W.pads.forEach(p=>p.s.visible=true)};if(G.q.ill)openDg(G.q,show);else show()}
 function wRetry(m){const W=G.W;reopts(G.q);W.pads.forEach((pd,i)=>{const o=pd.s;W.root.remove(o);if(o.material){o.material.map&&o.material.map.dispose();o.material.dispose()}const s=lab(G.q.o[i]);s.position.set(pd.x,(W.H?W.H(pd.x,pd.z):0)+2.9,pd.z);W.root.add(s);pd.s=s;pd.dw=0;pd.m.material.color.setHex(pd.c)});
  W.ph="ask";W.armed=false;G.rd=0;G.mode="play";G.st="ask";$("#card").hidden=true;$("#ctl").hidden=false;$("#hq").innerHTML="❓ "+G.q.t+(G.q.ill?ILLR(G.q.ill,56):"");setT(m||"Coba lagi 👇")}
@@ -2059,17 +2066,17 @@ function wAnswer(i){const W=G.W,pd=W.pads[i],px=pd.x-W.wx,pz=pd.z-W.wz;
  else{G.fc++;G.lives=Math.max(0,G.lives-1);pd.m.material.color.setHex(0xe74c3c);fbSprite("❌ SALAH",px,5-W.hy,pz,"#c62828");hud();if(G.lives<=0){W.dying=true;W.ph="scene";sfx("bad");flash("#e74c3c");WK[W.id].bad(G.room);if(W.id==="resto")wDie(1600);return}
   sfx("bad");flash("#e74c3c");if(G.fc>=3){W.ph="help";helpCard();return}W.ph="scene";WK[W.id].bad(G.room)}}
 function wDie(ms){const W=G.W;if(!W||!W.dying)return;setTimeout(()=>{if(G.W!==W||!W.dying)return;W.dying=false;W.ph="dead";fail("Jawabanmu belum tepat.","ans")},ms||0)}
-function wNext(){const W=G.W;if(!W)return;wClr();G.room++;W.armed=false;hud();if(G.room>=QN()){W.ph="fin";setTimeout(()=>{if(G.W&&G.mode==="play")done()},1000);return}W.ph="go";WK[W.id].begin(G.room)}
+function wNext(){const W=G.W;if(!W)return;wClr();G.rd=0;G.cd=0;W.goal=null;W.armed=false;G.room++;W.armed=false;hud();if(G.room>=QN()){W.ph="fin";setTimeout(()=>{if(G.W&&G.mode==="play")done()},1000);return}W.ph="go";WK[W.id].begin(G.room)}
 function wCol(ox,oz,nx,nz){const W=G.W,r=.7,hit=(x,z)=>{for(const s of W.sol){if(s.r!==undefined){if(Math.hypot(x-s.x,z-s.z)<s.r+r)return true}else if(x>s.x0-r&&x<s.x1+r&&z>s.z0-r&&z<s.z1+r)return true}return false};
  if(!hit(nx,nz))return[nx,nz];if(!hit(nx,oz))return[nx,oz];if(!hit(ox,nz))return[ox,nz];return[ox,oz]}
 function wStep(dt,t){const W=G.W,p=cur.position;let nx=W.wx+p.x,nz=W.wz+p.z;p.x=0;p.z=0;if(W.zc>0)W.zc-=dt;
  if(W.ph!=="scene"||!W.sc){const r=wCol(W.wx,W.wz,nx,nz);nx=r[0];nz=r[1];if(W.bound){const b=W.bound(nx,nz);nx=b[0];nz=b[1]}}
  W.wx=nx;W.wz=nz;const h=W.H?W.H(nx,nz):0;W.hy+=(h-W.hy)*Math.min(1,dt*10);W.root.position.set(-nx,-W.hy,-nz);
  for(let i=W.ht.length-1;i>=0;i--){const e=W.ht[i];e.m.rotation.y+=dt*2;e.m.position.y=e.y0+Math.sin(t*3+i)*.15;if(G.lives<MAXHEART&&Math.hypot(nx-e.x,nz-e.z)<1.7){W.root.remove(e.m);W.ht.splice(i,1);G.lives++;hud();sfx("life");fbSprite("❤️ Nyawa +1",0,5,0,"#d81b60")}}
- W.npc.forEach(f=>f(dt,t));const gl=W.goal;
+ W.npc.forEach(f=>f(dt,t));if(W.ph==="go"&&G.rd>0)G.rd=Math.max(0,G.rd-dt);const gl=W.goal;
  if(gl&&W.ph==="go"&&!(G.rd>0)){setT(gl.t);recNav(gl.x-nx,gl.z-nz,gl.n||"");if(gl.cb&&Math.hypot(gl.x-nx,gl.z-nz)<gl.r){W.goal=null;$("#nv").style.display="none";gl.cb()}}
  else if(W.ph!=="go")$("#nv").style.display="none";
- if(W.ph==="ask"&&!(G.rd>0)&&G.mode==="play"){let on=false;W.pads.forEach((pd,i)=>{const d=Math.hypot(nx-pd.x,nz-pd.z);if(d<2.3)on=true;if(W.ph==="ask"&&W.armed&&d<1.3&&p.y<.7){pd.dw+=dt;pd.m.material.color.setHex(0xffe082);if(pd.dw>.55)wAnswer(i)}else{pd.dw=0;pd.m.material.color.setHex(pd.c)}});if(!on)W.armed=true}
+ if(W.ph==="ask"&&!(G.rd>0)&&G.mode==="play"){let on=false;W.pads.forEach((pd,i)=>{const d=Math.hypot(nx-pd.x,nz-pd.z);if(d<2.3)on=true;if(W.ph==="ask"&&false&&W.armed&&d<1.3&&p.y<.7){pd.dw+=dt;pd.m.material.color.setHex(0xffe082);if(pd.dw>.55)wAnswer(i)}else{pd.dw=0;pd.m.material.color.setHex(pd.c)}});if(!on)W.armed=true}
  W.tick(dt,t,nx,nz)}
 const _gt9=gameTick;gameTick=function(dt,t){const W=G.W;if(!W||G.drive)return _gt9(dt,t);
  if(G.rec){if(!G.paused&&!G.dg&&G.rec.ph!=="fade")recTick(dt,t);return}
@@ -2243,7 +2250,7 @@ document.head.appendChild(st);
 const cv=document.createElement("canvas");cv.id="mc";document.body.appendChild(cv);
 const cx=cv.getContext("2d");
 const bt=document.createElement("div");bt.id="mbtn";bt.hidden=true;
-bt.innerHTML='<div><button data-k="l" aria-label="Kiri">◀</button><button data-k="r" aria-label="Kanan">▶</button></div><div><button data-k="d" aria-label="Turun">⤓</button><button data-k="j" aria-label="Lompat">⤒</button></div>';
+bt.innerHTML='<div><button data-k="d" aria-label="Tiarap">⬇</button><button data-k="j" aria-label="Lompat">⬆</button></div><div><button data-k="l" aria-label="Kiri">◀</button><button data-k="r" aria-label="Kanan">▶</button></div>';
 document.body.appendChild(bt);
 const BTN={l:0,r:0,j:0,d:0};
 addEventListener("keydown",e=>{if(G.M&&M&&!e.repeat&&(e.key===" "||e.key==="ArrowUp"||e.key.toLowerCase()==="w"))M.jq=.14});
@@ -2297,8 +2304,13 @@ function mBuild(){
    for(let k=0;k<3;k++)coins.push({x:px+16+k*32,y:-132,ph:Math.random()*6});
    if(Math.random()<.45)hearts.push({x:px+48,y:-148,ph:Math.random()*6});
    for(let k=0;k<5;k++)coins.push({x:x0+140+k*34,y:-52-Math.sin(Math.PI*k/4)*54,ph:Math.random()*6});
+   {const vr=(i+lv)%4;
+    if(vr===0){for(let k=0;k<4;k++){sol.push({x:x0+700+k*36,y:-96-k*28,w:32,h:32,k:"brick",bump:0});coins.push({x:x0+716+k*36,y:-132-k*28,ph:k})}}
+    else if(vr===1){for(let k=0;k<6;k++)coins.push({x:x0+720+k*30,y:-110,ph:k*.7,mv:34});sol.push({x:x0+880,y:-96,w:32,h:32,k:"brick",bump:0})}
+    else if(vr===2){for(let k=0;k<5;k++)sol.push({x:x0+700+k*32,y:-130,w:32,h:32,k:"brick",bump:0});for(let k=0;k<5;k++)coins.push({x:x0+716+k*32,y:-166,ph:k})}
+    else{for(let k=0;k<2;k++)sol.push({x:x0+700+k*170,y:-100-k*34,w:32,h:32,k:"brick",bump:0});for(let k=0;k<4;k++)coins.push({x:x0+700+k*60,y:-150,ph:k,mv:20});if(lv>0)hearts.push({x:x0+870,y:-170,ph:1})}}
    const gc=i===0?0:lv===0?(Math.random()<.55?1:0):lv===1?1+(Math.random()<.4?1:0):1+(Math.random()<.7?1:0);
-   for(let g=0;g<gc;g++){const gx=x0+mRnd(300,450);gob.push({x:gx,x1:gx-70,x2:gx+70,dir:Math.random()<.5?-1:1,sp:32+lv*8,dead:0,gone:0,seg:i,ph:Math.random()*6})}
+   for(let g=0;g<gc;g++){const gx=x0+mRnd(300,450);gob.push({x:gx,x1:gx-((i+lv)%4===3?140:70),x2:gx+((i+lv)%4===3?140:70),dir:Math.random()<.5?-1:1,sp:(32+lv*8)*((i+lv)%4>=2?1.45:1),dead:0,gone:0,seg:i,ph:Math.random()*6})}
   }else{s.pole=x0+520;s.castle=x0+860}
  }
  for(let x=0;x<N*SEGL*.3+1200;x+=mRnd(150,260))cl.push({x,y:mRnd(40,130),s:mRnd(.8,1.4)});
@@ -2371,11 +2383,11 @@ function setPipes(){
  if(M.hide===false&&M.pipes.some(p=>Math.abs(p.cx-M.x)<70))M.x=sg.qx-30}
 function qHtml(){return "❓ "+G.q.t+(G.q.ill?ILLR(G.q.ill,56):"")}
 function mAsk(){G.q=nextQ();G.fc=0;M.ph="qwait";
- const show=()=>{$("#hq").innerHTML=qHtml();setPipes();M.ph="ask";M.fz=1.4;M.armed=false;M.hintAsk=false;M.qShown=true;sfx("ding");setT("👀 Baca soalnya dulu… lalu lari ke pipa jawaban")};
+ const show=()=>{$("#hq").innerHTML=qHtml();setPipes();M.ph="ask";M.fz=1.4;M.armed=false;M.hintAsk=false;M.qShown=true;sfx("ding");setT("👀 Baca soalnya dulu… lalu tekan jawabannya")};
  if(G.q.ill)openDg(G.q,show);else show()}
 function mRetry(m){reopts(G.q);const sg=M.sg[G.room];M.pipes.forEach((p,i)=>{p.flash=0;p.dw=0;p.born=M.t-1});
  M.x=sg.qx+60;M.y=0;M.vx=0;M.vy=0;M.on=true;M.hide=false;M.ph="ask";M.fz=.9;M.armed=false;M.dwell=0;M.hintAsk=true;M.emo=null;G.inv=2;M.wg=null;
- $("#hq").innerHTML=qHtml();setT(m||"Coba lagi! Pilih pipa jawaban yang benar 👇")}
+ $("#hq").innerHTML=qHtml();setT(m||"Coba lagi! Tekan jawaban yang benar di layar 👇")}
 function mRespawn(){const sg=M.sg[G.room];M.wg=null;M.gob.forEach(g=>{if(g.seg===sg.i&&!g.dead)g.gone=1});M.x=sg.x0+(sg.i>0?120:110);M.y=0;M.vx=0;M.vy=0;M.on=true;M.hide=false;M.ph="go";M.fz=.5;G.inv=2.5;M.emo=null}
 function mAnswer(i){const p=M.pipes[i];M.vx=0;M.vy=0;M.x=p.cx;M.y=p.y;M.dwell=0;M.emo=null;
  if(i===G.q.ci){G.score+=10;G.fc=0;sfx("ok");msfx("pipe");flash("#2ecc71");hud();M.ph="enter";M.wt=0;M.pi=i;mTxt(p.cx,p.y-128,"+10 ✅","#2e7d32");$("#hq").textContent="";setT("✅ Benar! Masuk pipa ➡️")}
@@ -2435,14 +2447,14 @@ function mUpdate(dt){
   for(const g of M.gob){if(g.gone||g.dead>0||Math.abs(g.x-M.x)>34)continue;
    if(M.y>-26&&M.y-mh<0&&Math.abs(g.x-M.x)<25){if(M.vy>40&&M.py<=-14){g.dead=.5;M.vy=-430;M.on=false;msfx("stomp");mTxt(g.x,-40,"💥","#e65100")}else mHurt("Ditabrak Goomba!")}}
   /* koin & hati */
-  M.coinsA=M.coinsA.filter(k=>{if(Math.hypot(k.x-M.x,k.y-(M.y-22))<26){M.coins++;msfx("coin");hud();mBurst(k.x,k.y,3,["#ffd700","#fff3a0"]);return false}return true});
+  M.coinsA=M.coinsA.filter(k=>{if(Math.hypot(k.x-M.x,k.y+(k.mv?Math.sin(M.t*2.2+k.ph)*k.mv:0)-(M.y-22))<26){M.coins++;msfx("coin");hud();mBurst(k.x,k.y,3,["#ffd700","#fff3a0"]);return false}return true});
   M.hearts=M.hearts.filter(h=>{if(G.lives<MAXHEART&&Math.hypot(h.x-M.x,h.y-(M.y-22))<28){G.lives++;hud();msfx("up");sfx("life");flash("#ff4081");toast("❤️ +1 hati!");return false}return true});
   if(ph==="ask"){
-   if(M.fz<=0&&!M.hintAsk){M.hintAsk=true;setT("Lari ke pipa jawaban yang benar, berdiri di atasnya 👇")}
+   if(M.fz<=0&&!M.hintAsk){M.hintAsk=true;setT("Tekan jawaban yang benar di layar 👇")}
    const onP=M.on&&M.stand&&M.stand.opt!==undefined&&Math.abs(M.x-M.stand.cx)<24;
    if(M.fz<=0&&!onP)M.armed=true;
    M.pipes.forEach(p=>{p.dw=0});
-   if(onP&&M.armed&&M.fz<=0){M.dwell+=dt*(I.dn?3:1);M.stand.dw=M.dwell;if(M.dwell>=.55)mAnswer(M.stand.opt)}else M.dwell=0}
+   if(false&&onP&&M.armed&&M.fz<=0){M.dwell+=dt*(I.dn?3:1);M.stand.dw=M.dwell;if(M.dwell>=.55)mAnswer(M.stand.opt)}else M.dwell=0}
   if(M.final&&ph==="go"){const sg=M.sg[M.sg.length-1];if(M.x+12>sg.pole-3&&M.y>-250){M.ph="flag";M.wt=0;M.fy0=Math.min(0,M.y);M.x=sg.pole-14;M.vx=0;M.vy=0;M.face=1;M.emo=null;msfx("flag");sfx("fan");$("#hq").textContent="🚩 Hebat!";setT("")}}
  }
  else if(ph==="bump"){mPhys(dt,I,false);M.wt-=dt;if(M.wt<=0)mAsk()}
@@ -2490,7 +2502,7 @@ function mDraw(){const c=cx,s=M.s,vw=M.vw,vh=M.vh,GY=vh-GH,cam=M.cam,t=M.t,P=MP[
  /* musuh, koin, hati */
  M.gob.forEach(g=>{if(g.gone)return;const x=g.x-cam;if(x>vw+40||x<-40)return;drawGoomba(c,x,GY,t+g.ph,g.dead>0)});
  if(M.wg){const p=M.pipes[M.pi];if(p){const k=Math.min(1,M.wg.t/.35);drawGoomba(c,p.cx+18-cam,GY+p.y+(1-k)*34,t,false,true)}}
- M.coinsA.forEach(k=>{const x=k.x-cam;if(x>vw+20||x<-20)return;mCoin(c,x,GY+k.y,t,k.ph)});
+ M.coinsA.forEach(k=>{const x=k.x-cam;if(x>vw+20||x<-20)return;mCoin(c,x,GY+k.y+(k.mv?Math.sin(t*2.2+k.ph)*k.mv:0),t,k.ph)});
  M.hearts.forEach(h=>{const x=h.x-cam;if(x>vw+20||x<-20)return;mHeart(c,x,GY+h.y,t,h.ph)});
  /* Mario */
  if(!M.hide){const ph=M.ph,x=M.x-cam,y=GY+M.y;let pose="stand",o={};
@@ -2563,7 +2575,7 @@ const _rl=resumeLife;
 resumeLife=function(){if(!G.M)return _rl();G.lives=1;backToPlay();G.st="mario";hud();if(M.qShown&&G.failKind==="ans")mRetry("❤️ Hati baru! Lanjut soal tadi 👇");else if(M.qShown)mRetry("❤️ Hati baru! Lanjut soal tadi 👇");else mRespawn()};
 const _sk=skipTopic;
 skipTopic=function(){if(!G.M)return _sk();backToPlay();G.st="mario";G.lives=Math.max(1,G.lives);hud();G.q=nextQ();G.fc=0;const sg=M.sg[G.room];setPipes();M.pipes.forEach(p=>p.born=M.t-1);
- M.x=sg.qx+60;M.y=0;M.vx=0;M.vy=0;M.on=true;M.hide=false;M.ph="ask";M.fz=1.2;M.armed=false;M.dwell=0;M.hintAsk=false;M.wg=null;G.inv=2;$("#hq").innerHTML=qHtml();sfx("ding");setT("👀 Soal baru! Baca dulu, lalu lari ke pipa jawaban")};
+ M.x=sg.qx+60;M.y=0;M.vx=0;M.vy=0;M.on=true;M.hide=false;M.ph="ask";M.fz=1.2;M.armed=false;M.dwell=0;M.hintAsk=false;M.wg=null;G.inv=2;$("#hq").innerHTML=qHtml();sfx("ding");setT("👀 Soal baru! Baca dulu, lalu tekan jawabannya")};
 
 /* ---------- ketuk Mario: ekspresi/gerakan emoji ---------- */
 const ctlEl=$("#ctl");
@@ -2576,6 +2588,44 @@ ctlEl.addEventListener("pointerdown",e=>{
 const vhGY=()=>M.vh-GH;
 emj.addEventListener("click",e=>{if(!G.M)return;const b=e.target.closest("button");if(b&&b.dataset.ex)mEmote(b.dataset.ex)});
 addEventListener("resize",()=>{if(G.M)mSize()});
+window.__M={ph:()=>G.M&&M?M.ph:null,hold:()=>{if(M){M.fz=Math.max(M.fz,1);G.inv=Math.max(G.inv,.6)}},ans:i=>{if(M&&M.pipes[i])mAnswer(i)}};
+})();
+
+
+/* ===== v25: kontrol Kanan/Kiri, panel jawaban klik, pemicu pos ===== */
+(function(){
+const PD={u:0,d:0,l:0,r:0},gp=document.createElement("div");gp.id="gp";gp.hidden=true;
+gp.innerHTML='<div id="gl"><button data-g="jump" aria-label="Lompat">⬆<small>LOMPAT</small></button><button data-g="crawl" aria-label="Tiarap">⬇<small>TIARAP</small></button></div><div id="gr"><button data-g="u" style="grid-area:u" aria-label="Maju">▲</button><button data-g="l" style="grid-area:l" aria-label="Kiri">◀</button><button data-g="r" style="grid-area:r" aria-label="Kanan">▶</button><button data-g="d" style="grid-area:d" aria-label="Mundur">▼</button></div>';
+document.body.appendChild(gp);
+const sync=()=>{JS.ix=PD.r-PD.l;JS.iy=PD.u-PD.d},clr=()=>{PD.u=PD.d=PD.l=PD.r=0;JS.ix=JS.iy=0;JS.jump=false;JS.crawl=false;gp.querySelectorAll(".on").forEach(b=>b.classList.remove("on"))};
+const setB=(b,v)=>{const k=b.dataset.g;if(k==="jump")JS.jump=!!v;else if(k==="crawl")JS.crawl=!!v;else{PD[k]=v?1:0;sync()}b.classList.toggle("on",!!v)};
+gp.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!b)return;e.preventDefault();setB(b,1);try{b.setPointerCapture(e.pointerId)}catch(x){}});
+["pointerup","pointercancel","lostpointercapture"].forEach(n=>gp.addEventListener(n,e=>{const b=e.target.closest("button");if(b)setB(b,0)}));
+const aq=document.createElement("div");aq.id="aq";aq.hidden=true;document.body.appendChild(aq);let sig="";
+function qMode(){if(!G.on||G.paused||G.dg||!G.q||!G.q.o||G.mode!=="play")return null;
+ if(G.M)return window.__M&&__M.ph()==="ask"?"m":null;
+ if(G.W)return G.W.ph==="ask"?"w":null;
+ if(G.drive)return G.st==="ask"&&D.st==="ask"?"c":null;
+ return G.st==="ask"?"p":null}
+aq.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||aq.hidden)return;const i=+b.dataset.i,m=qMode();if(m===null)return;
+ aq.hidden=true;sig="";
+ if(m==="m")__M.ans(i);else if(m==="w")wAnswer(i);else if(m==="c")cityAnswer(i);else answer(i);
+ G.rd=0;if(G.drive)D.rd=0});
+const COLS3=["#ffccbc","#bbdefb","#e1bee7"];
+setInterval(()=>{
+ const m=qMode(),ctl=$("#ctl");
+ gp.hidden=!(G.on&&!G.M&&G.mode==="play"&&!G.paused&&!G.dg&&ctl&&!ctl.hidden&&!m);if(gp.hidden)clr();
+ const W=G.W;
+ if(W&&G.on&&!G.paused&&!G.dg&&!G.rec&&G.mode==="play"&&W.ph==="go"&&W.goal&&W.goal.cb&&W.goal.r>0){
+  if(G.rd>0)G.rd=Math.max(0,G.rd-.12);
+  const gl=W.goal;if(Math.hypot(gl.x-W.wx,gl.z-W.wz)<gl.r*1.1){W.goal=null;$("#nv").style.display="none";G.rd=0;gl.cb()}}
+ if(!m){aq.hidden=true;sig="";return}
+ if(m==="m")__M.hold();else if(m==="c")D.rd=Math.max(D.rd||0,1);else{G.rd=Math.max(G.rd,1);G.inv=Math.max(G.inv,.5)}
+ const o=G.q.o,sg=m+"|"+G.q.t+"|"+o.join("|");
+ if(sg!==sig){sig=sg;aq.innerHTML=o.map((x,i)=>'<button class="b" data-i="'+i+'" style="background:'+COLS3[i%3]+'">'+x+'</button>').join("")}
+ aq.hidden=false;
+ const pads=(m==="w"&&W)?W.pads:G.pads;(pads||[]).forEach(p=>{[p.m,p.rim,p.s].forEach(x=>{if(x)x.visible=false})});
+},120);
 })();
 
 try{init3D()}catch(e){block("Perangkat tidak mendukung grafik 3D (WebGL).")}
