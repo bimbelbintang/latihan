@@ -756,10 +756,10 @@ const sSvg=(W,H,b,big)=>{const h=Math.min(56,H);return'<svg viewBox="0 0 '+W+" "
 function ILLR(q,h){const k=q.k,big=!h;let b="",W=220,H=60;if(NEWK[k]){const o=NEWK[k](q);return sSvg(o[0],o[1],o[2],big)}
  if(k==="grp"){let x=4,mh=0;q.g.forEach((gp,j)=>{const n=gp[1];for(let i=0;i<n;i++)b+=sTx(gp[0],x+9+(i%5)*20,20+Math.floor(i/5)*20,17);mh=Math.max(mh,Math.ceil(n/5)*20+8);x+=Math.min(n,5)*20+6;if(j<q.g.length-1){b+=sTx(q.op,x+8,22,16);x+=20}});W=x+4;H=mh+4}
  else if(k==="cross"){for(let i=0;i<q.n;i++){const cx=9+(i%5)*20,cy=20+Math.floor(i/5)*20,out=i>=q.n-q.m;b+='<g opacity="'+(out?.35:1)+'">'+sTx(q.e,cx,cy,17)+"</g>"+(out?sTx("✖",cx,cy,14,"#e53935"):"")}W=Math.min(q.n,5)*20+8;H=Math.ceil(q.n/5)*20+6}
- else if(k==="bar"){W=220;H=56;if(q.op==="+"){const s=q.x+q.y,a1=Math.max(26,200*q.x/s),a2=Math.max(26,200*q.y/s),z=a1+a2,w1=a1*200/z,w2=a2*200/z;b=sRc(10,22,w1,26,"#64b5f6")+sRc(10+w1,22,w2,26,"#ffb74d")+sTx(q.x,10+w1/2,40,13)+sTx(q.y,10+w1+w2/2,40,13)+sTx("? = "+q.x+" + "+q.y,110,14,12,"#e53935")}
+ else if(k==="bar"){W=220;H=56;if(q.m==="miss"){const w1=Math.max(26,Math.min(170,200*q.x/q.z));b=sRc(10,22,200,26,"#ffe0b2")+sRc(10,22,w1,26,"#64b5f6")+sTx(q.x,10+w1/2,40,13)+sTx("?",10+w1+(200-w1)/2,40,14,"#e53935")+sTx(q.x+" + ? = "+q.z,110,14,12,"#e53935")}else if(q.op==="+"){const s=q.x+q.y,a1=Math.max(26,200*q.x/s),a2=Math.max(26,200*q.y/s),z=a1+a2,w1=a1*200/z,w2=a2*200/z;b=sRc(10,22,w1,26,"#64b5f6")+sRc(10+w1,22,w2,26,"#ffb74d")+sTx(q.x,10+w1/2,40,13)+sTx(q.y,10+w1+w2/2,40,13)+sTx("? = "+q.x+" + "+q.y,110,14,12,"#e53935")}
   else{const w2=Math.max(26,Math.min(160,200*q.y/q.x));b=sRc(10,22,200,26,"#e0e0e0")+sRc(210-w2,22,w2,26,"#ef9a9a")+sTx("−"+q.y,210-w2/2,40,13)+sTx("?",10+(200-w2)/2,40,14,"#e53935")+sTx(q.x,110,14,13)}}
- else if(k==="mul"){const x=q.x,y=q.y;if(x<=12&&y<=12){const c=Math.min(11,Math.floor(56/x));for(let i=0;i<x;i++)for(let j=0;j<y;j++)b+=sCi(8+j*c+c/2,6+i*c+c/2,Math.max(2,c/2-1.5),i%2?"#ffb74d":"#64b5f6");W=Math.max(120,y*c+16);H=x*c+26;b+=sTx(x+" baris × "+y+" titik",W/2,H-4,10)}
-  else{const n=Math.min(x,8);for(let i=0;i<n;i++)b+=sRc(6+i*26,10,22,26,"#bbdefb")+sTx(y,17+i*26,28,11);if(x>8)b+=sTx("…",6+n*26+6,30,14);W=Math.max(220,n*26+30);H=58;b+=sTx(x+" kelompok @ "+y,W/2,54,10)}}
+ else if(k==="mul"){const x=q.x,y=q.y;if(x<=12&&y<=12){const c=Math.min(11,Math.floor(56/x));for(let i=0;i<x;i++)for(let j=0;j<y;j++)b+=sCi(8+j*c+c/2,6+i*c+c/2,Math.max(2,c/2-1.5),i%2?"#ffb74d":"#64b5f6");W=Math.max(120,y*c+16);H=x*c+26;b+=sTx((q.h?"?":x)+" baris × "+y+" titik",W/2,H-4,10)}
+  else{const n=Math.min(x,8);for(let i=0;i<n;i++)b+=sRc(6+i*26,10,22,26,"#bbdefb")+sTx(y,17+i*26,28,11);if(x>8)b+=sTx("…",6+n*26+6,30,14);W=Math.max(220,n*26+30);H=58;b+=sTx((q.h?"?":x)+" kelompok @ "+y,W/2,54,10)}}
  else if(k==="div"){const g=q.y,per=q.x/q.y;for(let i=0;i<g;i++){b+=sRc(6+i*30,6,26,30,"#c8e6c9");const n=Math.min(per,12);for(let j=0;j<n;j++)b+=sCi(10+i*30+(j%4)*6,12+Math.floor(j/4)*6,2.2,"#2e7d32");if(per>12)b+=sTx("…",19+i*30,33,10)}W=Math.max(220,g*30+12);H=56;b+=sTx(q.x+" dibagi ke "+g+" kelompok sama",W/2,52,10)}
  else if(k==="sq"){const n=Math.min(q.s,8),c=48/n;b=sRc(10,6,48,48,"#fff59d");for(let i=1;i<n;i++)b+='<path d="M'+(10+i*c)+' 6V54M10 '+(6+i*c)+'H58" stroke="#9e9e9e" stroke-width=".6"/>';b+=sTx("sisi = "+q.s+" cm",120,26,13)+sTx("Keliling = ?",120,46,13,"#e53935");W=190;H=60}
  else if(k==="rect"){const hh=Math.max(26,Math.min(44,100*q.p>0?100*q.l/q.p:30));b=sRc(60,12,100,hh,"#b3e5fc")+sTx(q.p+" cm",110,9,11)+sTx(q.l+" cm",30,12+hh/2+4,11)+sTx("Keliling = ?",110,hh+30,12,"#e53935");W=220;H=hh+36}
@@ -1032,7 +1032,7 @@ const K1A=[
   ()=>{const[n,m]=two(),a=r(2,8);let b=r(11,19);if(b===10+a)b++;return mt(`${n} punya 1 ikat lidi (isi 10) dan ${a} lidi lepas. ${m} punya ${b} lidi. Siapa yang lidinya lebih banyak?`,10+a>b?n:m,[10+a>b?m:n,"Sama banyak"],"Nilai Tempat dan Perbandingan")}),
  T(()=>{const x=r(1,8),y=r(1,10-x),e=pe();return mt(`${x} + ${y} = ?`,x+y,nums(x+y),"Penjumlahan",{k:"grp",g:[[e,x],[e,y]],op:"+"})},
   ()=>{const[n,m]=two(),o=O(),x=r(6,12),y=r(3,20-x);return mt(`${n} punya ${x} ${o}. ${m} memberi ${y} ${o} lagi. Sekarang ${n} punya ... ${o}.`,x+y,nums(x+y),"Soal Cerita Penjumlahan",{k:"bar",x,y,op:"+"})},
-  ()=>{const[n,m]=two(),o=O(),x=r(5,9),z=r(x+3,19);return mt(`${n} punya ${x} ${o}. Setelah diberi ${m}, ${o} ${n} menjadi ${z}. Berapa ${o} yang diberikan ${m}?`,z-x,nums(z-x).concat([z+x]),"Penalaran Penjumlahan (Bilangan yang Hilang)",{k:"bar",x,y:z-x,op:"+"})}),
+  ()=>{const[n,m]=two(),o=O(),x=r(5,9),z=r(x+3,19);return mt(`${n} punya ${x} ${o}. Setelah diberi ${m}, ${o} ${n} menjadi ${z}. Berapa ${o} yang diberikan ${m}?`,z-x,nums(z-x).concat([z+x]),"Penalaran Penjumlahan (Bilangan yang Hilang)",{k:"bar",m:"miss",x,z})}),
  T(()=>{const x=r(4,10);return SUB(x,r(1,x-1))},
   ()=>{const[n,m]=two(),o=O(),x=r(12,20),y=r(3,x-4);return mt(`${n} punya ${x} ${o}. ${n} memberikan ${y} ${o} kepada ${m}. Sisa ${o} ${n} ... buah.`,x-y,nums(x-y),"Soal Cerita Pengurangan",{k:"bar",x,y,op:"-"})},
   ()=>{const n=pick(NM),o=O(),x=r(8,12),y=r(2,5),z=y+r(1,3);return mt(`${n} punya ${x} ${o}. ${n} memberikan ${y} ${o}, lalu mendapat ${z} ${o} lagi. Sekarang ${n} punya ... ${o}.`,x-y+z,[x-y-z,x+y+z,x-y,x+y-z,x-y+z+1],"Soal Cerita Dua Langkah")}),
@@ -1085,7 +1085,7 @@ const K2A=[
   ()=>{const s=r(2,9),n=r(2,4);return mt(`${n} persegi dengan sisi ${s} cm disusun berjajar membentuk persegi panjang. Keliling persegi panjang itu ... cm.`,2*(n*s+s),[4*n*s,n*s*s,4*s*n+s,2*n*s],"Penalaran Keliling Gabungan Bangun")})];
 /* ---------- KELAS 2 · SEMESTER 2 (perkalian, pembagian, waktu, uang, pecahan) ---------- */
 const K2B=[
- T(()=>{const g=pick([2,3,4,5,10]),k=r(2,6);return mt(Array(k).fill(g).join(" + ")+" = ... × "+g,k,[k+1,k-1,g,k*g],"Perkalian (Penjumlahan Berulang)",{k:"mul",x:k,y:g})},
+ T(()=>{const g=pick([2,3,4,5,10]),k=r(2,6);return mt(Array(k).fill(g).join(" + ")+" = ... × "+g,k,[k+1,k-1,g,k*g],"Perkalian (Penjumlahan Berulang)",{k:"mul",x:k,y:g,h:1})},
   ()=>{const o=pick(OB),k=r(3,9),g=pick([2,3,4,5,10]);return mt(`Ada ${k} kantong. Tiap kantong berisi ${g} ${o}. Jumlah ${o} seluruhnya ... buah.`,k*g,[k+g,k*g+g,k*g-k,k*g+k],"Soal Cerita Perkalian",{k:"mul",x:k,y:g})},
   ()=>{const g=r(2,5),h=pick([2,3]);return mt(`Dalam sehari Dedi minum ${g} gelas air. Dalam ${h} minggu, Dedi minum ... gelas air.`,g*7*h,[g*7,g*h,g*7+h,g*7*h+g],"Soal Cerita Perkalian Bertingkat")}),
  T(()=>DIVQ(r(2,5),r(2,10)),
@@ -3538,6 +3538,159 @@ window.__X={ph:()=>G.X&&X?X.ph:null,ans:i=>xAnswer(i),st:()=>X};
 
 try{init3D()}catch(e){block("Perangkat tidak mendukung grafik 3D (WebGL).")}
 if(renderer)cekAkses();
+
+/* ===== v28: KONSEKUENSI SALAH JAWAB BENAR-BENAR BISA DIMAINKAN (Mendaki, Zombie, Restoran, MOBA, Mall) + SINKRONISASI SOAL ===== */
+/* Akar masalah sebelumnya: pemain mulai dengan 1 hati, jadi jawaban salah pertama langsung memicu "dying" -> game over,
+   dan alur konsekuensi (renang, Rumah Sakit, melamar kerja, recall, denda) tidak pernah sempat dimainkan.
+   Sekarang jawaban salah di 5 tema ini = jalani konsekuensinya (tanpa game over), lalu kembali ke soal yang sama. */
+(function(){
+const live=W=>!!(W&&G.on&&G.W===W&&!G.drive);
+const later=(ms,fn)=>{const W=G.W;setTimeout(()=>{if(live(W))fn()},ms)};
+const frz=()=>{G.st="wait";G.rd=0;G.armed=false;$("#ctl").hidden=true;$("#nv").style.display="none"};
+const unfrz=()=>{G.st="ask";G.mode="play";G.rd=0;$("#card").hidden=true;$("#ctl").hidden=false};
+const fade=(fn,ms)=>{const W=G.W;$("#fade").style.opacity=1;setTimeout(()=>{if(live(W))fn();$("#fade").style.opacity=0},ms||450)};
+const card=h=>{frz();const c=$("#card");c.innerHTML=h;c.hidden=false};
+/* jalan menuju titik tujuan (dengan pengaman bila terhalang benda) */
+function goTo(x,z,r,txt,name,cb){const W=G.W,tok={};unfrz();W.ph="go";W.gtok=tok;
+ wGo(x,z,r,txt,name,()=>{if(W.gtok!==tok)return;W.gtok=null;cb()});
+ setTimeout(()=>{if(live(W)&&W.gtok===tok&&W.ph==="go"){W.gtok=null;W.goal=null;$("#nv").style.display="none";W.wx=x;W.wz=z;cb()}},30000)}
+
+/* ---------- jawaban salah: tidak lagi game over, jalani konsekuensi tema ---------- */
+const _wAns=wAnswer;
+wAnswer=function(i){const W=G.W;if(!W||!W.pads||!W.pads[i]||!G.q)return;
+ if(i===G.q.ci)return _wAns(i);
+ const pd=W.pads[i],px=pd.x-W.wx,pz=pd.z-W.wz;
+ G.fc++;W.dying=false;pd.m.material.color.setHex(0xe74c3c);fbSprite("❌ SALAH",px,5-W.hy,pz,"#c62828");
+ W.ph="scene";W.goal=null;W.gtok=null;sfx("bad");flash("#e74c3c");hud();$("#hq").textContent="";
+ WK[W.id].bad(G.room)};
+
+/* ---------- salah 3x: tawarkan lapor guru SETELAH konsekuensi selesai ---------- */
+const _wRetry=wRetry;
+wRetry=function(m){const W=G.W;
+ if(W&&W.hlp){W.hlp=false;if(!W.pads.length){W.redo=true;W.hskip=true;return wAsk(G.room)}}
+ else if(W&&G.fc>=3&&!W.dying){W.hlp=true;W.ph="help";helpCard();return}
+ _wRetry(m)};
+const _wAsk=wAsk;
+wAsk=function(i){const W=G.W;
+ if(W&&W.redo&&G.fc>=3&&!W.hskip&&!W.hlp){W.hlp=true;W.ph="help";helpCard();return}
+ if(W){W.hskip=false;if(!W.redo)W.hlp=false}
+ _wAsk(i)};
+const _skip=skipTopic;
+skipTopic=function(){if(G.W){G.W.redo=false;G.W.hlp=false;G.W.hskip=false}_skip()};
+const _wKill=wKill;
+wKill=function(){const W=G.W;if(W&&W.aura&&typeof cur!=="undefined"&&cur)cur.remove(W.aura);if(typeof cur!=="undefined"&&cur){cur.rotation.x=0;cur.visible=true}_wKill()};
+
+/* ---------- MENDAKI: jatuh ke jurang bukan lagi game over; selalu berenang -> panjat -> lanjut soal ---------- */
+const _hz28=hazard;
+hazard=function(m){if(G.W&&G.W.id==="daki"){if(G.inv>0||G.st==="end"||G.rec)return;return dakiFall("haz")}return _hz28(m)};
+
+/* ---------- ZONA ZOMBIE: digigit -> terinfeksi -> Rumah Sakit -> kembali ke jalur menuju rumah ---------- */
+WK.zombi.bad=function(i){const W=G.W,z0=W.rings[i];W.zx=(W.zx||0)+1;
+ const zm=makeZ(),a=W.R()*6.283,sx=W.wx+Math.cos(a)*8,sz=W.wz+Math.sin(a)*8;zm.userData={hx:sx,hz:sz,st:"scene",ph:0};W.put(zm,sx,sz,0);
+ let bit=false,tt=0;toast("🧟 Zombie menerkam!");G.st="wait";
+ const f=dt=>{if(bit||!live(W))return;tt+=dt;const dx=W.wx-zm.position.x,dz=W.wz-zm.position.z,d=Math.hypot(dx,dz)||1,s=Math.min(d,11*dt);
+  zm.position.x+=dx/d*s;zm.position.z+=dz/d*s;zm.rotation.y=Math.atan2(dx,dz);
+  if(d<1.5||tt>1.8){bit=true;bite()}};
+ W.npc.push(f);
+ function bite(){sfx("bad");flash("#76ff03");boom(24,0,1.6,0);fbSprite("🧟 DIGIGIT!",0,5.4,0,"#33691e");
+  if(!W.aura){const au=sph(2.5,0x76ff03,0,2.3,0);au.material.transparent=true;au.material.opacity=.28;cur.add(au);W.aura=au}
+  W.inf=true;if(!W.infW){const t0=W.tick;W.tick=function(dt,t,nx,nz){if(W.inf)G.slow=Math.max(G.slow||0,.12);return t0.call(this,dt,t,nx,nz)};W.infW=1}
+  zm.userData={hx:zm.position.x,hz:zm.position.z,st:"chase",ph:0};W.zb.push(zm);
+  W.zb.forEach(m=>{if(m.userData.st==="sleep")m.userData.st="chase"});
+  toast("☣️ Terinfeksi virus zombie! Lari ke Rumah Sakit 🏥");
+  later(900,()=>{const hz=z0+26;W.hp=W.hp||{};
+   if(!W.hp[hz]){const h=new THREE.Group();h.add(box(10,5,6,0xffffff,0,2.5,0),box(10.4,.5,6.4,0xe53935,0,5.2,0),box(3,.8,.2,0xe53935,0,3.8,-3.1),box(.8,3,.2,0xe53935,0,3.8,-3.12),box(2,3,.3,0x90caf9,0,1.5,-3.1));
+    W.put(h,0,hz,0);W.sign("🏥 RUMAH SAKIT",0,8,hz,6);const dr=person(0xffffff,0xffcc99);dr.scale.setScalar(.95);W.put(dr,2.6,hz-4.2,0);W.rings.push(hz);W.hp[hz]=1}
+   goTo(0,hz-6,3,"🏥 Lari ke Rumah Sakit! (kamu terinfeksi)","Rumah Sakit",()=>{W.ph="scene";frz();sfx("life");flash("#00e676");boom(40,0,2,-1);
+    fbSprite("💉 DIVAKSIN",0,5.4,0,"#00897b");toast("💉 Virus zombie hilang! Kamu sehat lagi ✨");
+    later(1500,()=>{if(W.aura){cur.remove(W.aura);W.aura=null}W.inf=false;
+     goTo(0,z0+5,2.8,"🛣️ Kembali ke jalur menuju rumah","Jalur",()=>wRetry("🏠 Ayo lanjut ke rumah! Coba lagi 👇"))})})})}};
+
+/* ---------- RESTORAN: dipecat -> keluar -> melamar -> masuk lagi ---------- */
+const RJ=[["🍜","Warung Bu Sari",0xff8a65],["🍕","Pizza Bintang",0xef5350],["🍣","Sushi Star",0x42a5f5]];
+function plaza(W){if(W.plz)return W.plz;const PZ=62;
+ W.put(box(90,.12,70,0x9aa7b0,0,0,0),0,PZ,-.03);W.put(box(90,.14,6,0x546e7a,0,0,0),0,PZ+26,-.02);
+ const hr=new THREE.Group();hr.add(box(12,6,7,0x1565c0,0,3,0),box(12.4,.6,7.4,0xffffff,0,6.2,0),box(3,3.4,.3,0x90caf9,0,1.7,-3.6));W.put(hr,26,70,0);
+ W.sign("🏢 DINAS TENAGA KERJA",26,9.6,70,6.8);W.sign("📝 LOWONGAN",19,4.2,66,4.2);
+ const sh=[];RJ.forEach((j,k)=>{const x=(k-1)*22,b=new THREE.Group();b.add(box(12,7,8,j[2],0,3.5,0),box(13,.6,3.2,0xffffff,0,6.9,3.6),box(2.8,3.6,.3,0x5d4037,0,1.8,4.1));W.put(b,x,40,0);
+  W.sign(j[0]+" "+j[1],x,10,40,5.4);W.sign("📢 BUKA LOWONGAN",x,6,45,3.8);sh.push([x,47])});
+ [-30,-10,10,30].forEach(x=>{const l=new THREE.Group();l.add(cyl(.12,5,0x424242,0,2.5,0),sph(.35,0xfff59d,0,5.1,0));W.put(l,x,58,0)});
+ W.sign("🏙️ Di luar restoran",0,6,PZ+18,5.4);
+ return W.plz={PZ,hr:[18,66],sh}}
+WK.resto.bad=function(i){const W=G.W,tb=W.tbl[i],o=G.foodObj;
+ if(o&&o.parent)o.parent.remove(o);G.foodObj=null;G.pick=null;G.got=false;wClr();$("#hq").textContent="";
+ const sp=sph(.9,0xe53935,0,0,0);sp.scale.y=.12;W.put(sp,W.wx,W.wz,.1);
+ if(tb.bub)W.root.remove(tb.bub);tb.bub=W.sign("😠 DIPECAT!",tb.x,3.8,tb.z,3.6);
+ W.pf.forEach(f=>f.m.visible=true);W.xi=i;
+ sfx("bad");flash("#e74c3c");fbSprite("🔥 DIPECAT!",0,5.5,0,"#c62828");toast("🔥 Pesanan salah! Bos memecatmu");frz();
+ later(1000,()=>card('<h2>🔥 Kamu Dipecat!</h2><div class="fs">Pesanan salah, bos marah besar. Kamu harus keluar dari restoran ini, lalu melamar kerja lagi untuk melanjutkan tantangan.</div><button class="b go" data-z="rs-out">🚪 Keluar restoran</button>'))};
+function enterResto(){const W=G.W,tb=W.tbl[W.xi],ok=W.ord.k,pf=W.pf.find(f=>f.k===ok)||W.pf[0];
+ sfx("life");boom(30,0,2,0);
+ fade(()=>{W.wx=pf.x+7;W.wz=pf.z+5;cur.rotation.y=Math.PI;W.zc=0;
+  if(tb.bub)W.root.remove(tb.bub);tb.bub=W.sign("🍽️ "+FOODS[ok][0],tb.x,3.8,tb.z,3.6);W.pf.forEach(f=>f.m.visible=true);
+  W.redo=true;W.stage="pick";unfrz();W.ph="go";G.rd=0;W.goal={x:pf.x,z:pf.z,r:-1,t:"↩️ Ambil lagi "+FOODS[ok][0],n:"Dapur",cb:null};setT(W.goal.t);
+  toast("✅ Diterima kerja! Ambil lagi pesanan yang benar 🍽️")},500)}
+
+/* ---------- BELANJA MALL: diteriaki maling -> alarm -> Pos Satpam -> denda/klarifikasi -> kembali belanja ---------- */
+WK.mall.bad=function(){const W=G.W;W.mx=W.wx;W.mz=W.wz;let n=0;
+ const al=setInterval(()=>{if(!live(W)||++n>8){clearInterval(al);return}flash("#e53935");sfx("bad")},420);
+ W.mob(()=>{clearInterval(al);if(!live(W))return;frz();
+  const bx=0,bz=W.wz+7,bo=new THREE.Group();bo.add(box(4.2,1.3,1.6,0x1565c0,0,.65,0),box(4.4,.2,1.8,0xffffff,0,1.4,0));W.put(bo,bx+2.4,bz,0);
+  const gd=person(0x0d47a1,0xffcc99);gd.scale.setScalar(.95);W.put(gd,bx+2.4,bz+1.8,0,Math.PI);const sg=W.sign("👮 POS SATPAM",bx+2.4,5,bz,4.6);W.gb=[bo,gd,sg];
+  toast("🚨 Satpam memanggilmu! Jalan ke Pos Satpam");
+  goTo(bx,bz-1,3,"👮 Jalan ke Pos Satpam","Pos Satpam",()=>{W.ph="scene";sfx("bad");
+   card('<h2>🚨 Alarm Berbunyi!</h2><div class="fs">Kamu diteriaki "MALING!". Satpam berkata: selesaikan dulu sebelum belanja lagi.</div><button class="b go" data-z="ml-fine">💵 Bayar denda (⭐-5)</button><button class="b" data-z="ml-clar"'+(W.tot>0?"":" disabled")+'>🧾 Klarifikasi: tunjukkan struk'+(W.tot>0?"":" (belum ada struk)")+'</button>')})})};
+function mallBack(){const W=G.W;(W.gb||[]).forEach(o=>W.root.remove(o));W.gb=null;
+ goTo(W.mx,W.mz,3,"🛒 Kembali ke rak belanja","Rak",()=>wRetry("↩️ Kembali belanja, coba lagi 👇"))}
+
+/* ---------- ARENA MOBA: tembakan turret -> recall -> fountain base -> teleport -> kembali ke lane ---------- */
+WK.moba.bad=function(i){const W=G.W,tw=W.tw[i],last=i===QN()-1,a=tw.position.clone();a.y+=last?6:4;const b=new THREE.Vector3(W.wx,W.hy+1.5,W.wz);
+ frz();sfx("bad");fbSprite("🎯 Turret mengunci!",0,5.6,0,"#e65100");
+ W.orb(a,b,()=>{sfx("bad");flash("#ff7043");boom(25,0,1.5,0);fbSprite("💔 HP 0",0,5.2,0,"#c62828");toast("🔥 Kena tembakan turret!");cur.rotation.x=-1.2;
+  later(700,()=>{const rc=cyl(2.4,.15,0x00e5ff,W.wx,.1,W.wz,2.4),bm=cyl(1.5,18,0x80deea,W.wx,9,W.wz,1.5);
+   [rc,bm].forEach(o=>{o.material.transparent=true;o.material.opacity=.4;W.root.add(o)});const sg=W.sign("🌀 RECALL…",W.wx,7,W.wz,5);toast("🌀 Recall ke base… tunggu sebentar");sfx("ding");
+   later(2600,()=>{[rc,bm,sg].forEach(o=>W.root.remove(o));
+    fade(()=>{cur.rotation.x=0;W.wx=-9;W.wz=9;W.zc=0;G.slow=0;
+     if(!W.tp){W.tp=1;const pad=cyl(1.8,.2,0xab47bc,8,.1,9,1.8);pad.material.transparent=true;pad.material.opacity=.8;W.root.add(pad);W.sign("🌀 Teleport ke lane",8,4,9,4.6)}
+     toast("🏰 Di base! Jalan ke fountain untuk isi HP");
+     goTo(0,10,3,"⛲ Isi ulang HP di fountain base","Fountain",()=>{W.ph="scene";frz();sfx("life");flash("#00e676");boom(35,0,2,0);fbSprite("✨ HP PULIH",0,5.4,0,"#2e7d32");toast("✨ HP pulih penuh!");
+      later(1200,()=>goTo(8,9,2.4,"🌀 Naik teleport kembali ke lane","Teleport",()=>{W.ph="scene";frz();sfx("ding");boom(30,0,2,0);
+       fade(()=>{const sl=W.slots(i);W.wx=0;W.wz=sl[1][1]+6;W.zc=0;W.mch=true;wRetry("⚔️ Kembali ke lane! Coba lagi 👇")},500)}))})},500)})})})};
+
+/* ---------- tombol kartu konsekuensi (data-z) ---------- */
+$("#card").addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(!b)return;e.stopImmediatePropagation();
+ const W=G.W;if(!W||!G.on||b.disabled)return;const z=b.dataset.z;
+ if(z==="rs-out"){$("#card").hidden=true;sfx("tap");
+  fade(()=>{const P=plaza(W);W.wx=0;W.wz=P.PZ+24;cur.rotation.y=Math.PI;toast("🚶 Kamu di luar restoran. Cari Dinas Tenaga Kerja 🏢");
+   goTo(P.hr[0],P.hr[1],3.2,"🏢 Jalan ke Dinas Tenaga Kerja untuk melamar","Lowongan",()=>{W.ph="scene";sfx("ding");
+    card('<h2>📝 Melamar Kerja Baru</h2><div class="fs">Dinas Tenaga Kerja: pilih restoran yang membuka lowongan.</div>'+RJ.map((j,k)=>'<button class="b go" data-z="rs-job'+k+'">'+j[0]+" "+j[1]+"</button>").join(""))})},500)}
+ else if(z.indexOf("rs-job")===0){const k=+z.slice(6),j=RJ[k],P=plaza(W);$("#card").hidden=true;toast("✅ Lamaran diterima di "+j[1]+"! Seragam baru "+j[0]);sfx("life");flash("#2ecc71");fbSprite(j[0]+" DITERIMA",0,5.4,0,"#2e7d32");
+  goTo(P.sh[k][0],P.sh[k][1],2.8,"➡️ Masuk ke "+j[1],"Restoran",()=>{W.ph="scene";enterResto()})}
+ else if(z==="ml-fine"||z==="ml-clar"){$("#card").hidden=true;
+  if(z==="ml-fine"){G.score=Math.max(0,G.score-5);hud();boom(20,0,2,0);sfx("coin");toast("💵 Denda lunas (⭐-5). Silakan belanja lagi!")}else{sfx("ding");toast("🧾 Struk cocok, kamu tidak bersalah. Maaf ya!")}
+  mallBack()}},true);
+
+/* ===== SINKRONISASI SOAL: teks, gambar/persamaan, kunci jawaban, pilihan pengecoh dari satu sumber ===== */
+const NUM=s=>{const t=String(s).replace(/(\d)\.(\d{3})(?!\d)/g,"$1$2").replace(/(\d),(\d)/g,"$1.$2");return(t.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number)};
+const FEM=new Set(["Ani","Citra","Fitri","Gita","Intan","Dina","Rani","Sari","Tika","Rina","Anna","Lina","Mimi","Luna","Nina"]),MAL=new Set(["Budi","Dedi","Eko","Hadi","Joko","Dimas","Bayu","Tom","Ben","Sam","Dino","Bobo","Andi"]);
+function genderOK(t){const re=/\b(he|she|his|her|him|himself|herself)\b|\b([A-Za-z]+)\b/gi;let m,last=null;
+ while((m=re.exec(t))){if(m[1]){if(last){const g=/^(he|his|him|himself)$/i.test(m[1])?"m":"f";if(g!==last)return false}}else if(FEM.has(m[2]))last="f";else if(MAL.has(m[2]))last="m"}return true}
+const LEAKK=["bar","grp","cross","mul","div","pct","sq","rect","road","cvt","box","tube","dots","map","mix","cube","sqr"];
+function syncOK(q){if(!q||typeof q.t!=="string"||!Array.isArray(q.o))return false;
+ if(/undefined|NaN|\[object|Infinity/.test([q.t,q.a].concat(q.o).join("|")))return false;
+ if(new Set(q.o).size!==q.o.length||q.o.indexOf(q.a)<0||q.o[q.ci]!==q.a)return false;
+ if(q.mapel==="Bahasa Inggris"&&!genderOK(q.t))return false;
+ const I=q.ill,a=NUM(q.a);if(!I||a.length!==1)return true;const av=a[0];
+ if(I.k==="bar"){if(I.m==="miss"){if(I.z-I.x!==av)return false}else if(I.op==="+"){if(I.x+I.y!==av)return false}else if(I.op==="-"){if(I.x-I.y!==av)return false}}
+ else if(I.k==="mul"&&!I.h&&/^\d+ × \d+/.test(q.t)&&I.x*I.y!==av)return false;
+ const tn=NUM(q.t);if(I.h||LEAKK.indexOf(I.k)<0)return true;
+ for(const f in I){if(f==="k"||f==="op"||f==="m"||f==="h"||f==="e"||typeof I[f]==="object")continue;const n=NUM(I[f]);
+  if(n.length===1&&n[0]===av&&tn.indexOf(av)<0&&!(I.k==="bar"&&I.m==="miss"))return false}
+ return true}
+const _genQ=genQ;
+genQ=function(g,s,o){let q;for(let k=0;k<14;k++){q=_genQ(g,s,o);if(syncOK(q))return q}return q};
+})();
+
 </script>
 </body>
 </html>
