@@ -1302,6 +1302,249 @@ const RDG=(k,i)=>lv=>{const P=RD[k][i],q=P[2+lv];return ing(q[0],q[1],q[2],"Read
   out[s]=[...o,...add]});
  EN_[k]=out});
 })();
+/* ===== BANK SOAL SD v3 · MATEMATIKA (Kurikulum Merdeka Fase A–C) =====
+   Bentuk soal: cerita bertahap, pola & perbandingan, analisis kesalahan, data/tabel, uang, waktu, geometri, pecahan, persen, rasio.
+   Kesulitan dibedakan lewat jumlah langkah & penalaran (bukan menambah angka nol): Mudah = 1 langkah, Sedang = 2 langkah/konteks, Sulit = penalaran balik, analisis kesalahan, HOTS. */
+(function(){
+const F=v=>typeof v==="number"?fmt(v):String(v),rp=n=>"Rp"+fmt(n),sg=v=>v<0?"−"+(-v):String(v);
+const gc=(a,b)=>b?gc(b,a%b):a,lc=(a,b)=>a/gc(a,b)*b;
+const wr=(a,c)=>{a=String(a);const s=[];(c||[]).forEach(v=>{v=String(v);if(v!==a&&!s.includes(v)&&!/NaN|undefined|Infinity/.test(v))s.push(v)});return s};
+const Q=(t,a,c,top)=>{c=(c||[]).filter(v=>!(typeof v==="number"&&(v<0||!isFinite(v))));const A=F(a);let w=wr(A,c.map(F));if(typeof a==="number")for(let d=1;w.length<3&&d<80;d++)[a+d,a-d,a+10*d].forEach(v=>{if(v>=0&&!w.includes(F(v))&&F(v)!==A)w.push(F(v))});return mt(t,A,w,top)};
+const NM=["Ani","Budi","Citra","Dedi","Eko","Fitri","Gita","Hadi","Intan","Joko"],n3=()=>shuf([...NM]).slice(0,3);
+const HI={1:[20,100],2:[100,500],3:[500,1000],4:[2000,10000],5:[10000,50000],6:[50000,100000]};
+const DH={1:[[2,5],[10,25]],2:[[10,30],[30,90]],3:[[40,120],[60,200]],4:[[100,300],[150,400]],5:[[150,400],[200,600]],6:[[200,500],[300,900]]};
+const CT=[["Bu Tini","menjual","butir telur"],["Pak Anwar","memanen","buah mangga"],["Bu Sari","membuat","potong kue"],["Pak Dedi","mencetak","lembar poster"],["Bu Wati","menjahit","helai baju"],["Pak Rudi","mengumpulkan","botol bekas"]];
+/* 1. Cerita kontekstual bertahap */
+const STORY=(g,s)=>lv=>{const hi=HI[g][s-1],c=pick(CT),a=Math.max(2,Math.round(hi*.1)),b=Math.max(a+2,Math.round(hi*.25)),x=r(a,b),y=r(a,b),d=r(1,Math.max(2,Math.round(hi*.06))),z=y+d,T=x+y+z,w=r(Math.max(1,Math.round(T*.1)),Math.max(2,Math.round(T*.4)));
+ const base=`${c[0]} ${c[1]} ${F(x)} ${c[2]} pada hari Senin dan ${F(y)} ${c[2]} pada hari Selasa.`,rab=`Pada hari Rabu, ia ${c[1]} ${F(d)} ${c[2]} lebih banyak daripada hari Selasa.`;
+ if(lv===0)return Q(base+" Berapa jumlah seluruhnya selama dua hari itu?",x+y,[x,y,x+y+d,x+y-d],"Cerita Bertahap (1 Langkah)");
+ if(lv===1)return Q(`${base} ${rab} Berapa jumlah ${c[2]} selama tiga hari itu?`,T,[x+y+y,x+y+d,x+z,T+d],"Cerita Bertahap (2 Langkah)");
+ return Q(`${base} ${rab} Sebanyak ${F(w)} ${c[2]} dari seluruh hasil itu diberikan kepada tetangga. Berapa ${c[2]} yang tersisa?`,T-w,[T,T+w,x+y-w,T-w+d],"Cerita Bertahap (Multi-langkah)")};
+/* 2. Pola bilangan & pola berulang */
+const MOT=[["merah","kuning","kuning"],["biru","hijau"],["merah","putih","putih","biru"],["ungu","oranye","oranye"]],COLS=["merah","kuning","hijau","biru","putih","ungu","oranye"],PC=["Nomor rumah di satu sisi jalan:","Nomor kursi pada satu barisan:","Jumlah manik-manik pada tiap kalung:"];
+const PAT=g=>lv=>{const t=g<=2?0:g<=4?1:2;
+ if(t===0){const d=g===1?pick([2,3]):pick([2,5,10]),a=r(1,g===1?5:12),p=pick(PC);
+  if(lv===0)return Q(`${p} ${[0,1,2,3].map(i=>a+i*d).join(", ")}, ... Bilangan berikutnya adalah ...`,a+4*d,[a+5*d,a+3*d+1,a+4*d-1,a+d],"Pola Bilangan");
+  if(lv===1){const h=r(1,2);return Q(`${p} ${[0,1,2,3,4].map(i=>i===h+1?"…":a+i*d).join(", ")}. Bilangan yang hilang adalah ...`,a+(h+1)*d,[a+h*d,a+(h+2)*d,a+(h+1)*d+1,a+(h+1)*d-1],"Pola Bilangan (Bilangan Hilang)")}
+  const m=pick(MOT),L=m.length,n=r(2*L+1,g===1?5*L-1:6*L),ans=m[(n-1)%L],sq=[...m,...m].join(", ");
+  return mt(`Ani menyusun manik-manik dengan pola: ${sq}, dan seterusnya. Manik-manik ke-${n} berwarna ...`,ans,wr(ans,shuf([...COLS])).slice(0,3),"Pola Berulang (Penalaran Suku ke-n)")}
+ if(t===1){const a=r(2,9),d=r(3,9),n=r(6,10);
+  if(lv===0)return Q(`Hari ke-1 Dina membaca ${a} halaman, hari ke-2 membaca ${a+d} halaman, hari ke-3 membaca ${a+2*d} halaman, dan seterusnya bertambah ${d} halaman tiap hari. Pada hari ke-4 Dina membaca ... halaman.`,a+3*d,[a+4*d,a+3*d-1,a+2*d+d/3|0,a+d],"Pola Bilangan dalam Cerita");
+  if(lv===1)return Q(`Hari ke-1 Dina membaca ${a} halaman, hari ke-2 membaca ${a+d} halaman, hari ke-3 membaca ${a+2*d} halaman, dan seterusnya bertambah ${d} halaman tiap hari. Pada hari ke-${n} Dina membaca ... halaman.`,a+(n-1)*d,[a+n*d,a+(n-2)*d,a*n+d,n*d],"Pola Bilangan (Suku ke-n)");
+  const b=r(1,6),e=r(1,3),v=[b];for(let i=0;i<4;i++)v.push(v[i]+e+i);const nx=v[4]+e+4;
+  return Q(`Jumlah semut yang masuk ke sarang tiap menit membentuk pola: ${v.join(", ")}, ... Jumlah semut pada menit berikutnya adalah ...`,nx,[v[4]+(v[4]-v[3]),nx+1,nx-1,v[4]+e+5],"Pola Bilangan Bertingkat (Selisih Berubah)")}
+ const a=r(2,9),d=r(4,12),n=r(8,15);
+ if(lv===0){const k=pick([2,3]);return Q(`Pola bilangan: ${[1,2,3,4].map(i=>a*k**(i-1)).join(", ")}, ... Bilangan berikutnya adalah ...`,a*k**4,[a*k**4+a,a*k**3*(k+1),a*k**3+a,a*k**4-a],"Pola Bilangan (Dikali Tetap)")}
+ if(lv===1)return Q(`Pola bilangan: ${[0,1,2,3].map(i=>a+i*d).join(", ")}, ... Suku ke-${n} dari pola tersebut adalah ...`,a+(n-1)*d,[a+n*d,a+(n-2)*d,a*n+d,n*d],"Pola Bilangan (Suku ke-n)");
+ const V=a+(n-1)*d;return Q(`Pola bilangan: ${[0,1,2,3].map(i=>a+i*d).join(", ")}, ... Bilangan ${V} merupakan suku ke- ...`,n,[n+1,n-1,n+2,Math.round(V/d)],"Penalaran Pola Bilangan")};
+/* 3. Perbandingan & hubungan antarbilangan */
+const CMP=(g,s)=>lv=>{const hi=HI[g][s-1],a=Math.max(3,Math.round(hi*.15)),b=Math.max(a+6,Math.round(hi*.45)),nm=n3(),o=pick(["stiker","kartu bergambar","poin permainan"]),v=[];while(v.length<3){const x=r(a,b);if(!v.includes(x))v.push(x)}
+ const list=nm.map((n,i)=>`${n} ${F(v[i])}`).join(", "),mx=v.indexOf(Math.max(...v));
+ if(lv===0)return mt(`Dalam lomba mengumpulkan ${o}, hasilnya: ${list}. Siapa yang mengumpulkan paling banyak?`,nm[mx],nm.filter((x,i)=>i!==mx),"Membandingkan Data");
+ if(lv===1)return Q(`Dalam lomba mengumpulkan ${o}, hasilnya: ${list}. Berapa selisih antara pengumpul terbanyak dan tersedikit?`,Math.max(...v)-Math.min(...v),[Math.max(...v)+Math.min(...v),Math.max(...v)-v.sort((p,q)=>p-q)[1],Math.max(...v)-Math.min(...v)+1],"Selisih dan Perbandingan");
+ const d1=r(2,Math.max(3,Math.round(hi*.05))),d2=r(2,Math.max(3,Math.round(hi*.05))),c=r(d2+2,Math.max(d2+4,Math.round(hi*.4)));
+ return Q(`${nm[0]} mengumpulkan ${F(d1)} ${o} lebih banyak daripada ${nm[1]}. ${nm[1]} mengumpulkan ${F(d2)} ${o} lebih sedikit daripada ${nm[2]}. ${nm[2]} mengumpulkan ${F(c)} ${o}. Berapa ${o} yang dikumpulkan ${nm[0]}?`,c-d2+d1,[c+d1+d2,c-d1-d2,c+d1-d2,c-d2],"Penalaran Hubungan Antarbilangan")};
+/* 4. Analisis kesalahan pengerjaan */
+const carryPair=g=>{const L=g<=2?2:g===3?3:g===4?4:5;let a,b;do{a=r(10**(L-1),10**L-1);b=r(10**(L-2),10**(L-1)*9-1)}while((a%10)+(b%10)<10||a+b>=10**(L)*1.9);return[a,b]};
+const ERR=(g,s)=>lv=>{const[n]=n3();
+ if(lv===0){const ops=g<=2?["+","−"]:["+","−","×"];let op=pick(ops),a,b,v;
+  if(op==="×"){a=g===3?r(3,9):r(11,25);b=r(3,9);v=a*b}else if(op==="+"){a=r(Math.round(HI[g][s-1]*.2),Math.round(HI[g][s-1]*.5));b=r(2,Math.round(HI[g][s-1]*.3));v=a+b}else{a=r(Math.round(HI[g][s-1]*.3),Math.round(HI[g][s-1]*.6));b=r(2,Math.round(a*.5));v=a-b}
+  const st=x=>`${F(a)} ${op} ${F(b)} = ${F(x)}`;return mt("Manakah pernyataan yang benar?",st(v),[st(v+1),st(v-1),st(v+10),st(Math.max(0,v-10))].filter(x=>x!==st(v)),"Memeriksa Pernyataan Hitung")}
+ if(lv===1){const op=g<=2?pick(["+","−"]):pick(["+","−","×"]);let a,b,v;
+  if(op==="×"){a=g===3?r(12,49):r(21,99);b=r(3,9);v=a*b}else if(op==="+"){a=r(Math.round(HI[g][s-1]*.2),Math.round(HI[g][s-1]*.5));b=r(Math.round(HI[g][s-1]*.1),Math.round(HI[g][s-1]*.3));v=a+b}else{a=r(Math.round(HI[g][s-1]*.4),Math.round(HI[g][s-1]*.7));b=r(Math.round(HI[g][s-1]*.1),Math.round(a*.5));v=a-b}
+  const x=v+pick([-10,10,-1,1]);return Q(`${n} mengerjakan ${F(a)} ${op} ${F(b)} = ${F(x)}. Hasil yang benar adalah ...`,v,[x,v+2,v-2,v+10,v-10],"Memeriksa Hasil Hitungan")}
+ const ty=g===1?0:g===2?pick([1,2]):g<=4?pick([1,2,3]):pick([1,2,3,4]);
+ if(ty===0){const a=r(11,15),b=r(2,5);return mt(`${n} mengerjakan ${a} − ${b} = ${a+b}. Kesalahan ${n} adalah ...`,"menjumlahkan, seharusnya mengurangi",["mengurangi angka yang salah","sudah benar","menghitung satuan saja"],"Analisis Kesalahan")}
+ if(ty===1){const[a,b]=carryPair(g);return mt(`${n} menghitung ${F(a)} + ${F(b)} = ${F(a+b-10)}. Kesalahan ${n} adalah ...`,"lupa menambahkan angka simpanan (1 puluhan)",["salah menjumlahkan angka satuan","menukar tempat puluhan dan satuan","mengurangi, bukan menjumlahkan"],"Analisis Kesalahan (Menyimpan)")}
+ if(ty===2){const L=g<=2?2:g===3?3:4;let a,b;do{a=r(10**(L-1),10**L-1);b=r(10**(L-2),a-1)}while((a%10)>=(b%10)||Math.floor(a/10)<=Math.floor(b/10));const W=(Math.floor(a/10)-Math.floor(b/10))*10+(b%10-a%10);
+  return mt(`${n} menghitung ${F(a)} − ${F(b)} = ${F(W)}. Kesalahan ${n} adalah ...`,"mengurangi satuan secara terbalik tanpa meminjam dari puluhan",["menjumlahkan, bukan mengurangi","salah mengurangi angka puluhan","tidak ada kesalahan"],"Analisis Kesalahan (Meminjam)")}
+ if(ty===3){const a=r(3,9),b=r(3,9);return mt(`${n} menghitung ${a} × ${b} = ${a+b}. Kesalahan ${n} adalah ...`,"menjumlahkan, seharusnya mengalikan",["membagi, bukan mengalikan","sudah benar","salah menulis angka"],"Analisis Kesalahan (Operasi)")}
+ const P=pick([[2,3],[2,5],[3,4],[3,5],[4,5]]),b1=P[0],b2=P[1];
+ if(Math.random()<.5)return mt(`${n} menghitung 1/${b1} + 1/${b2} = 2/${b1+b2}. Kesalahan ${n} adalah ...`,"menjumlahkan pembilang dan penyebut tanpa menyamakan penyebut",["mengalikan kedua pecahan","menyamakan penyebut tetapi lupa menjumlahkan pembilang","tidak ada kesalahan"],"Analisis Kesalahan (Pecahan)");
+ return mt(`${n} menghitung 1/${b1} + 1/${b2} = 2/${b1+b2}. Hasil yang benar adalah ...`,`${b1+b2}/${b1*b2}`,[`2/${b1+b2}`,`1/${b1*b2}`,`${b1*b2}/${b1+b2}`],"Analisis Kesalahan (Hasil Benar Pecahan)")};
+/* 5. Data / tabel sederhana */
+const DT=[["penjualan es teh di kantin","gelas"],["pengunjung perpustakaan","orang"],["botol plastik yang dikumpulkan kelas","botol"]],DY=["Senin","Selasa","Rabu","Kamis"];
+const DATA=(g,s)=>lv=>{const[lo,hi]=DH[g][s-1],dt=pick(DT);let v;
+ if(g>=5){const m=r(lo+20,hi-20),a=r(2,Math.max(3,Math.min(m-lo,20))),b=a+r(1,6);v=shuf([m+a,m-a,m+b,m-b]);var mean=m}else{v=[];while(v.length<4){const x=r(lo,hi);if(!v.includes(x))v.push(x)}}
+ const tx=`Data ${dt[0]} selama empat hari: ${DY.map((d,i)=>d+" "+F(v[i])).join(", ")} ${dt[1]}.`,tot=v.reduce((p,q)=>p+q,0),mx=v.indexOf(Math.max(...v));
+ if(lv===0)return mt(`${tx} Pada hari apa ${dt[0]} paling banyak?`,DY[mx],DY.filter((d,i)=>i!==mx),"Membaca Data");
+ if(g<=4){if(lv===1)return Q(`${tx} Berapa jumlah seluruhnya selama empat hari itu?`,tot,[tot-v[0],tot+10,tot-10,v[mx]*4],"Data: Jumlah");
+  const tg=tot+r(Math.max(2,Math.round(tot*.05)),Math.max(4,Math.round(tot*.2)));return Q(`${tx} Targetnya selama empat hari adalah ${F(tg)} ${dt[1]}. Berapa ${dt[1]} lagi yang masih dibutuhkan agar target tercapai?`,tg-tot,[tg,tg+tot,tg-v[mx],tg-tot+10],"Data: Penalaran Target")}
+ if(lv===1)return Q(`${tx} Rata-rata ${dt[0]} per hari adalah ...`,mean,[tot,mean+2,mean-2,Math.round(tot/3)],"Data: Rata-rata");
+ const k=r(2,6);return Q(`${tx} Agar rata-rata lima hari menjadi ${F(mean+k)} ${dt[1]}, hari Jumat harus mencapai ... ${dt[1]}.`,mean+5*k,[mean+k,mean+4*k,5*k,mean+6*k],"Data: Rata-rata (HOTS)")};
+/* 6. Uang */
+const IT=["buku tulis","pensil","penghapus","penggaris","pulpen","roti","susu kotak"];
+const MONEY=g=>lv=>{const u=g<=2?500:g<=4?500:1000,mx=g===2?10:g<=4?30:g===5?60:120,[i1,i2]=shuf([...IT]).slice(0,2),[n]=n3(),a=r(2,mx)*u,b=r(2,mx)*u,tot=a+b,P=[5000,10000,20000,50000,100000,200000,500000].find(x=>x>tot);
+ if(lv===0)return Q(`${n} membeli ${i1} seharga ${rp(a)} dan ${i2} seharga ${rp(b)}. Berapa total yang harus dibayar?`,tot,[a,b,tot+u,Math.abs(a-b)],"Uang (Total Belanja)");
+ if(lv===1)return mt(`${n} membeli ${i1} seharga ${rp(a)} dan ${i2} seharga ${rp(b)}, lalu membayar dengan uang ${rp(P)}. Uang kembaliannya adalah ...`,rp(P-tot),[rp(tot),rp(P-tot+u),rp(P-a),rp(P+tot)],"Uang (Kembalian)");
+ if(g<=4){const i=pick(IT),uA=r(2,8)*500,uB=Math.max(500,uA+pick([-1,1])*r(1,3)*500),nA=r(2,4),nB=nA+r(1,3),w=uA<uB?"Toko A":"Toko B",l=w==="Toko A"?"Toko B":"Toko A",df=Math.abs(uA-uB);
+  return mt(`Toko A menjual ${nA} ${i} seharga ${rp(nA*uA)}, sedangkan Toko B menjual ${nB} ${i} seharga ${rp(nB*uB)}. Jika dibandingkan harga per buah, yang lebih murah adalah ...`,`${w}, selisih ${rp(df)} per buah`,[`${l}, selisih ${rp(df)} per buah`,`${w}, selisih ${rp(df+500)} per buah`,`${l}, selisih ${rp(df+500)} per buah`],"Uang (Membandingkan Harga Satuan)")}
+ let H,p,pot,A,B;do{H=pick([40000,60000,80000,100000,120000,200000]);p=pick([10,20,25,30,40,50]);pot=r(3,Math.round(H/4000))*1000;A=H*(100-p)/100;B=H-pot}while(A===B);
+ const w=A<B?"Toko A":"Toko B",l=w==="Toko A"?"Toko B":"Toko A",df=Math.abs(A-B);
+ return mt(`Sebuah tas seharga ${rp(H)}. Toko A memberi diskon ${p}%, sedangkan Toko B memberi potongan langsung ${rp(pot)}. Harga akhir yang lebih murah ada di ...`,`${w}, selisih ${rp(df)}`,[`${l}, selisih ${rp(df)}`,`${w}, selisih ${rp(df+1000)}`,`${l}, selisih ${rp(df+1000)}`],"Uang (Diskon vs Potongan)")};
+/* 7. Waktu */
+const TM=m=>"pukul "+Math.floor(m/60)+"."+String(m%60).padStart(2,"0"),DR=m=>(m>=60?Math.floor(m/60)+" jam":"")+(m%60?(m>=60?" ":"")+m%60+" menit":"");
+const TIME=g=>lv=>{const st=g===2?15:5,s0=r(5,12)*60+r(0,60/st-1)*st,[n]=n3();
+ if(lv===0){const d=r(1,g===2?4:8)*st;return mt(`${n} berangkat ke sekolah pada ${TM(s0)}. Perjalanan memerlukan waktu ${d} menit. ${n} tiba di sekolah pada ...`,TM(s0+d),[TM(s0+d+10),TM(s0+d-10),TM(s0-d),TM(s0+d+60)],"Waktu (Menghitung Waktu Tiba)")}
+ if(lv===1){const d=r(1,3)*60+r(1,3)*15;return mt(`Sebuah film dimulai pada ${TM(s0)} dan berlangsung ${DR(d)}. Film itu selesai pada ...`,TM(s0+d),[TM(s0+d+15),TM(s0+d-15),TM(s0+d+60),TM(s0+d-60)],"Waktu (Durasi)")}
+ const d1=r(1,2)*60+r(1,3)*15,ist=r(1,3)*10;
+ if(Math.random()<.5)return mt(`Pelajaran olahraga dimulai pada ${TM(s0)} dan berlangsung ${DR(d1)}. Setelah itu ada istirahat ${ist} menit. Pelajaran berikutnya dimulai pada ...`,TM(s0+d1+ist),[TM(s0+d1),TM(s0+d1+ist+15),TM(s0+d1-ist),TM(s0+d1+ist+60)],"Waktu (Dua Tahap)");
+ return mt(`Kegiatan membersihkan kelas selesai pada ${TM(s0+d1)} setelah berlangsung ${DR(d1)}. Kegiatan itu dimulai pada ...`,TM(s0),[TM(s0+d1+d1),TM(s0+15),TM(s0-15),TM(s0+d1-30)],"Waktu (Penalaran Balik)")};
+/* 8. Perkalian & pembagian dalam konteks */
+const MC=[["rak","buku"],["kotak","pensil warna"],["keranjang","jeruk"],["toples","kue kering"]];
+const MULDIV=g=>lv=>{const mx=[0,0,6,9,15,25,40][g],c=pick(MC),p=r(2,mx),q=r(2,Math.min(mx,12)),T=p*q;
+ if(lv===0)return Q(`Di sebuah toko ada ${p} ${c[0]}. Setiap ${c[0]} berisi ${q} ${c[1]}. Berapa ${c[1]} seluruhnya?`,T,[p+q,T+p,T-q,T+q],"Perkalian dalam Konteks");
+ if(lv===1){if(g===2){const k=r(2,5),e=r(2,6);return Q(`${k*e} ${c[1]} dibagi rata ke dalam ${k} ${c[0]}. Setiap ${c[0]} berisi ... ${c[1]}.`,e,[k*e/ k+1,k,k*e-k,e+2],"Pembagian dalam Konteks")}
+  const k=r(3,9),qq=r(2,Math.max(3,mx)),rm=r(1,k-1),x=k*qq+rm;return mt(`${F(x)} ${c[1]} dimasukkan ke dalam ${c[0]} yang masing-masing memuat ${k} ${c[1]}. Banyak ${c[0]} yang terisi penuh dan sisa ${c[1]} adalah ...`,`${qq} ${c[0]}, sisa ${rm}`,[`${qq+1} ${c[0]}, sisa ${rm}`,`${qq} ${c[0]}, sisa ${k-rm}`,`${qq+1} ${c[0]}, sisa ${k-rm}`,`${qq-1} ${c[0]}, sisa ${rm+k}`],"Pembagian dengan Sisa")}
+ let k,w,e,tries=0;do{k=r(2,9);w=T%k+k*r(0,Math.floor(T*.2/k));if(w===0)w=k;e=(T-w)/k;tries++}while((e<2||w>=T||!Number.isInteger(e))&&tries<200);
+ if(!Number.isInteger(e)||e<2){k=2;w=T%2||2;e=(T-w)/2}
+ return Q(`Ada ${p} ${c[0]}. Setiap ${c[0]} berisi ${q} ${c[1]}. Sebanyak ${w} ${c[1]} rusak dan dibuang. Sisanya dibagi rata kepada ${k} anak. Setiap anak menerima ... ${c[1]}.`,e,[T-w,Math.floor(T/k),e+1,e-1],"Cerita Multi-langkah (× − ÷)")};
+/* 9. Pecahan */
+const fr=(a,b)=>a+"/"+b;
+const FRAC=g=>lv=>{const[n1,n2]=n3(),it=pick(["roti","pizza","semangka"]);
+ if(lv===0){let d1=r(2,8),d2=r(2,8);while(d2===d1)d2=r(2,8);const w=d1<d2?n1:n2;return mt(`${n1} makan 1/${d1} bagian ${it} dan ${n2} makan 1/${d2} bagian ${it} yang sama besar. Siapa yang makan lebih banyak?`,w,[w===n1?n2:n1,"Sama banyak"],"Membandingkan Pecahan (Cerita)")}
+ if(lv===1||g===3){const d=pick([6,8,10]),a=r(1,Math.floor((d-2)/2)),b=r(1,d-1-a);return mt(`Sebuah ${it} dibagi menjadi ${d} bagian sama besar. ${n1} makan ${a} bagian dan ${n2} makan ${b} bagian. Bagian ${it} yang tersisa adalah ...`,fr(d-a-b,d),[fr(a+b,d),fr(d-a,d),fr(d-b,d),fr(d-a-b,d+1)],"Penalaran Pecahan (Sisa)")}
+ const d=pick([4,5,6,8,10]),a=r(1,Math.floor(d/2)-(d===4?1:0)||1),b=r(1,Math.max(1,d-1-a)),T=d*r(3,9);
+ return Q(`Dari ${T} siswa, ${fr(a,d)} bagian membawa bekal nasi dan ${fr(b,d)} bagian membawa roti. Sisanya tidak membawa bekal. Banyak siswa yang tidak membawa bekal adalah ...`,T-T/d*(a+b),[T/d*(a+b),T-T/d*a,T/d,T-(a+b)],"Pecahan dari Kumpulan (Multi-langkah)")};
+/* 10. Geometri & pengukuran */
+const SHP=[["Aku punya 4 sisi sama panjang dan 4 sudut siku-siku. Aku adalah ...","persegi",["segitiga","lingkaran","persegi panjang"]],["Aku punya 3 sisi dan 3 sudut. Aku adalah ...","segitiga",["persegi","lingkaran","persegi panjang"]],["Aku tidak punya sudut dan sisiku melengkung. Aku adalah ...","lingkaran",["segitiga","persegi","persegi panjang"]]];
+const GEOM=(g,s)=>lv=>{
+ if(g===1){if(lv===0){const x=pick(SHP);return mt(x[0],x[1],x[2],"Sifat Bangun Datar")}
+  if(lv===1)return mt("Aku punya 4 sisi dan 4 sudut siku-siku. Sisi yang berhadapan sama panjang, tetapi sisi yang bersebelahan tidak sama panjang. Aku adalah ...","persegi panjang",["persegi","segitiga","lingkaran"],"Penalaran Bangun Datar");
+  const a=r(1,2),b=r(1,3);return Q(`Ani memotong kertas menjadi ${a} persegi dan ${b} segitiga. Berapa jumlah seluruh sudut dari semua potongan itu?`,4*a+3*b,[a+b,4*b+3*a,4*a+3*b+1,4*a+3*b-1],"Penalaran Bangun Datar (Banyak Sudut)")}
+ if(g===2){const m=r(1,2),cm=r(20,70);if(lv===0)return Q(`Pita merah panjangnya ${cm+20} cm dan pita biru ${cm} cm. Pita merah lebih panjang ... cm daripada pita biru.`,20,[10,30,cm,40],"Pengukuran Panjang (Selisih)");
+  if(lv===1)return Q(`Seutas tali panjangnya ${m} m. Tali itu dipotong ${cm} cm. Sisa tali ... cm.`,m*100-cm,[m*100+cm,cm,m*100-cm+10,m*100-cm-10],"Pengukuran Panjang (Meter dan Sentimeter)");
+  const c1=r(20,60),c2=r(10,30);return Q(`Seutas tali panjangnya ${m+1} m. Tali itu dipotong ${c1} cm, kemudian dipotong lagi ${c2} cm. Sisa tali ... cm.`,(m+1)*100-c1-c2,[(m+1)*100-c1,(m+1)*100+c1+c2,(m+1)*100-c1-c2+10,m*100-c1-c2],"Pengukuran Panjang (Dua Pemotongan)")}
+ if(g<=4){const p=g===3?r(5,15):r(10,40),l=r(2,Math.max(3,p-1)),K=2*(p+l);
+  if(s===1){if(lv===0)return Q(`Sebuah taman berbentuk persegi panjang dengan panjang ${p} m dan lebar ${l} m. Keliling taman itu ... m.`,K,[p*l,p+l,K+p,K-l],"Keliling Persegi Panjang");
+   if(lv===1){const hg=r(2,9)*1000;return mt(`Sebuah taman berbentuk persegi panjang dengan panjang ${p} m dan lebar ${l} m. Di sekelilingnya dipasang pagar. Harga pagar ${rp(hg)} per meter. Biaya seluruhnya adalah ...`,rp(K*hg),[rp(p*l*hg),rp((p+l)*hg),rp(K*hg+hg),rp(K*hg-hg)],"Keliling dalam Konteks")}
+   return Q(`Keliling sebuah kebun persegi panjang adalah ${K} m. Jika panjang kebun ${p} m, maka lebar kebun ... m.`,l,[K/2,K-p,K/2+p,l+1],"Penalaran Keliling (Mencari Sisi)")}
+  if(lv===0)return Q(`Sebuah lantai berbentuk persegi panjang dengan panjang ${p} m dan lebar ${l} m. Luas lantai itu ... m².`,p*l,[K,p+l,p*l+p,p*l-l],"Luas Persegi Panjang");
+  if(lv===1){const p2=r(2,p),l2=r(2,l+3);return Q(`Bangun gabungan tersusun dari dua persegi panjang yang tidak saling menutupi. Persegi panjang pertama berukuran ${p} cm × ${l} cm dan yang kedua ${p2} cm × ${l2} cm. Luas seluruh bangun itu ... cm².`,p*l+p2*l2,[p*l,(p+p2)*(l+l2),p*l+p2*l2+p,2*(p+l)+2*(p2+l2)],"Luas Bangun Gabungan")}
+  return Q(`Luas sebuah persegi panjang adalah ${p*l} cm² dan panjangnya ${p} cm. Keliling persegi panjang itu ... cm.`,K,[p*l,p+l,K+p,K/2],"Penalaran Luas dan Keliling")}
+ if(g===5){if(s===1){const a=2*r(3,12),t=r(4,12),b=r(3,12),p=2*r(3,10),l=r(3,9);
+   if(lv===0)return Q(`Sebuah segitiga memiliki alas ${a} cm dan tinggi ${t} cm. Luas segitiga itu ... cm².`,a*t/2,[a*t,a+t,a*t/2+t,a*t/2-a],"Luas Segitiga");
+   if(lv===1)return Q(`Sebuah trapesium memiliki sisi sejajar ${a} cm dan ${a+2*b} cm serta tinggi ${2*t} cm. Luas trapesium itu ... cm².`,(2*a+2*b)*t,[(2*a+2*b)*2*t,a*(a+2*b)*t,(2*a+2*b)*t/2,(2*a+2*b)*t+a],"Luas Trapesium");
+   return Q(`Sebuah bangun tersusun dari persegi panjang berukuran ${p} cm × ${l} cm dan sebuah segitiga di atasnya dengan alas ${p} cm dan tinggi ${t} cm. Luas seluruh bangun itu ... cm².`,p*l+p*t/2,[p*l+p*t,p*l,p*t/2,p*l+t],"Luas Bangun Gabungan")}
+  const a=r(3,10),b=r(3,9),c=r(2,8),d=pick([2,3,4,5]),h=d*r(1,3),aa=r(2,6);
+  if(lv===0)return Q(`Sebuah kubus memiliki panjang rusuk ${a} cm. Volume kubus itu ... cm³.`,a**3,[a*a,3*a,6*a*a,a**3+a],"Volume Kubus");
+  if(lv===1)return Q(`Sebuah balok berukuran panjang ${a+b} cm, lebar ${b} cm, dan tinggi ${c} cm. Volume balok itu ... cm³.`,(a+b)*b*c,[(a+b)*b+c,2*((a+b)*b+(a+b)*c+b*c),(a+b)*b*c+b,(a+b+b+c)*2],"Volume Balok");
+  const num=r(1,d-1);return Q(`Sebuah bak berukuran panjang ${a+3} dm, lebar ${b} dm, dan tinggi ${h} dm. Bak itu diisi air sebanyak ${fr(num,d)} bagian. Jika 1 dm³ = 1 liter, banyak air dalam bak ... liter.`,(a+3)*b*h*num/d,[(a+3)*b*h,(a+3)*b*h/d,(a+3)*b*num,(a+3)*b*h*num/d+b],"Volume dan Kapasitas (Penalaran)")}
+ /* kelas 6 */
+ if(s===1){const k=r(1,4),d=7*2*k,rr=7*k;
+  if(lv===0)return Q(`Sebuah lingkaran berdiameter ${d} cm. Keliling lingkaran itu ... cm (π = 22/7).`,22*d/7,[d*2,22*d/7+d,22*rr/7,3*d],"Keliling Lingkaran");
+  if(lv===1)return Q(`Sebuah lingkaran berjari-jari ${rr} cm. Luas lingkaran itu ... cm² (π = 22/7).`,22*rr*rr/7,[44*rr/7,22*rr/7*2,22*rr*rr/7+rr,3*rr*rr],"Luas Lingkaran");
+  const d2=pick([28,35,42,56,70]),n=r(10,50);return Q(`Sebuah roda sepeda berdiameter ${d2} cm. Roda itu berputar ${n} kali. Jarak yang ditempuh sepeda ... cm (π = 22/7).`,22*d2/7*n,[d2*n,22*d2/7,22*d2/7*n/2,22*d2/7*(n+1)],"Penalaran Keliling Lingkaran")}
+ const a=r(3,9);
+ if(lv===0)return Q(`Sebuah kubus berpanjang rusuk ${a} cm. Luas seluruh permukaan kubus itu ... cm².`,6*a*a,[a*a,4*a*a,a**3,12*a],"Luas Permukaan Kubus");
+ if(lv===1){const p=r(3,9),l=r(2,6),t=r(2,6),p2=r(2,6),l2=l,t2=r(2,6);return Q(`Dua balok disusun menjadi satu bangun tanpa ada bagian yang tumpang tindih. Balok pertama berukuran ${p} cm × ${l} cm × ${t} cm dan balok kedua ${p2} cm × ${l2} cm × ${t2} cm. Volume bangun gabungan ... cm³.`,p*l*t+p2*l2*t2,[p*l*t,(p+p2)*l*(t+t2),p*l*t+p2*l2*t2+l,p*l*t*p2*l2*t2],"Volume Bangun Ruang Gabungan")}
+ return Q(`Volume sebuah kubus adalah ${a**3} cm³. Luas seluruh permukaan kubus itu ... cm².`,6*a*a,[a*a,a**3*6,4*a*a,12*a],"Penalaran Volume dan Luas Permukaan")};
+/* 11. Persen */
+const PERSEN=g=>lv=>{const[n]=n3();
+ if(lv===0){const N=pick([40,80,120,200,400]),p=pick([5,10,20,25,50,75]);return Q(`Dari ${N} siswa, ${p}% mengikuti ekskul pramuka. Banyak siswa yang mengikuti pramuka ... orang.`,N*p/100,[N*p/10,N-N*p/100+p,N*p/100+p,N/p],"Persen dari Jumlah")}
+ if(lv===1){const H=pick([40000,60000,80000,120000]),p=pick([10,20,25,50]);return mt(`Sebuah baju seharga ${rp(H)} didiskon ${p}%. Harga yang harus dibayar ${n} adalah ...`,rp(H*(100-p)/100),[rp(H*p/100),rp(H-p),rp(H*(100-p)/100+H/10),rp(H+H*p/100)],"Persen (Diskon)")}
+ if(Math.random()<.5){const H=pick([200000,400000,600000]),p=pick([10,20,25]),V=pick([5000,10000,20000]);return mt(`Sebuah sepeda seharga ${rp(H)} didiskon ${p}%, lalu ${n} memakai voucher ${rp(V)}. Uang yang dibayar ${n} adalah ...`,rp(H*(100-p)/100-V),[rp(H*(100-p)/100),rp(H*(100-p)/100+V),rp(H-V),rp(H*p/100-V)],"Persen (Diskon dan Voucher)")}
+ const N=pick([200,300,400,500,600,800]),p1=pick([10,20,25,30,35]),p2=pick([15,20,25,30]);return Q(`Sebanyak ${p1}% siswa suka sepak bola dan ${p2}% suka bulu tangkis. Sisanya, ${N*(100-p1-p2)/100} siswa, suka renang. Jumlah seluruh siswa adalah ...`,N,[N*(100-p1-p2)/100,N-N*(p1+p2)/100,N+p1+p2,N/2],"Penalaran Persen (Mencari Keseluruhan)")};
+/* 12. FPB & KPK */
+const PR=[[6,8],[8,12],[12,18],[10,15],[9,12],[12,20],[15,20],[18,24],[24,36],[16,24]];
+const KPK=g=>lv=>{const[a,b]=pick(PR),L=lc(a,b),G=gc(a,b);
+ if(lv===0)return Q(`KPK dari ${a} dan ${b} adalah ...`,L,[a*b,G,a+b,L+a],"KPK dua Bilangan");
+ if(lv===1)return Q(`Lampu A menyala tiap ${a} detik dan lampu B menyala tiap ${b} detik. Keduanya menyala bersamaan pada detik ke-0. Keduanya akan menyala bersamaan lagi pada detik ke- ...`,L,[a*b,a+b,G,L/2],"KPK dalam Cerita");
+ return Q(`Pita sepanjang ${a*3} m dan ${b*3} m dipotong menjadi potongan sama panjang yang sepanjang mungkin tanpa sisa. Banyak potongan seluruhnya ada ... potong.`,(a*3+b*3)/(G*3),[a*3/(G*3),a*3+b*3,(a*3+b*3)/(G*3)+1,G*3],"FPB dalam Cerita (Penalaran)")};
+/* 13. Perbandingan, skala, bilangan bulat */
+const RATIO=g=>lv=>{
+ if(lv===0){const a=r(2,6),b=a+r(1,4),k=r(2,9),[n]=n3();return Q(`Perbandingan banyak kelereng ${n} dan Dina adalah ${a} : ${b}. Jika kelereng ${n} ada ${a*k}, kelereng Dina ada ...`,b*k,[a*k,(a+b)*k,b*k+a,b+k],"Perbandingan Senilai")}
+ if(lv===1){if(Math.random()<.5){const a=r(2,5),b=a+r(1,4),k=r(2,9)*1000;return mt(`Uang Rp${fmt((a+b)*k)} dibagikan kepada Ani dan Budi dengan perbandingan ${a} : ${b}. Bagian Budi adalah ...`,rp(b*k),[rp(a*k),rp((a+b)*k/2),rp(b*k+k),rp((a+b)*k-k)],"Perbandingan (Membagi)")}
+  const s=pick([100000,200000,500000]),x=r(2,9);return Q(`Pada peta berskala 1 : ${fmt(s)}, jarak dua kota adalah ${x} cm. Jarak sebenarnya ... km.`,x*s/100000,[x*s/1000,x*s,x,x*s/100000+1],"Skala pada Peta")}
+ const w=pick([4,6,8,12]),dd=pick([15,18,24]),w2=pick([x=>x*2,x=>x*3/2].map(f=>f(w)).filter(v=>Number.isInteger(v)&&(w*dd)%v===0)),days=w*dd/w2;
+ return Q(`${w} pekerja dapat menyelesaikan sebuah pekerjaan dalam ${dd} hari. Jika pekerjanya menjadi ${w2} orang dengan kemampuan sama, pekerjaan itu selesai dalam ... hari.`,days,[dd+(w2-w),dd*w2/w,dd*2,dd],"Perbandingan Berbalik Nilai")};
+const BULAT=g=>lv=>{const t=-r(2,6),u=r(5,12),d=r(2,u+2);
+ if(lv===0)return mt(`Suhu di sebuah puncak gunung pada pagi hari ${sg(t)}°C. Siang hari suhu naik ${u}°C. Suhu siang hari adalah ...`,sg(t+u)+"°C",[sg(t-u)+"°C",sg(u-t)+"°C",sg(t+u+1)+"°C"],"Bilangan Bulat (Suhu)");
+ if(lv===1)return mt(`Sebuah kapal selam berada pada kedalaman ${-t*10} m di bawah permukaan laut (${sg(t*10)} m). Kapal naik ${u} m. Posisi kapal sekarang adalah ...`,sg(t*10+u)+" m",[sg(t*10-u)+" m",sg(-(t*10)+u)+" m",sg(t*10+2*u)+" m"],"Bilangan Bulat (Posisi)");
+ return mt(`Suhu pagi hari ${sg(t)}°C, naik ${u}°C pada siang hari, lalu turun ${d}°C pada malam hari. Selisih suhu malam dan suhu pagi adalah ...`,sg(u-d)+"°C",[sg(u+d)+"°C",sg(t+u-d)+"°C",sg(d-u+1)+"°C",sg(u-d+2)+"°C"].filter(x=>x!==sg(u-d)+"°C"),"Penalaran Bilangan Bulat (Dua Tahap)")};
+/* Perakitan: soal lama dipertahankan; soal baru ditambahkan dan menggantikan sebagian slot lama pada level Sulit */
+const SL=(g,s)=>{const a=[STORY(g,s),PAT(g),CMP(g,s),ERR(g,s),DATA(g,s)];
+ if(g===1)a.push(GEOM(g,s));
+ if(g===2)a.push(MONEY(g),TIME(g),MULDIV(g),GEOM(g,s));
+ if(g===3||g===4)a.push(MONEY(g),TIME(g),MULDIV(g),FRAC(g),GEOM(g,s));
+ if(g===5)a.push(MONEY(g),MULDIV(g),FRAC(g),GEOM(g,s),PERSEN(g),KPK(g));
+ if(g===6)a.push(MONEY(g),MULDIV(g),GEOM(g,s),PERSEN(g),KPK(g),RATIO(g),BULAT(g));
+ return a};
+[1,2,3,4,5,6].forEach(g=>{const k="k"+g;[1,2].forEach(s=>{const nw=SL(g,s),old=(MT[k]&&MT[k][s])||[];MT[k][s]=[...old.map(f=>lv=>(lv===2&&Math.random()<.45)?pick(nw)(2):f(lv)),...nw]})});
+})();
+/* ===== BANK SOAL SD v3 · BAHASA INGGRIS =====
+   Tokoh punya gender tetap (Mrs. Rani = she/her, Mr. Budi = he/his). Kata ganti selalu merujuk tokoh yang disebut terakhir.
+   Mudah = kosakata/bentuk dasar, Sedang = tata bahasa dalam konteks 2 kalimat & dialog, Sulit = analisis kesalahan, inferensi, urutan teks. */
+(function(){
+const PN=f=>f?{S:"She",s:"she",o:"her",p:"her"}:{S:"He",s:"he",o:"him",p:"his"};
+const CH=[{n:"Mrs. Rani",f:1,t:1},{n:"Mr. Budi",f:0,t:1},{n:"Dina",f:1},{n:"Sari",f:1},{n:"Tika",f:1},{n:"Rina",f:1},{n:"Dimas",f:0},{n:"Bayu",f:0},{n:"Andi",f:0},{n:"Dino",f:0}];
+const ch=()=>pick(CH),chK=()=>pick(CH.filter(c=>!c.t)),two=()=>{const a=chK();return[a,pick(CH.filter(c=>c.n!==a.n&&!c.t))]},opp=()=>{const a=chK(),b=pick(CH.filter(c=>c.f!==a.f&&!c.t));return[a,b]};
+const wo=(a,c)=>{const s=[];c.forEach(v=>{if(v!==a&&!s.includes(v))s.push(v)});return s};
+const ACT=[{b:"play",s:"plays",g:"playing",p:"played",o:"football",pl:"on the field"},{b:"read",s:"reads",g:"reading",p:"read",o:"a comic book",pl:"in the library"},{b:"draw",s:"draws",g:"drawing",p:"drew",o:"a picture",pl:"in the art room"},{b:"ride",s:"rides",g:"riding",p:"rode",o:"a bicycle",pl:"in the park"},{b:"watch",s:"watches",g:"watching",p:"watched",o:"cartoons",pl:"in the living room"},{b:"drink",s:"drinks",g:"drinking",p:"drank",o:"warm milk",pl:"in the kitchen"},{b:"eat",s:"eats",g:"eating",p:"ate",o:"fried rice",pl:"in the canteen"},{b:"write",s:"writes",g:"writing",p:"wrote",o:"a letter",pl:"at the desk"},{b:"clean",s:"cleans",g:"cleaning",p:"cleaned",o:"the classroom",pl:"at school"},{b:"cook",s:"cooks",g:"cooking",p:"cooked",o:"noodles",pl:"in the kitchen"},{b:"sing",s:"sings",g:"singing",p:"sang",o:"a song",pl:"on the stage"},{b:"wash",s:"washes",g:"washing",p:"washed",o:"the dishes",pl:"in the kitchen"},{b:"make",s:"makes",g:"making",p:"made",o:"a paper boat",pl:"in the classroom"}];
+const AP=ACT.filter(a=>a.p!==a.b),DAYS=["Sunday","Saturday","Monday"];
+/* 1. Kata ganti (pronoun) & konteks */
+const PRON=g=>lv=>{
+ if(lv===0){const c=ch(),P=PN(c.f),intro=c.t?`${c.n} is my ${pick(["English","Math","Art"])} teacher.`:`${c.n} is my ${pick(["classmate","neighbor","best friend"])}.`;return ing(`${intro} ___ ${pick(["is very kind.","is always friendly.","likes reading books.","has a red bag."])}`,P.S,wo(P.S,[PN(!c.f).S,"They","It"]),"Pronouns (Subject)")}
+ if(lv===1){const c=chK(),P=PN(c.f),k=pick([0,1]);if(k===0)return ing(`${c.n} has a new bag. ___ bag is blue.`,P.p[0].toUpperCase()+P.p.slice(1),wo(P.p[0].toUpperCase()+P.p.slice(1),[PN(!c.f).p[0].toUpperCase()+PN(!c.f).p.slice(1),"Their","Its"]),"Pronouns (Possessive)");
+  return ing(`I see ${c.n} at the gate. I wave to ___.`,P.o,wo(P.o,[PN(!c.f).o,"them","it"]),"Pronouns (Object)")}
+ const[a,b]=opp(),h=pick([["drawing","draws pictures every day"],["swimming","swims every Sunday"],["cooking","cooks with a big spoon"]]),h2=pick([["football","plays football after school"],["singing","sings in the school choir"]]);
+ return ing(`${a.n} and ${b.n} are in the same class. ${a.n} likes ${h[0]}. ${b.n} likes ${h2[0]}. ___ ${h[1]}.`,PN(a.f).S,wo(PN(a.f).S,[PN(b.f).S,"They","It"]),"Pronoun Reference (Reasoning)")};
+/* 2. Tata bahasa dalam konteks + analisis kesalahan */
+const TS=g=>g<=2?["pres"]:g<=4?["pres","cont"]:g===5?["pres","cont","past"]:["pres","cont","past","fut"];
+const FORM={pres:a=>a.s,cont:a=>"is "+a.g,past:a=>a.p,fut:a=>"will "+a.b},CUE={pres:["every morning","every Sunday","on Mondays"],cont:["right now","at the moment"],past:["yesterday","last week","two days ago"],fut:["tomorrow","next week","next Sunday"]};
+const TENSE=g=>lv=>{const T=pick(TS(g)),a=T==="past"?pick(AP):pick(ACT),c=chK(),P=PN(c.f);
+ if(lv===0){const t={pres:[`Every ${pick(["morning","afternoon","Sunday"])}, ${c.n} ___ ${a.o}.`,a.s,[a.b,a.g]],cont:[`Look! ${c.n} ___ ${a.o} now.`,"is "+a.g,[a.s,a.b,"are "+a.g]],past:[`Yesterday, ${c.n} ___ ${a.o}.`,a.p,[a.b,a.s,a.g]],fut:[`Tomorrow, ${c.n} ___ ${a.o}.`,"will "+a.b,[a.p,a.s,a.g]]}[T];return ing(t[0],t[1],wo(t[1],t[2]),"Grammar in Context")}
+ if(lv===1){if(T==="pres"){const[x,y]=two();return ing(`${x.n} and ${y.n} are best friends. They ___ ${a.o} every ${pick(DAYS)}.`,a.b,wo(a.b,[a.s,a.g,a.p]),"Subject–Verb Agreement")}
+  if(T==="cont")return ing(`${c.n} is ${a.pl} right now. ${P.S} ___ ${a.o}.`,"is "+a.g,wo("is "+a.g,[a.s,a.b,"was "+a.g]),"Present Continuous in Context");
+  if(T==="past")return ing(`${c.n} was ${a.pl} yesterday afternoon. ${P.S} ___ ${a.o} there.`,a.p,wo(a.p,[a.b,a.s,"is "+a.g]),"Simple Past in Context");
+  return ing(`${c.n} has free time tomorrow. ${P.S} ___ ${a.o} ${a.pl}.`,"will "+a.b,wo("will "+a.b,[a.p,a.g,a.s]),"Simple Future in Context")}
+ if(Math.random()<.35){const x=`${c.n} left ${P.p} umbrella at home, so ${P.s} got wet.`,y=PN(!c.f);return ing("Which sentence is correct?",x,[`${c.n} left ${y.p} umbrella at home, so ${y.s} got wet.`,`${c.n} left ${P.p} umbrella at home, so ${y.s} got wet.`,`${c.n} left ${y.p} umbrella at home, so ${P.s} got wet.`],"Error Analysis (Pronoun Agreement)")}
+ const cue=pick(CUE[T]),S=s=>`${c.n} ${s} ${a.o} ${cue}.`,okS=S(FORM[T](a)),oth=["pres","cont","past","fut"].filter(t=>t!==T&&(TS(g).includes(t)||t==="pres")),pool=[S(a.g),S(a.b),...oth.map(t=>S(FORM[t](a)))];
+ const all=wo(okS,pool.filter((x,i)=>pool.indexOf(x)===i));return ing("Which sentence is correct?",okS,shuf(all).slice(0,3),"Error Analysis (Tense and Time Signal)")};
+/* 3. Dialog */
+const DL=[[[["Mrs. Rani says, \"Good morning, class.\" Dina answers, \"___\"","Good morning, Mrs. Rani.",["Good night, Mrs. Rani.","See you tomorrow."],"Greetings"],["Bayu meets a new friend. Bayu: \"Hello, my name is Bayu. What is your name?\" Friend: \"___\"","My name is Dimas.",["I am fine, thank you.","I am nine years old."],"Introductions"],["Mrs. Rani: \"How old are you, Tika?\" Tika: \"___\"","I am eight years old.",["I am fine, thank you.","My name is Tika."],"Asking Age"]],
+ [["Dina's pencil falls. Bayu picks it up. Dina: \"Thank you, Bayu.\" Bayu: \"___\"","You're welcome.",["Goodbye.","I'm sorry."],"Thanking"],["Andi is late for class. Andi: \"Excuse me, Mr. Budi. I am sorry I am late.\" Mr. Budi: \"___\"","That's OK. Please sit down.",["You're welcome.","Happy birthday!"],"Apologizing"],["Rina: \"Can I have some water, please?\" Sari: \"___\"","Sure. Here you are.",["I am fine, thank you.","It is a book."],"Requests"]],
+ [["Tika: \"Is this your bag, Dimas?\" Dimas: \"No, it is not. My bag is blue.\" Tika: \"Look! There is a blue bag under the desk.\" Dimas: \"___\"","Yes, that is my bag. Thank you!",["No, that is not my bag.","I am sorry. I am late."],"Dialogue Reasoning"],["Mrs. Rani: \"What color is your pencil case, Dino?\" Dino: \"It is green.\" Mrs. Rani: \"Where is it?\" Dino: \"___\"","It is in my bag.",["It is green.","It is nine o'clock."],"Dialogue Reasoning"],["Rina: \"Do you have a pet, Andi?\" Andi: \"Yes, I have a cat.\" Rina: \"What is its name?\" Andi: \"___\"","Its name is Mimi.",["I have a cat.","I am eight years old."],"Dialogue Reasoning"]]],
+ [[["Andi: \"What time is it?\" Sari: \"___\"","It is half past seven.",["It is Monday.","It is a clock."],"Telling Time"],["Mr. Budi: \"What do you do after school, Dimas?\" Dimas: \"___\"","I play football with my friends.",["I am fine, thank you.","It is seven o'clock."],"Daily Activities"],["Tika: \"Can you ride a bicycle?\" Rina: \"___\"","Yes, I can.",["Yes, it is.","No, I am not."],"Can / Can't"]],
+ [["At the canteen, the seller asks, \"What would you like?\" Bayu answers, \"___\"","I would like a glass of orange juice, please.",["I am a student.","It is on the table."],"Ordering Food"],["Dina: \"Would you like some tea?\" Sari: \"___\"","Yes, please. Thank you.",["Yes, I am.","You are welcome."],"Offers"],["Mrs. Rani: \"Why are you late, Dino?\" Dino: \"___\"","Because I missed the bus.",["At seven o'clock.","I like English."],"Asking Why"]],
+ [["Dimas: \"I have a headache.\" Mrs. Rani: \"You should go to the clinic.\" Dimas: \"___\"","Thank you, Mrs. Rani. I will go now.",["You are welcome, Dimas.","No, I will not go. I don't have a headache."],"Advice"],["Tika: \"Let's play badminton this afternoon.\" Rina: \"Sorry, I can't. I must help my mother.\" Tika: \"___\"","That's OK. Let's play tomorrow.",["Yes, I am a student.","You must help me now."],"Invitations"],["Andi: \"Where is the library?\" Mr. Budi: \"It is next to the canteen.\" Andi: \"___\"","Thank you. I will go there now.",["It is next to the canteen.","I like the canteen."],"Asking for Places"]]],
+ [[["Bayu: \"What did you do last weekend?\" Sari: \"___\"","I visited my grandmother.",["I will visit my grandmother.","I am visiting my grandmother now."],"Past Activities"],["Dina: \"Where are you going tomorrow?\" Rina: \"___\"","I am going to visit the museum.",["I went to the museum.","I visited the museum yesterday."],"Future Plans"],["Customer: \"How much is this notebook?\" Seller: \"___\"","It is Rp8,000.",["It is on the shelf.","I like notebooks."],"Shopping"]],
+ [["A tourist asks Dimas, \"Excuse me, how can I get to the post office?\" Dimas answers, \"___\"","Go straight and turn left at the traffic light.",["It is at nine o'clock.","Yes, I can get it."],"Asking for Directions"],["Seller: \"Can I help you?\" Tika: \"___\"","Yes, please. I'm looking for a school bag.",["Yes, I am a teacher.","No, thank you. It is a bag."],"Shopping Conversation"],["Andi: \"Would you like to join the school choir?\" Dino: \"___\"","I'd love to, but I have football practice on Fridays.",["Yes, I am a choir.","I like choir, so I will not join."],"Invitations"]],
+ [["Customer: \"How much are these shoes?\" Seller: \"They are Rp150,000.\" Customer: \"That's too expensive. Do you have a cheaper pair?\" Seller: \"___\"","Yes, these are Rp100,000.",["They are Rp150,000.","Yes, you are welcome."],"Negotiating"],["Sari: \"I'm sorry I'm late. The bus broke down.\" Mrs. Rani: \"___\"","That's all right. Please take your seat.",["Congratulations! You are the winner.","Never mind. Please go home now."],"Responding to Apologies"],["Rina: \"Would you like to come to my birthday party on Saturday?\" Bayu: \"Thank you for inviting me, but I can't come.\" Rina: \"___\"","Oh, that's too bad. Maybe next time.",["Great! See you on Saturday.","Yes, I can come."],"Declining Invitations"]]]];
+const DIA=g=>lv=>{const x=pick(DL[g<=2?0:g<=4?1:2][lv]);return ing("Complete the dialogue. "+x[0],x[1],x[2],"Dialogue: "+x[3])};
+/* 4. Menyusun kalimat / urutan teks */
+const PROC=[["tea",["Boil some water.","Put a tea bag into a cup.","Pour the hot water into the cup.","Wait for three minutes and drink it."]],["washing hands",["Wet your hands with water.","Rub your hands with soap.","Rinse your hands with clean water.","Dry your hands with a towel."]],["planting a seed",["Dig a small hole in the soil.","Put the seed in the hole.","Cover the seed with soil.","Water the soil every day."]],["a fried egg",["Heat some oil in a pan.","Break an egg into the pan.","Cook it for two minutes.","Put the egg on a plate."]],["borrowing a book",["Find the book on the shelf.","Take it to the librarian.","Show your library card.","Return the book after one week."]]];
+const S1=["I have a red bag.","This is my English book.","We play football every Sunday.","My mother cooks fried rice.","There are three cats under the table."],S2=["My father reads a newspaper every morning.","There is a cat under the table.","The blue bag is on the chair.","My sister likes to draw pictures."];
+const scr=(w,ok)=>{const s=new Set();let t=0;while(s.size<2&&t<100){const x=shuf([...w]).join(" ");if(x!==ok)s.add(x);t++}return[...s]};
+const ORD=g=>lv=>{let sen;
+ if(lv===2){if(g<=2){const c=chK(),L=[`${c.n} wakes up at six.`,`${c.n} takes a bath.`,`${c.n} eats breakfast.`],ix=shuf([0,1,2]),lt="ABC";const ok=[0,1,2].map(i=>lt[ix.indexOf(i)]).join(" – "),w=[];while(w.length<2){const p=shuf([...lt]).join(" – ");if(p!==ok&&!w.includes(p))w.push(p)}
+   return ing("Read the sentences. Which order is correct? "+ix.map((i,j)=>lt[j]+". "+L[i]).join(" "),ok,w,"Sequence of Events")}
+  const P=pick(PROC),ix=shuf([0,1,2,3]),lt="ABCD",ok=[0,1,2,3].map(i=>lt[ix.indexOf(i)]).join(" – "),w=[];while(w.length<2){const p=shuf([...lt]).join(" – ");if(p!==ok&&!w.includes(p))w.push(p)}
+  return ing("These sentences explain "+P[0]+". Which order makes a good text? "+ix.map((i,j)=>lt[j]+". "+P[1][i]).join(" "),ok,w,"Text Arrangement (Procedure)")}
+ const c=chK(),a=pick(g>=5?AP:ACT);
+ if(g<=2)sen=lv===0?pick(S1):pick(S2);else if(g<=4)sen=lv===0?`${c.n} is ${a.g} ${a.o} now.`:`${c.n} ${a.s} ${a.o} every ${pick(DAYS)}.`;else sen=lv===0?`${c.n} ${a.p} ${a.o} yesterday.`:`${c.n} will ${a.b} ${a.o} next ${pick(["week","Sunday"])}.`;
+ const tk=sen.slice(0,-1).split(" "),nm=CH.some(x=>x.n.split(" ")[0]===tk[0]||x.n===tk.slice(0,2).join(" ")),ok=tk.join(" "),sh=shuf([...tk]),shown=sh.map(w=>(w===tk[0]&&!nm&&w!=="I")?w.toLowerCase():w).join(" / ");
+ return ing("Arrange the words into a good sentence: "+shown,sen,scr(tk,ok).map(x=>x+"."),"Sentence Arrangement")};
+/* 5. Bacaan */
+const BEH=[["generous","shares snacks with classmates every break","gives spare pencils to friends who forget theirs"],["diligent","studies for one hour every night","finishes homework before dinner"],["patient","explains the lesson again when students do not understand","never shouts when students make mistakes"],["polite","says thank you after every lesson","always says please when asking for help"],["neat","keeps the desk tidy every day","puts books back on the shelf"],["honest","always tells the truth to teachers","returns lost money to its owner"]];
+const PETS=[["cat","fish","on the sofa"],["dog","bones","under the table"],["rabbit","carrots","in a small box"],["bird","seeds","in a cage"]],PCOL=["white","black","brown","gray"],PNM=["Mimi","Bobo","Luna","Coco"];
+const STR=[c=>{const P=PN(c.f),n=c.n;return["Reading: A Rainy Afternoon",`${n} went to school without an umbrella. After class, the rain was very heavy. ${P.S} stayed in the library and read a book until the rain stopped. Then ${P.s} walked home.`,[["Where did "+n+" stay after class?","In the library",["In the canteen","At the bus stop"]],["Why did "+n+" stay at school?","Because the rain was heavy",["Because the library was closed","Because "+P.s+" wanted to buy a book"]],["Which sentence is true?",P.S+" walked home after the rain stopped.",[P.S+" walked home while it was raining heavily.",P.S+" borrowed an umbrella from the librarian."]]]]},
+ c=>{const P=PN(c.f),n=c.n;return["Reading: The School Garden",`The students planted flowers in the school garden. ${n} watered the plants every morning. After two weeks, the flowers grew tall, but the plants near the wall stayed small because they did not get enough sunlight. ${P.S} suggested moving them to a sunny place.`,[["What did "+n+" do every morning?","Watered the plants",["Planted a tree","Painted the wall"]],["Why did the plants near the wall stay small?","They did not get enough sunlight",["They had too much water","They were planted too early"]],["What did "+n+" probably want to do?","Help the small plants grow better",["Cut down the flowers","Close the garden"]]]]},
+ c=>{const P=PN(c.f),n=c.n;return["Reading: Late for School",`${n} woke up late because the alarm clock did not ring. ${P.S} did not have breakfast and ran to the bus stop. The bus had already left, so ${P.s} asked ${P.p} neighbor for a ride. ${P.S} arrived just before the bell rang.`,[["Why did "+n+" wake up late?","The alarm clock did not ring",["The bus left early",P.S+" was sick"]],["What did "+n+" do after the bus left?","Asked a neighbor for a ride",["Went back to bed","Walked to the library"]],["What can we infer?",n+" arrived on time.",[n+" was absent from school.",n+" arrived after the bell rang."]]]]}];
+const READ=g=>lv=>{
+ if(g<=2){const p=pick(PETS),i=r(0,3),col=pick(PCOL),nm=pick(PNM),tx=`I have a ${p[0]}. Its name is ${nm}. It is ${col}. It likes ${p[1]}. It sleeps ${p[2]}.`;
+  if(lv===0)return ing(`What color is ${nm}?`,col,wo(col,PCOL),"Reading: My Pet",{k:"txt",p:tx});
+  if(lv===1)return ing(`What does ${nm} like?`,p[1],wo(p[1],PETS.map(x=>x[1])),"Reading: My Pet",{k:"txt",p:tx});
+  const o=wo(p,PETS)[0];return ing(`Which sentence is true?`,`${nm} sleeps ${p[2]}.`,[`${nm} sleeps ${o[2]}.`,`${nm} likes ${o[1]}.`],"Reading: My Pet",{k:"txt",p:tx})}
+ if(g<=4&&lv!==1||g>4&&lv===2&&Math.random()<.5){const c=chK(),P=PN(c.f),b=shuf([...BEH]),B=b[0],role=pick(["classmate","neighbor"]),tx=`${c.n} is my ${role}. ${P.S} ${B[1]}. ${P.S} also ${B[2]}.`;
+  if(lv===0)return ing(`What does ${c.n} do?`,`${P.S} ${B[1]}.`,[`${P.S} ${b[1][1]}.`,`${P.S} ${b[2][1]}.`],"Reading: Description",{k:"txt",p:tx});
+  return ing(`What kind of person is ${c.n}?`,B[0],[b[1][0],b[2][0]],"Reading: Inference (Character)",{k:"txt",p:tx})}
+ if(lv===1&&g<=4){const[a,b]=opp(),H=pick([["fishing","goes to the river every Saturday"],["gardening","waters the plants every afternoon"],["cycling","rides around the park every Sunday morning"]]),P=PN(b.f),tx=`${a.n} and ${b.n} are neighbors. ${b.n} likes ${H[0]}. ${P.S} ${H[1]}.`;
+  return ing(`In the text, "${P.S}" refers to ...`,b.n,[a.n,`${a.n} and ${b.n}`],"Reading: Reference",{k:"txt",p:tx})}
+ const c=chK(),S=pick(STR)(c),q=S[2][g>=5?Math.min(2,lv+(lv===0&&Math.random()<.5?1:0)):lv===1?1:lv];return ing(q[0],q[1],q[2],S[0],{k:"txt",p:S[1]})};
+/* Perakitan */
+[1,2,3,4,5,6].forEach(g=>{const k="k"+g;[1,2].forEach(s=>{const nw=[PRON(g),DIA(g),ORD(g),READ(g)];if(g>=2)nw.push(TENSE(g));const old=(EN_[k]&&EN_[k][s])||[];EN_[k][s]=[...old.map(f=>lv=>(lv>=1&&Math.random()<(lv===2?.5:.3))?pick(nw)(lv):f(lv)),...nw]})});
+})();
 /* ===== BANK SOAL TAMBAHAN: TK Inggris, SMP, SMA, SMK (bank lama tidak diubah) ===== */
 (function(){
 const R=r,SP={2:"²",3:"³",5:"⁵"},xp=(c,e)=>(c===1&&e>0?"":c)+(e===0?"":"x"+(e===1?"":"^"+e));
@@ -2422,14 +2665,15 @@ function dakiWorld(){const N=QN(),left=N-G.room,R=Math.random,rg=Math.min(3,Math
 const _bw7=bigWorld;bigWorld=function(){if(!G.drive&&G.rg&&THEMES[S.theme].id==="daki")return dakiWorld();_bw7()};
 const GZ=400;
 function dakiGorge(){const g=new THREE.Group(),R=Math.random;G.gorge=g;scene.add(g);const wt=box(26,.2,64,0x29b6f6,0,-.05,GZ-8);wt.material.transparent=true;wt.material.opacity=.8;
- g.add(wt,box(26,.2,70,0x0277bd,0,-2,GZ-8),box(30,44,6,0x6d6d6d,0,22,GZ-34),box(26,1.4,6,0x8d6e63,0,.7,GZ-27),box(30,1.4,10,0x558b2f,0,15.7,GZ-38));
+ g.add(wt,box(26,.2,70,0x0277bd,0,-2,GZ-8),box(30,15,8,0x6d6d6d,0,7.5,GZ-35),box(26,1.4,6,0x8d6e63,0,.7,GZ-27),box(30,1.4,20,0x558b2f,0,15.7,GZ-41),box(30,30,4,0x5d6d6d,0,31,GZ-53));
  [-1,1].forEach(s=>g.add(box(8,24,80,0x78909c,s*17,12,GZ-8)));
- const fc=box(24,15,.7,0x4fc3f7,0,7.5,GZ-12);fc.material.transparent=true;fc.material.opacity=.6;fc.userData={t:"flow"};G.an.push(fc);g.add(fc,box(26,2,4,0x6d6d6d,0,15.5,GZ-13));
+ const fc=box(24,15,.7,0x4fc3f7,0,7.5,GZ-12);fc.material.transparent=true;fc.material.opacity=.6;fc.userData={t:"flow"};G.an.push(fc);G.gorgeFall=fc;g.add(fc,box(26,2,4,0x6d6d6d,0,15.5,GZ-13));
  for(let y=2.4;y<15.5;y+=1.3)g.add(box(.7,.3,.4,[0xff7043,0xffd54f,0x66bb6a][(y*3|0)%3],R()*16-8,y,GZ-30.8));
- let q=lab("💦 Air terjun");q.position.set(0,17,GZ-12);q.scale.set(4,2,1);g.add(q);q=lab("🧗 Tebing");q.position.set(0,5,GZ-30);q.scale.set(3,1.5,1);g.add(q)}
+ let q=lab("💦 Air terjun");q.position.set(0,17,GZ-12);q.scale.set(4,2,1);g.add(q);q=lab("🧗 Tebing");q.position.set(0,5,GZ-30);q.scale.set(3,1.5,1);g.add(q);q=lab("🏕️ Dataran atas");q.position.set(0,20,GZ-40);q.scale.set(4.4,2.2,1);g.add(q)}
+function dakiClean(){if(G.gorge){killTree(G.gorge);scene.remove(G.gorge);G.gorge=null}if(G.gorgeFall){const i=G.an.indexOf(G.gorgeFall);if(i>=0)G.an.splice(i,1);G.gorgeFall=null}}
 function dakiFall(k){G.rec={k,ph:"fall",t:0,st:G.st};G.mode="rec";G.st="rec";$("#ctl").hidden=true;apClose();endEmote();G.fl=false;updFc();G.vy=0;sfx("bad");flash("#e74c3c");setT("😱 Jatuh ke jurang!");toast("😱 Tergelincir! Berenang: tombol kanan ▲▼◀▶ ke arah tebing, tombol kiri ⬆ naik. Lalu panjat dengan ▲ atau ⬆.")}
 function dakiFade(fn){G.rec.ph="fade";$("#fade").style.opacity=1;setTimeout(()=>{fn();$("#fade").style.opacity=0},400)}
-function dakiBack(){const r=G.rec,u=cur.userData;dakiFade(()=>{if(G.gorge){killTree(G.gorge);scene.remove(G.gorge);G.gorge=null}
+function dakiBack(){const r=G.rec,u=cur.userData;dakiFade(()=>{dakiClean();
  cur.rotation.set(0,0,0);cur.position.set(0,0,G.W?0:9);[G.W&&G.W.root,G.rg].forEach(o=>o&&(o.visible=true));G.vy=0;[u.aL,u.aR,u.lL,u.lR].forEach(a=>a.rotation.set(0,0,0));G.rec=null;G.mode="play";$("#ctl").hidden=false;$("#nv").style.display="none";G.armed=false;
  if(r.k==="ans"){if(G.W)wRetry("🧗 Kembali! Coba lagi 👇");else retryQ("🧗 Kembali! Coba lagi 👇")}else{if(G.W&&G.W.ph==="scene")G.W.ph=G.W.goal?"go":"ask";G.st=r.st==="rec"?"role":r.st;G.inv=2.5;setT("🧗 Kembali ke jalur!")}})}
 function recNav(x,z,n){const p=cur.position,w=Math.atan2(x-p.x,z-p.z)-(CAM.yaw+Math.PI),rel=Math.atan2(Math.sin(w),Math.cos(w)),nv=$("#nv");nv.style.display="inline-flex";$("#nvA").style.transform="rotate("+(-rel)+"rad)";$("#nvL").textContent=n}
@@ -2437,21 +2681,37 @@ function recTick(dt,t){const r=G.rec,p=cur.position,u=cur.userData;r.t+=dt;conf(
  if(r.ph==="fall"){p.y-=(6+r.t*14)*dt;cur.rotation.x+=dt*7;cur.rotation.z+=dt*4;u.aL.rotation.x=Math.sin(t*20)*1.2;u.aR.rotation.x=-Math.sin(t*20)*1.2;$("#nv").style.display="none";cam(p,CAMD*CAMZ,CAM.pit);
   if(r.t>1.7)dakiFade(()=>{dakiGorge();[G.W&&G.W.root,G.rg].forEach(o=>o&&(o.visible=false));cur.rotation.set(0,Math.PI,0);p.set(0,-.9,GZ+14);G.vy=0;CAM.yaw=0;r.ph="swim";r.t=0;$("#ctl").hidden=false;sfx("ding")})}
  else if(r.ph==="swim"){const[ix,iy]=inp(),sy=Math.sin(CAM.yaw),cy=Math.cos(CAM.yaw);let mx=-sy*iy+cy*ix,mz=-cy*iy-sy*ix;const l=Math.hypot(mx,mz);if(l>1){mx/=l;mz/=l}
-  const wf=Math.abs(p.z-(GZ-12))<2.4,sp=wf?1.5:3.8;p.x=clamp(p.x+mx*sp*dt,-11,11);p.z=clamp(p.z+mz*sp*dt+(wf?1.6*dt:0),GZ-25,GZ+16);
+  /* air terjun hanya efek visual + sedikit lebih lambat; TIDAK ada dorongan balik, jadi selalu bisa ditembus */
+  const wf=Math.abs(p.z-(GZ-12))<3,sp=wf?3.4:4.2,F=G.gorgeFall;
+  if(r.t>60&&!r.as){r.as=1;toast("🛟 Arus membantu mendorongmu ke tebing")}if(r.as)mz-=.6;
+  p.x=clamp(p.x+mx*sp*dt,-12,12);p.z=clamp(p.z+mz*sp*dt,GZ-23.4,GZ+16);
+  if(F)F.material.opacity=p.z<GZ-3?.22:.6;
   if(l>.05){let d=Math.atan2(mx,mz)-cur.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));cur.rotation.y+=d*Math.min(1,dt*10)}
-  p.y=-.9+((KEYS[" "]||JS.jump)?.8:0)+Math.sin(t*4)*.1;cur.rotation.x=l>.05?.5:0;u.aL.rotation.x=-2.3+Math.sin(t*8)*.7;u.aR.rotation.x=-2.3-Math.sin(t*8)*.7;u.lL.rotation.x=Math.sin(t*10)*.4;u.lR.rotation.x=-Math.sin(t*10)*.4;
-  setT(wf?"💦 Terjang air terjun!":"🏊 Renang ke tebing");recNav(0,GZ-26,"Tebing");cam(p,CAMD*CAMZ*.8,CAM.pit);
-  if(p.z<=GZ-24.8){r.ph="climb";p.set(clamp(p.x,-10,10),1.4,GZ-29.6);cur.rotation.set(0,Math.PI,0);toast("🧗 Tahan ▲ atau ⬆ untuk memanjat")}}
- else if(r.ph==="climb"){const[ix,iy]=inp(),up=Math.max(0,iy,(KEYS[" "]||JS.jump)?1:0),s=Math.sin(t*(4+up*6)),k=up>.1?1:.2;p.y=Math.min(15.8,p.y+up*3.4*dt);p.x=clamp(p.x+ix*2.2*dt,-10,10);cur.rotation.x=0;
+  const jmp=!!(KEYS[" "]||JS.jump),near=p.z<=GZ-21.5;
+  p.y=-.9+(jmp?.8:0)+Math.sin(t*4)*.1;cur.rotation.x=l>.05?.5:0;u.aL.rotation.x=-2.3+Math.sin(t*8)*.7;u.aR.rotation.x=-2.3-Math.sin(t*8)*.7;u.lL.rotation.x=Math.sin(t*10)*.4;u.lR.rotation.x=-Math.sin(t*10)*.4;
+  setT(near?"🧗 Tekan ▲ / ⬆ untuk naik ke tebing":wf?"💦 Terjang air terjun!":"🏊 Renang ke tebing");recNav(0,GZ-26,near?"↑ Tebing":"Tebing");cam(p,CAMD*CAMZ*.8,CAM.pit);
+  r.ed=p.z<=GZ-23.2?(r.ed||0)+dt:0;
+  if((near&&(iy>.3||jmp))||r.ed>.6){r.ph="mount";r.mt=0;r.m0={x:p.x,y:p.y,z:p.z};sfx("ding");toast("🧗 Naik ke pijakan tebing!")}}
+ else if(r.ph==="mount"){r.mt+=dt/.7;const k=Math.min(1,r.mt),e=k*k*(3-2*k),a=r.m0,tx=clamp(a.x,-10,10),F=G.gorgeFall;if(F)F.material.opacity=.22;
+  p.x=a.x+(tx-a.x)*e;p.z=a.z+(GZ-29.6-a.z)*e;p.y=a.y+(1.4-a.y)*e+Math.sin(k*Math.PI)*1.2;cur.rotation.y=Math.PI;cur.rotation.x=.5*(1-e);
+  u.aL.rotation.x=-2.7+Math.sin(t*10)*.4;u.aR.rotation.x=-2.7-Math.sin(t*10)*.4;u.lL.rotation.x=Math.sin(t*10)*.4;u.lR.rotation.x=-Math.sin(t*10)*.4;
+  setT("🧗 Naik ke pijakan tebing…");$("#nv").style.display="none";cam(p,CAMD*CAMZ*.8,CAM.pit);
+  if(k>=1){r.ph="climb";p.set(tx,1.4,GZ-29.6);cur.rotation.set(0,Math.PI,0);toast("🧗 Tahan ▲ atau ⬆ untuk memanjat")}}
+ else if(r.ph==="climb"){const[ix,iy]=inp(),up=Math.max(0,iy,(KEYS[" "]||JS.jump)?1:0),s=Math.sin(t*(4+up*6)),k=up>.1?1:.2,F=G.gorgeFall;if(F)F.material.opacity=.22;p.y=Math.min(15.8,p.y+up*3.4*dt);p.x=clamp(p.x+ix*2.2*dt,-10,10);p.z=GZ-29.6;cur.rotation.x=0;cur.rotation.y=Math.PI;
   u.aL.rotation.x=-2.7+s*.35*k;u.aR.rotation.x=-2.7-s*.35*k;u.lL.rotation.x=s*.5*up;u.lR.rotation.x=-s*.5*up;setT("🧗 Panjat "+Math.round(p.y/15.8*100)+"%");recNav(p.x,p.z-5,"Puncak tebing");cam(p,9,.2);
-  if(p.y>=15.7)dakiBack()}}
+  if(p.y>=15.7){r.ph="top";r.tt=0;r.t0={x:p.x,y:p.y};sfx("ding")}}
+ else if(r.ph==="top"){r.tt+=dt/.8;const k=Math.min(1,r.tt),e=k*k*(3-2*k),a=r.t0;
+  p.x=a.x;p.z=GZ-29.6+(-4.4)*e;p.y=a.y+(16.5-a.y)*e+Math.sin(k*Math.PI)*.8;cur.rotation.set(0,Math.PI,0);
+  u.aL.rotation.x=-1.2+Math.sin(t*10)*.4;u.aR.rotation.x=-1.2-Math.sin(t*10)*.4;u.lL.rotation.x=Math.sin(t*10)*.5;u.lR.rotation.x=-Math.sin(t*10)*.5;
+  setT("🏔️ Sampai di dataran atas!");$("#nv").style.display="none";cam(p,CAMD*CAMZ*.7,.3);
+  if(k>=1&&!r.done){r.done=1;dakiBack()}}}
 const _gt7=gameTick;gameTick=function(dt,t){if(G.rec&&G.on&&!G.drive){if(!G.paused&&!G.dg&&G.rec.ph!=="fade")recTick(dt,t);return}_gt7(dt,t)};
 const _wa7=wrongAns;wrongAns=function(i){if(G.drive||THEMES[S.theme].id!=="daki")return _wa7(i);
  G.fc++;G.lives=Math.max(0,G.lives-1);G.pads[i].m.material.color.setHex(0xe74c3c);hud();if(G.lives<=0)return fail("Jawabanmu belum tepat.","ans");
  if(G.fc>=3){sfx("bad");flash("#e74c3c");return helpCard()}dakiFall("ans")};
 const _hz7=hazard;hazard=function(m){if(G.drive||THEMES[S.theme].id!=="daki")return _hz7(m);if(G.inv>0||G.st==="end"||G.rec)return;
  G.lives=Math.max(0,G.lives-1);hud();if(G.lives<=0)return fail(m,"haz");dakiFall("haz")};
-const _ex7=exitGame;exitGame=function(){if(G.gorge){killTree(G.gorge);scene.remove(G.gorge);G.gorge=null}G.rec=null;_ex7()};
+const _ex7=exitGame;exitGame=function(){dakiClean();G.rec=null;_ex7()};
 
 /* ===== BAGIAN 8: DUNIA SEKTOR BERKELANJUTAN (Zombie, Mall, Restoran, MOBA) ===== */
 const WSP=52,WLD=["zombi","mall","resto","moba"],isW=()=>G.on&&!G.drive&&G.rg&&WLD.includes(THEMES[S.theme].id);let TIN=false;
@@ -2570,7 +2830,7 @@ const _wr9=wRetry;wRetry=function(m){if(G.W&&G.W.dying){wDie(G.W.id==="zombi"?13
 const _rq9=retryQ;retryQ=function(m){if(G.W){backToPlay();wRetry(m);return}_rq9(m)};
 const _rl9=resumeLife;resumeLife=function(){if(!G.W)return _rl9();G.lives=1;backToPlay();hud();const W=G.W;if(W.safe&&W.id==="daki"){W.wx=W.safe.x;W.wz=W.safe.z}if(W.pads.length)wRetry("❤️ Nyawa baru! Lanjut 👇");else{W.ph="go";G.rd=0;G.st="ask"}};
 const _sk9=skipTopic;skipTopic=function(){if(!G.W)return _sk9();backToPlay();G.lives=Math.max(1,G.lives);wAsk(G.room)};
-const _db9=dakiBack;dakiBack=function(){if(!G.W)return _db9();const r=G.rec,W=G.W,u=cur.userData;dakiFade(()=>{if(G.gorge){killTree(G.gorge);scene.remove(G.gorge);G.gorge=null}
+const _db9=dakiBack;dakiBack=function(){if(!G.W)return _db9();const r=G.rec,W=G.W,u=cur.userData;dakiFade(()=>{dakiClean();[W.root,G.rg].forEach(o=>o&&(o.visible=true));G.slow=0;G.fl=false;W.goal=null;W.sc=null;W.armed=false;
  cur.rotation.set(0,Math.PI,0);cur.position.set(0,0,0);G.vy=0;[u.aL,u.aR,u.lL,u.lR].forEach(a=>a.rotation.set(0,0,0));G.rec=null;G.mode="play";G.st="ask";G.rd=0;$("#ctl").hidden=false;$("#nv").style.display="none";
  W.wx=W.safe.x;W.wz=W.safe.z;W.hy=W.H(W.wx,W.wz);G.inv=2.5;if(r.k==="ans")wRetry("🧗 Kembali! Coba lagi 👇");else{W.ph=W.phb||"go";setT("🧗 Kembali ke jalur!")}})};
 const _df9=dakiFall;dakiFall=function(k){if(G.W){G.W.phb=G.W.ph==="scene"?"go":G.W.ph;G.W.ph="scene";G.W.sc=null}_df9(k)};
@@ -3157,7 +3417,7 @@ aq.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||aq.hid
 const COLS3=["#ffccbc","#bbdefb","#e1bee7"];let wdc=0;
 setInterval(()=>{
  const m=qMode(),ctl=$("#ctl");
- const swm=!!(G.on&&!G.drive&&G.rec&&(G.rec.ph==="swim"||G.rec.ph==="climb"));if(swm&&ctl&&ctl.hidden)ctl.hidden=false;
+ const swm=!!(G.on&&!G.drive&&G.rec&&(G.rec.ph==="swim"||G.rec.ph==="mount"||G.rec.ph==="climb"||G.rec.ph==="top"));if(swm&&ctl&&ctl.hidden)ctl.hidden=false;
  gp.hidden=!(G.on&&!G.M&&(G.mode==="play"||swm)&&!G.paused&&!G.dg&&ctl&&!ctl.hidden&&!m);if(gp.hidden)clr();
  const W=G.W;
  if(W&&G.on&&!G.paused&&!G.dg&&!G.rec&&G.mode==="play"&&W.ph==="go"&&W.goal&&W.goal.cb&&W.goal.r>0){
