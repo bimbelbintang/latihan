@@ -109,7 +109,10 @@ body.d2m #mbtn button{width:54px;height:54px;font-size:22px}
 #rl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 150px);z-index:7;background:#23264af2;color:#fff;border-radius:14px;padding:6px 14px;font:700 13px system-ui,sans-serif;box-shadow:0 4px 14px #0006;text-align:center;min-width:200px;pointer-events:none}
 #rl i,.rlb i{display:block;height:6px;background:#ffffff33;border-radius:9px;margin-top:5px;overflow:hidden}#rl u,.rlb u{display:block;height:100%;background:#ffd54f;transition:width .1s linear}
 .rlb{background:#23264a;color:#fff;border-radius:12px;padding:6px 12px;margin:6px 0;font:700 13px system-ui,sans-serif;text-align:center}.rlb:empty{display:none}
-.hayo{background:#e53935;color:#fff;border-radius:12px;padding:10px;margin:0 0 8px;text-align:center;font:900 21px system-ui,sans-serif;animation:hayo .5s 3}.hayo small{display:block;font:600 12px system-ui,sans-serif;margin-top:3px}@keyframes hayo{50%{transform:scale(1.05)}}
+.hayo{background:#e53935;color:#fff;border-radius:14px;padding:14px 10px;margin:6px 0 8px;text-align:center;font:900 clamp(24px,7vw,36px)/1.15 system-ui,sans-serif;border:4px solid #fff176;box-shadow:0 4px 0 #8e0000;animation:hayo .9s infinite}.hayo small{display:block;font:700 13px system-ui,sans-serif;margin-top:4px}
+#rl.warn{background:#e53935;border:4px solid #fff176;border-radius:18px;padding:14px 22px;width:min(94vw,560px);min-width:0;box-shadow:0 6px 0 #8e0000,0 8px 22px #0008;animation:hayo .9s infinite}
+#rl .rlt{font:900 clamp(24px,7.4vw,40px)/1.15 system-ui,sans-serif;letter-spacing:.3px}#rl.warn i{height:8px}
+.qcore{background:#ffe0b2;border-bottom:3px solid #ff7043;border-radius:4px;padding:0 2px}@keyframes hayo{50%{transform:scale(1.05)}}
 </style>
 </head>
 <body>
@@ -645,8 +648,8 @@ function fail(msg,kind){if(G.st==="end")return;G.failKind=kind||"haz";G.lives=0;
  setTimeout(()=>{$("#card").innerHTML='<h2>💔 Nyawa habis!</h2><div class="fs">'+msg+' Jangan menyerah! Jawab soal penambah nyawa untuk mencoba lagi.</div><button class="b go" data-a="bonus">❤️ Soal Penambah Nyawa</button>'+(G.fc>=3?'<button class="b go help" data-a="lapor">🆘 Aku bingung! Lapor ke guru & lanjut</button>':"")+'<button class="back" data-a="menu">← Menu level</button>';$("#card").hidden=false},700)}
 function leave(){if(G.on&&G.score>0&&G.st!=="done")finishSession(G.score);exitGame();openLevels()}
 function story(){const s=D.story;
- if(D.pi<4){$("#card").innerHTML='<h2>🚦 Lampu merah! Baca ceritanya ('+(D.pi+1)+'/4)</h2><div style="font-size:15px;line-height:1.45;margin:4px 0">'+s.p[D.pi]+'</div><button class="b go" data-v="nx">'+(D.pi<3?"Lanjut ▶":"Jawab pertanyaan ▶")+"</button>";$("#card").hidden=false}
- else{const ord=shuf([0,1]);D.sel=-1;D.pn={title:"❓ "+s.q,opts:ord.map(i=>s.o[i]),speak:false,rep:1,correct:ord.indexOf(s.a),ok:ok=>{if(ok){G.fc=0;sfx("ok");flash("#2ecc71");G.score+=20;setLight(D.light,false);boom(25,G.car.position.x,2,G.car.position.z);D.st="jeda";D.jt=30;hud()}else{G.fc++;G.lives=Math.max(0,G.lives-1);sfx("bad");flash("#e74c3c");hud();if(G.lives>0){D.pi=4;story()}else fail("Jawabanmu belum tepat.","ans")}}};panel()}}
+ if(D.pi<4){$("#card").innerHTML='<h2>🚦 Lampu merah! Baca ceritanya ('+(D.pi+1)+'/4)</h2><div style="font-size:15px;line-height:1.45;margin:4px 0">'+HL(s.p[D.pi])+'</div><button class="b go" data-v="nx">'+(D.pi<3?"Lanjut ▶":"Jawab pertanyaan ▶")+"</button>";$("#card").hidden=false}
+ else{const ord=shuf([0,1]);D.sel=-1;D.pn={title:"❓ "+HL(s.q),opts:ord.map(i=>s.o[i]),speak:false,rep:1,correct:ord.indexOf(s.a),ok:ok=>{if(ok){G.fc=0;sfx("ok");flash("#2ecc71");G.score+=20;setLight(D.light,false);boom(25,G.car.position.x,2,G.car.position.z);D.st="jeda";D.jt=30;hud()}else{G.fc++;G.lives=Math.max(0,G.lives-1);sfx("bad");flash("#e74c3c");hud();if(G.lives>0){D.pi=4;story()}else fail("Jawabanmu belum tepat.","ans")}}};panel()}}
 function panel(){const n=D.pn,b=i=>'<button class="b'+(D.sel===i?" sel":"")+'" data-v="p'+i+'">'+(n.speak?"🔊 Suara "+"AB"[i]+(window.speechSynthesis?"":"<small>"+n.opts[i]+"</small>"):n.opts[i])+"</button>";
  $("#card").innerHTML="<h2>"+n.title+'</h2><div class="grid" style="grid-template-columns:1fr 1fr">'+b(0)+b(1)+'</div><button class="b go" data-v="ok" '+(D.sel<0?"disabled":"")+'>✅ Yakin</button>'+(n.rep&&G.fc>=3?'<button class="b go help" data-v="rep">🆘 Aku bingung! Lapor ke guru & lanjut</button>':"");$("#card").hidden=false}
 
@@ -752,7 +755,9 @@ const TKH=[lv=>{const n=r(1,10+lv*5);return tk("Hitung gambar di atas. Ada berap
  ()=>{const q=NAMEQ(GEO,"Gambar di atas adalah bangun ...","Bentuk Geometri");q.mapel="Berhitung";return q},
  lv=>{const n=r(1,8+lv*5),after=Math.random()<.5,a=after?n+1:n-1;if(a<1)return TKH[7](lv);return tk("Bilangan "+(after?"sesudah ":"sebelum ")+n+" adalah ...",a,nums(a).filter(x=>x>0),"Urutan Bilangan",{k:"nl",lo:Math.max(1,Math.min(n,a)-2),hi:Math.max(n,a)+2,q:a})}];
 NAMEQ.tk=1;
-const takeIdx=n=>{if(!G.ord||!G.ord.length)G.ord=shuf([...Array(n).keys()]);return G.ord.shift()};
+const takeIdx=n=>{if(!G.ord||!G.ord.length){let a,k="bbOrd"+n,last="";try{last=localStorage.getItem(k)||""}catch(e){}
+ for(let i=0;i<14;i++){a=shuf([...Array(n).keys()]);if(n<3||a.slice(0,8).join(",")!==last)break}
+ try{localStorage.setItem(k,a.slice(0,8).join(","))}catch(e){}G.ord=a}return G.ord.shift()};
 function genQ(g,s,o){o=o||{};const lv=o.lv!=null?o.lv:G.lvl,B=bankFor(g,s);let q;
  for(let i=0;i<60;i++){q=B?B[o.rand?r(0,B.length-1):takeIdx(B.length)%B.length](lv):mkQ(g,s,lv);if(!SK.has(q.top)&&!(o.avoid||[]).includes(q.top)&&!(!o.rand&&G.seen&&G.seen.has(q.t+"|"+q.a)))break}
  if(!o.rand&&G.seen){G.seen.add(q.t+"|"+q.a);seenSave()}return q}
@@ -3472,7 +3477,7 @@ setInterval(()=>{
  if(!m){aq.hidden=true;sig="";return}
  if(m==="m")__M.hold();else if(m==="c")D.rd=Math.max(D.rd||0,1);else{G.rd=Math.max(G.rd,1);G.inv=Math.max(G.inv,.5)}
  const o=G.q.o,sg=m+"|"+G.q.t+"|"+o.join("|");
- if(sg!==sig){sig=sg;aq.innerHTML=o.map((x,i)=>'<button class="b" data-i="'+i+'" style="background:'+COLS3[i%3]+'">'+x+'</button>').join("")}
+ if(sg!==sig){sig=sg;aq.innerHTML=o.map((x,i)=>'<button class="b'+(window.__RLK&&__RLK()?' lock':'')+'" '+(window.__RLK&&__RLK()?'disabled ':'')+'data-i="'+i+'" style="background:'+COLS3[i%3]+'">'+x+'</button>').join("")}
  aq.hidden=false;
  const pads=(m==="w"&&W)?W.pads:G.pads;(pads||[]).forEach(p=>{[p.m,p.rim,p.s].forEach(x=>{if(x)x.visible=false})});
 },120);
@@ -4140,37 +4145,42 @@ const strip=s=>String(s==null?"":s).replace(/<[^>]*>/g," ");
 const KWR=/\b(seluruhnya|semuanya|sisanya|sisa|paling|tidak|bukan|setelah|sebelum|masing-masing|setiap|total|selisih|berapa|manakah|altogether|left|not|except|before|after|each|every|more|less|than|because|why|how many|how much|which|wrong|correct|mistake|first|then|finally)\b/gi;
 const NUMR=/Rp\s?\d+(?:[.,]\d+)*|\d+(?:[.,]\d+)*(?:\s?(?:%|(?:cm|km|kg|ml|mm|m|g|l|liter|jam|menit|detik|hari)(?![A-Za-z])))?/g;
 window.HL=function(t){return String(t==null?"":t).split(/(<[^>]+>)/).map((p,i)=>i%2?p:p.replace(NUMR,'<mark class="kw">$&</mark>').replace(KWR,m=>'<b class="kw2">'+m+'</b>')).join("")};
-/* --- jeda baca 5–10 dtk (soal utama; Mario ikut terkunci) --- */
-const secs=q=>{if(!q)return 5;const n=strip(q.t).length+((q.ill&&q.ill.p)?String(q.ill.p).length:0)+(q.o||[]).join(" ").length*.5;return Math.round(Math.min(10,Math.max(5,4+n/30)))};
-const RL={q:null,left:0,tot:1,last:performance.now()};window.__RLK=()=>RL.left>0;
+/* --- alur baca soal: (1) 3 dtk teks saja, pilihan belum aktif; (2) jeda kunci 5–10 dtk + peringatan besar; (3) pilihan terbuka --- */
+const secs=q=>{if(!q)return 7;const n=strip(q.t).length+((q.ill&&q.ill.p)?String(q.ill.p).length:0)+(q.o||[]).join(" ").length*.5;return Math.max(5,Math.min(10,Math.round(4+n/30+(Math.random()*2-1))))};
+const RL={q:null,ph:"open",left:0,tot:1,w:7,last:performance.now()};window.__RLK=()=>!!(G.q&&(RL.q!==G.q||RL.ph!=="open"));
 const chip=document.createElement("div");chip.id="rl";chip.hidden=true;document.body.appendChild(chip);
 const aqE=()=>document.getElementById("aq"),bar=(l,t,s)=>s+' <b>'+Math.ceil(l)+'</b> dtk<i><u style="width:'+Math.round(100*(1-l/t))+'%"></u></i>';
 setInterval(()=>{const now=performance.now(),dt=Math.min(.3,(now-RL.last)/1000);RL.last=now;
  const a=aqE(),mar=!!(G.M&&window.__M&&__M.ph()==="ask"),act=!!(G.on&&!G.paused&&!G.dg&&G.q&&(mar||(a&&!a.hidden)));
  if(!act){chip.hidden=true;return}
- if(G.q!==RL.q){RL.q=G.q;RL.tot=RL.left=secs(G.q)}
- const on=RL.left>0;
- if(on){RL.left=Math.max(0,RL.left-dt);chip.hidden=false;chip.innerHTML=bar(RL.left,RL.tot,"📖 Baca soalnya dulu…")}else chip.hidden=true;
+ if(G.q!==RL.q){RL.q=G.q;RL.ph="read";RL.tot=RL.left=3;RL.w=secs(G.q)}
+ if(RL.ph!=="open"){RL.left=Math.max(0,RL.left-dt);
+  if(RL.left<=0){if(RL.ph==="read"){RL.ph="warn";RL.tot=RL.left=RL.w;try{sfx("ding")}catch(e){}}else RL.ph="open"}}
+ const on=RL.ph!=="open";
+ if(on){chip.hidden=false;chip.className=RL.ph;
+  chip.innerHTML=RL.ph==="read"?bar(RL.left,RL.tot,"👀 Baca teks soalnya dulu…"):'<div class="rlt">BACA SOALNYA DULU YA 😊</div>'+bar(RL.left,RL.tot,"Pilihan jawaban terbuka dalam")}
+ else chip.hidden=true;
  if(a&&!mar)a.querySelectorAll("button").forEach(b=>{if(b.disabled!==on){b.disabled=on;b.classList.toggle("lock",on)}})},100);
-aqE().addEventListener("click",e=>{if(RL.left>0&&e.target.closest("button")){e.stopPropagation();e.preventDefault()}},true);
+aqE().addEventListener("click",e=>{if(RL.ph!=="open"&&e.target.closest("button")){e.stopPropagation();e.preventDefault()}},true);
 /* --- soal penambah nyawa: tahan baca + salah = TIDAK ganti soal --- */
-const BL={left:0,tot:1,wrong:0};let bt=null;
-const bSecs=()=>BL.wrong?Math.min(10,5+2*(BL.wrong-1)):secs(G.bq);
+const BL={ph:"open",left:0,tot:1,w:7,wrong:0};let bt=null;
 showBonus=function(m,warn){const q=G.bq,c=document.getElementById("card");
- c.innerHTML='<h2>❤️ Soal Penambah Nyawa</h2>'+(warn?'<div class="hayo">⚠️ HAYO BACA DULU SOALNYA!<small>Jangan asal tebak. Baca pelan-pelan, lalu pilih jawaban dengan teliti.</small></div>':(m?'<div class="fs" style="color:#e74c3c">'+m+'</div>':''))+'<div class="fs"><b>'+HL(q.t)+'</b></div>'+(q.ill?ILLR(q.ill,56):'')+'<div class="rlb" id="bbar"></div><div class="grid" style="grid-template-columns:repeat(3,1fr)">'+q.o.map((o,i)=>'<button class="b lock" disabled data-b="'+i+'">'+o+'</button>').join('')+'</div>';
- c.hidden=false;BL.tot=BL.left=bSecs();clearInterval(bt);
+ const BIG='<div class="hayo" id="bwarn"'+(warn?'':' hidden')+'>BACA SOALNYA DULU YA 😊<small>Soalnya tetap sama. Baca pelan-pelan, jangan asal tebak.</small></div>';
+ c.innerHTML='<h2>❤️ Soal Penambah Nyawa</h2>'+(warn?'<div class="fs" style="color:#e74c3c;font-weight:800">Jawabanmu belum tepat.</div>':(m?'<div class="fs" style="color:#e74c3c">'+m+'</div>':''))+'<div class="fs"><b>'+HL(q.t)+'</b></div>'+(q.ill?ILLR(q.ill,56):'')+BIG+'<div class="rlb" id="bbar"></div><div class="grid" style="grid-template-columns:repeat(3,1fr)">'+q.o.map((o,i)=>'<button class="b lock" disabled data-b="'+i+'">'+o+'</button>').join('')+'</div>';
+ c.hidden=false;BL.ph="read";BL.tot=BL.left=3;BL.w=secs(q);clearInterval(bt);
  const tick=()=>{const bb=document.getElementById("bbar");if(!bb){clearInterval(bt);return}BL.left=Math.max(0,BL.left-.1);
-  if(BL.left>0)bb.innerHTML=bar(BL.left,BL.tot,warn?"⏳ Baca lagi dengan teliti…":"📖 Baca dulu…");
-  else{clearInterval(bt);bb.remove();c.querySelectorAll("[data-b]").forEach(b=>{b.disabled=false;b.classList.remove("lock")})}};
+  if(BL.left<=0){if(BL.ph==="read"){BL.ph="warn";BL.tot=BL.left=BL.w;const w=document.getElementById("bwarn");if(w)w.hidden=false;try{sfx("ding")}catch(e){}}
+   else{BL.ph="open";clearInterval(bt);bb.remove();const w=document.getElementById("bwarn");if(w)w.hidden=true;c.querySelectorAll("[data-b]").forEach(b=>{b.disabled=false;b.classList.remove("lock")});return}}
+  bb.innerHTML=BL.ph==="read"?bar(BL.left,BL.tot,"👀 Baca teks soalnya dulu…"):bar(BL.left,BL.tot,"⏳ Pilihan terbuka dalam")};
  tick();bt=setInterval(tick,100)};
 bonusStart=function(){BL.wrong=0;G.bq=genQ(S.jenjang,S.semester,{lv:0,rand:1,avoid:[G.q&&G.q.top]});openDg(G.bq,()=>showBonus(""))};
-bonusPick=function(i){if(BL.left>0||!G.bq)return;
+bonusPick=function(i){if(BL.ph!=="open"||!G.bq)return;
  if(i===G.bq.ci){clearInterval(bt);sfx("life");flash("#ff4081");toast("❤️ Nyawa baru! Soal yang sama, jawaban diacak ulang.");resumeLife()}
- else{BL.wrong++;sfx("bad");flash("#e74c3c");reopts(G.bq);showBonus("",true)}};
+ else{BL.wrong++;sfx("bad");flash("#e74c3c");reopts(G.bq);showBonus("",true)}}; /* salah = soal TETAP, diulang dengan jeda baca penuh */
 /* --- tiap sesi Mulai: pola tipe soal berbeda dari sesi sebelumnya --- */
-window.sesNew=function(){G.sn=0;G.nowTop=[];let a=[];try{a=JSON.parse(localStorage.getItem("bbLastTop")||"[]")}catch(e){}G.lastTop=new Set(a)};
-const _gq=genQ;genQ=function(g,s,o){o=o||{};let q;for(let k=0;k<8;k++){q=_gq(g,s,o);if(o.rand||(G.sn||0)>=6||!G.lastTop||!G.lastTop.has(q.top))break}
- if(!o.rand){G.sn=(G.sn||0)+1;if(G.nowTop&&G.sn<=8){G.nowTop.push(q.top);try{localStorage.setItem("bbLastTop",JSON.stringify(G.nowTop))}catch(e){}}}return q};
+window.sesNew=function(){G.sn=0;G.prevTop=null;G.nowTop=[];let a=[];try{a=JSON.parse(localStorage.getItem("bbLastTop")||"[]")}catch(e){}G.lastTop=new Set(a)};
+const _gq=genQ;genQ=function(g,s,o){o=o||{};let q;for(let k=0;k<16;k++){q=_gq(g,s,o);if(o.rand||(G.sn||0)>=14||(!(G.lastTop&&G.lastTop.has(q.top))&&q.top!==G.prevTop))break}
+ if(!o.rand){G.sn=(G.sn||0)+1;G.prevTop=q.top;if(G.nowTop&&G.sn<=20){G.nowTop.push(q.top);try{localStorage.setItem("bbLastTop",JSON.stringify(G.nowTop))}catch(e){}}}return q};
 
 /* ===== BANK TAMBAHAN · MATEMATIKA SD (cerita bertahap · pola/perbandingan · analisis kesalahan · satuan & konteks) ===== */
 const NMS=["Bu Rani","Pak Budi","Dina","Sari","Dimas","Bayu","Tika"],OBS=["kelereng","buku","permen","stiker","apel","jeruk"];
@@ -4240,9 +4250,53 @@ const D2=[[`Dimas: "Oh no! I forgot my lunch box." Sari: "Don't worry. You can s
 const EDLG=g=>lv=>{if(g<2)lv=Math.min(lv,1);
  if(lv===0){const x=pick(R0);return ing(`${x[1]}: "${x[0]}" ${x[2]}: "___" What does ${x[2]} say?`,x[3],x[4],"Dialog: Responses")}
  const x=pick(lv===1?D1:D2);return ing(`${x[0]} ${x[1]}`,x[2],x[3],lv===1?"Dialog: Understanding":"Dialog: Inference")};
+/* ===== v5: soal tambahan (waktu = cerita utuh MTK; pronoun = Inggris SD) ===== */
+const hm=t=>String(Math.floor(t/60)).padStart(2,"0")+"."+String(t%60).padStart(2,"0");
+const TIMEQ=(g,s)=>lv=>{const n=pick(NMS),T="Cerita Waktu",st=(lv===0?r(6,7):lv===1?r(8,11):r(13,15))*60+r(0,11)*5,d=r(2,7)*5,ds2=t=>[t+5,t-5,t+10,t-10,t+60].filter(v=>v>0&&v!==t).map(hm);
+ if(lv===0)return M(`${n} berangkat dari rumah pukul ${hm(st)} untuk pergi ke sekolah. Perjalanan ke sekolah memerlukan waktu ${d} menit. Pukul berapa ${n} tiba di sekolah?`,hm(st+d),ds2(st+d),T);
+ const h=r(1,2),m=r(1,5)*10,end=st+h*60+m;
+ if(lv===1)return M(`${n} mulai belajar kelompok pukul ${hm(st)}. Belajar kelompok berlangsung selama ${h} jam ${m} menit. Pukul berapa ${n} selesai belajar?`,hm(end),ds2(end),T);
+ const p=r(2,5)*5;return M(`${n} mengikuti les pukul ${hm(st)}. Les berlangsung selama ${h} jam ${m} menit. Setelah les selesai, ${n} masih perlu ${p} menit untuk berjalan pulang. Pukul berapa ${n} tiba di rumah?`,hm(end+p),ds2(end+p).concat([hm(end)]),T)};
+const OBJ=["bag","bike","umbrella","pencil case","notebook"],FN=[["Sari","she"],["Dina","she"]],MN=[["Dimas","he"],["Bayu","he"]],PET=[["cat","milk"],["dog","bones"],["rabbit","carrots"]];
+const EPRON=g=>lv=>{if(g<2)lv=Math.min(lv,1);const T="Pronoun & Context";
+ if(lv===0){const[n,s]=pick(PE),o=pick(OBJ);return ing(`${n} has a new ${o}. ${cp(s)} uses it every day. What does "it" mean in the second sentence?`,"the "+o,[n,"every day"],T)}
+ if(lv===1){const f=pick(FN),m=pick(MN);
+  if(Math.random()<.5)return ing(`${f[0]} and ${m[0]} are in the library. ${f[0]} finds a book and gives it to ${m[0]}. He says, "Thank you!" Who does "He" mean?`,m[0],[f[0],"the book"],T);
+  return ing(`${f[0]} and ${m[0]} are in the library. ${m[0]} finds a pencil and gives it to ${f[0]}. She says, "Thank you!" Who does "She" mean?`,f[0],[m[0],"the pencil"],T)}
+ const[n,s]=pick(PE),S=cp(s),p=pick(PET);
+ if(Math.random()<.5)return ing(`${n} has a cat and a dog. ${S} feeds them every morning. What does "them" mean?`,"the cat and the dog",["the cat only",n+" and the cat"],T);
+ return ing(`${n} has a ${p[0]}. The ${p[0]} is very hungry. It likes ${p[1]}. ${S} gives it some ${p[1]}. Who likes ${p[1]}?`,"The "+p[0],[n,"The "+p[0]+" and "+n],T)};
 [1,2,3,4,5,6].forEach(g=>[1,2].forEach(s=>{const k="k"+g;MT[k]=MT[k]||{};EN_[k]=EN_[k]||{};
- (MT[k][s]=MT[k][s]||[]).push(STEP(g,s),PAT(g,s),CMP(g,s),ERR(g,s),UNIT(g,s));
- (EN_[k][s]=EN_[k][s]||[]).push(ESEQ(g),ECMP(g),EERR(g),EDLG(g))}));
+ (MT[k][s]=MT[k][s]||[]).push(STEP(g,s),PAT(g,s),CMP(g,s),ERR(g,s),UNIT(g,s));if(g>=3)MT[k][s].push(TIMEQ(g,s));
+ (EN_[k][s]=EN_[k][s]||[]).push(ESEQ(g),ECMP(g),EERR(g),EDLG(g),EPRON(g))}));
+})();
+
+/* ===== v5: SOROTAN CERITA (tanpa memendekkan) + KUNCI PANEL JAWABAN CERITA ===== */
+(function(){
+const KW=/\b(seluruhnya|semuanya|sisanya|sisa|paling|tidak|bukan|setelah|sebelum|masing-masing|setiap|total|selisih|berapa|manakah|apakah|siapa|kapan|mengapa|lebih banyak|lebih sedikit|lebih|kurang|pertama|kemudian|lalu|akhirnya|altogether|left|not|except|before|after that|after|each|every|more|less|than|because|why|how many|how much|which|who|what|where|when|wrong|correct|mistake|first|then|finally|tallest|shortest|taller|shorter)\b/gi;
+const NUM=/Rp\s?\d+(?:[.,]\d+)*|\d+(?:[.,]\d+)*(?:\s?(?:%|(?:cm|km|kg|ml|mm|m|g|l|liter|jam|menit|detik|hari)(?![A-Za-z])))?/g;
+const hl1=t=>t.replace(NUM,'<mark class="kw">$&</mark>').replace(KW,m=>'<b class="kw2">'+m+'</b>');
+window.HL=function(t){t=String(t==null?"":t);
+ if(/</.test(t))return t.split(/(<[^>]+>)/).map((p,i)=>i%2?p:hl1(p)).join("");
+ let cut=-1,re=/[.!?]["”)]?\s+(?=[A-Z"“(])/g,m;while((m=re.exec(t)))cut=m.index+m[0].length;
+ if(cut>20&&t.length-cut>6&&/(\?|\.\.\.|___|:)\s*["”]?$|adalah\s*\.{0,3}$/.test(t))return hl1(t.slice(0,cut))+'<span class="qcore">'+hl1(t.slice(cut))+'</span>';
+ return hl1(t)};
+/* panel pilihan setelah membaca cerita lampu merah: 3 dtk teks → jeda 5–10 dtk + peringatan besar → terbuka */
+if(typeof panel==="function"){const _p=panel,PL={n:null,ph:"open",left:0,tot:1,w:7,t:null};
+ panel=function(){_p();const n=D.pn,c=document.getElementById("card");
+  if(!n||n.speak||!n.rep||!c)return;
+  if(PL.n!==n){PL.n=n;PL.ph="read";PL.tot=PL.left=3;PL.w=Math.max(5,Math.min(10,5+Math.floor(Math.random()*6)));clearInterval(PL.t);
+   PL.t=setInterval(()=>{if(D.pn!==PL.n||c.hidden){clearInterval(PL.t);return}if(G.paused)return;PL.left=Math.max(0,PL.left-.1);
+    if(PL.left<=0){if(PL.ph==="read"){PL.ph="warn";PL.tot=PL.left=PL.w;try{sfx("ding")}catch(e){}}else{PL.ph="open";clearInterval(PL.t);panel();return}}
+    paint()},100)}
+  const paint=()=>{const h=c.querySelector("h2");if(!h||PL.ph==="open")return;
+   let w=c.querySelector("#pwarn");if(!w){w=document.createElement("div");w.id="pwarn";h.insertAdjacentElement("afterend",w)}
+   const pct=Math.round(100*(1-PL.left/PL.tot));
+   w.className=PL.ph==="warn"?"hayo":"rlb";
+   w.innerHTML=PL.ph==="warn"?'BACA SOALNYA DULU YA 😊<small>Pilihan terbuka dalam '+Math.ceil(PL.left)+' dtk</small>':'👀 Baca teks soalnya dulu… <b>'+Math.ceil(PL.left)+'</b> dtk<i><u style="width:'+pct+'%"></u></i>';
+   c.querySelectorAll('[data-v^="p"],[data-v="ok"]').forEach(b=>{b.disabled=true;b.classList.add("lock")})};
+  paint()};
+}
 })();
 </script>
 </body>
