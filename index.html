@@ -105,6 +105,11 @@ body.d2m #mbtn button{width:54px;height:54px;font-size:22px}
 #cue .cb{position:absolute;left:18px;top:-62px;width:30px;height:30px;line-height:30px;text-align:center;font-size:18px;background:#fff;border:2px solid #23264a;border-radius:50%;opacity:0;animation:cueB 3.4s ease-in-out infinite}
 @keyframes cueR{0%{transform:scale(.6);opacity:0}25%{opacity:.7}100%{transform:scale(1.25);opacity:0}}
 @keyframes cueB{0%,12%{opacity:0;transform:scale(.4) translateY(6px)}22%,60%{opacity:1;transform:scale(1) translateY(0)}72%,100%{opacity:0;transform:scale(.8) translateY(-4px)}}
+.kw{background:#fff176;color:#23264a;border-radius:4px;padding:0 3px;font-weight:800}.kw2{color:#d84315;font-weight:900}
+#rl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 150px);z-index:7;background:#23264af2;color:#fff;border-radius:14px;padding:6px 14px;font:700 13px system-ui,sans-serif;box-shadow:0 4px 14px #0006;text-align:center;min-width:200px;pointer-events:none}
+#rl i,.rlb i{display:block;height:6px;background:#ffffff33;border-radius:9px;margin-top:5px;overflow:hidden}#rl u,.rlb u{display:block;height:100%;background:#ffd54f;transition:width .1s linear}
+.rlb{background:#23264a;color:#fff;border-radius:12px;padding:6px 12px;margin:6px 0;font:700 13px system-ui,sans-serif;text-align:center}.rlb:empty{display:none}
+.hayo{background:#e53935;color:#fff;border-radius:12px;padding:10px;margin:0 0 8px;text-align:center;font:900 21px system-ui,sans-serif;animation:hayo .5s 3}.hayo small{display:block;font:600 12px system-ui,sans-serif;margin-top:3px}@keyframes hayo{50%{transform:scale(1.05)}}
 </style>
 </head>
 <body>
@@ -473,7 +478,7 @@ function detach(){if(G.car){G.car.remove(cur);G.car=null;stage.add(cur);cur.scal
 function uiPlay(){$("#pz").hidden=true;$("#card").hidden=true;$("#top").style.display="none";$("#hud").hidden=false;$("#ctl").hidden=false;pedestal.visible=false;blocks.forEach(b=>b.visible=false);camera.fov=74;camera.far=220;camera.clearViewOffset();camera.updateProjectionMatrix();CAM.yaw=0;CAM.pit=.45}
 function hint(m){}
 function startLevel(i){detach();G.lvl=i;G.on=true;G.drive=false;G.mode="play";G.score=0;G.room=0;G.dirty=false;G.ttl="";G.bag=0;uiPlay();const id=THEMES[S.theme].id;
- G.paused=false;G.ord=[];G.seen=seenLoad();pickVar();au();bgStart(id);scene.fog.near=id==="zombi"?8:22;scene.fog.far=id==="zombi"?32:58;applyMod(S.char);cur=charObjs[S.char];clearHold();endEmote();G.fl=false;G.fen=12;updFc();apClose();G.lives=1;G.inv=0;G.cd=0;setHand(id);buildRoom();hint(G.hintMsg)}
+ G.paused=false;G.ord=[];G.seen=seenLoad();window.sesNew&&sesNew();pickVar();au();bgStart(id);scene.fog.near=id==="zombi"?8:22;scene.fog.far=id==="zombi"?32:58;applyMod(S.char);cur=charObjs[S.char];clearHold();endEmote();G.fl=false;G.fen=12;updFc();apClose();G.lives=1;G.inv=0;G.cd=0;setHand(id);buildRoom();hint(G.hintMsg)}
 function exitGame(){try{speechSynthesis.cancel()}catch(e){}G.paused=false;G.dg=false;$("#dg").hidden=true;$("#pz").hidden=true;bgStart("home");detach();clearHold();endEmote();G.fl=false;updFc();apClose();setHand("");G.on=false;G.drive=false;G.mode="";clearRoom();G.cf.forEach(c=>scene.remove(c));G.cf=[];pedestal.visible=true;blocks.forEach(b=>b.visible=true);
  camera.fov=45;scene.fog.near=14;scene.fog.far=34;cur.position.set(0,0,0);cur.rotation.set(0,0,0);$("#ctl").hidden=true;$("#hud").hidden=true;$("#top").style.display="";size();applyMod(S.char);applyTheme();lightsReset()}
 function openLevels(){flushLapor();const pr=prog();let h='<h2>🗺️ Pilih '+(S.jenjang==="tkm"?"Tahap":"Level")+'</h2><div class="grid">';
@@ -481,7 +486,7 @@ function openLevels(){flushLapor();const pr=prog();let h='<h2>🗺️ Pilih '+(S
  $("#card").innerHTML=h+'</div>'+(mapelNote()?'<div class="lbl">📚 '+mapelNote()+"</div>":"")+'<button class="back" data-a="themes">← Kembali</button>';$("#card").hidden=false}
 
 /* --- Alur soal SD & TK Menghitung --- */
-function ask(){G.st="ask";sfx("ding");const show=()=>{$("#hq").innerHTML="❓ "+G.q.t+(G.q.ill?ILLR(G.q.ill,56):"");G.pads.forEach(p=>p.s.visible=true);setT("Tekan jawaban yang benar di layar 👇")};if(G.q.ill)openDg(G.q,show);else show()}
+function ask(){G.st="ask";sfx("ding");const show=()=>{$("#hq").innerHTML="❓ "+HL(G.q.t)+(G.q.ill?ILLR(G.q.ill,56):"");G.pads.forEach(p=>p.s.visible=true);setT("Tekan jawaban yang benar di layar 👇")};if(G.q.ill)openDg(G.q,show);else show()}
 function answer(i){const pd=G.pads[i],p=cur.position;
  if(i===G.q.ci){G.score+=10;G.fc=0;sfx("ok");flash("#2ecc71");pd.m.material.color.setHex(0x2ecc71);G.st="door";G.portal.material.color.setHex(0xffd54f);G.portal.material.opacity=.85;boom(25,p.x,2,p.z);
   if(THEMES[S.theme].id==="mall"){G.bag++;const m=item(pd.k);m.scale.setScalar(1.2);m.position.set(pd.x,1,pd.po.position.z);G.rg.add(m);G.fly.push({m,t:0,k:pd.k,from:m.position.clone()});pd.po.children[pd.po.children.length-1].visible=false}
@@ -2435,7 +2440,7 @@ function cityChunk(k){const z=cz(k),g=new THREE.Group(),R=Math.random,tol=k>=7&&
  decorVar(g,50,2);D.ch[k]={g,an:G.an.slice(n0)}}
 function dropChunk(k){const c=D.ch[k];if(!c)return;G.an=G.an.filter(o=>!c.an.includes(o));c.g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});G.rg.remove(c.g);delete D.ch[k]}
 function startCity(i){detach();G.lvl=i;G.on=true;G.drive=true;G.mode="play";G.score=0;G.room=0;G.dirty=false;G.ttl="";G.bag=0;G.st="";uiPlay();
- G.paused=false;G.ord=[];G.seen=seenLoad();pickVar();au();bgStart("kota");scene.fog.near=40;scene.fog.far=130;applyMod(S.char);cur=charObjs[S.char];clearHold();endEmote();G.fl=false;updFc();apClose();G.lives=1;G.inv=0;G.cd=0;G.ht=[];setHand("");clearRoom();
+ G.paused=false;G.ord=[];G.seen=seenLoad();window.sesNew&&sesNew();pickVar();au();bgStart("kota");scene.fog.near=40;scene.fog.far=130;applyMod(S.char);cur=charObjs[S.char];clearHold();endEmote();G.fl=false;updFc();apClose();G.lives=1;G.inv=0;G.cd=0;G.ht=[];setHand("");clearRoom();
  const g=new THREE.Group();G.rg=g;scene.add(g);G.an=[];G.pads=[];G.hz=[];G.fc=0;G.fb=[];
  D.city=true;D.carI=0;D.life=1;D.v=0;D.h=Math.PI;D.ci=0;D.st="cruise";D.fuel=100;D.sp=null;D.ch={};D.S=[];D.rd=0;D.armed=false;D.save=null;D._fl=100;
  const gr=new THREE.Mesh(new THREE.PlaneGeometry(900,1500),new THREE.MeshLambertMaterial({color:0x7cb342}));gr.rotation.x=-Math.PI/2;gr.position.set(0,-.02,-420);g.add(gr);
@@ -2457,7 +2462,7 @@ function cityPads(S0){const sl=shuf(S0.slots.slice());G.pads=[];
 function cityRefresh(){G.pads.forEach((pd,i)=>{const o=pd.s;if(o.parent)o.parent.remove(o);if(o.material.map)o.material.map.dispose();o.material.dispose();
  const s=lab(G.q.o[i]);s.position.set(pd.x,4.4,pd.z);s.scale.set(4.4,2.2,1);G.rg.add(s);pd.s=s;pd.dw=0;pd.m.material.color.setHex(pd.c)})}
 function cityAsk(){const S0=D.S[D.ci];cityClearPads();G.q=nextQ();G.fc=0;cityPads(S0);D.st="ask";G.st="ask";D.rd=1.2;D.armed=false;sfx("ding");
- const show=()=>{$("#hq").innerHTML="❓ "+G.q.t+(G.q.ill?ILLR(G.q.ill,56):"");G.pads.forEach(p=>p.s.visible=true)};
+ const show=()=>{$("#hq").innerHTML="❓ "+HL(G.q.t)+(G.q.ill?ILLR(G.q.ill,56):"");G.pads.forEach(p=>p.s.visible=true)};
  if(G.q.ill)openDg(G.q,show);else show()}
 function cityRetry(m){if(!D.S||!D.S[D.ci])return;reopts(G.q);cityRefresh();D.st="ask";G.st="ask";D.rd=0;D.armed=false;G.mode="play";$("#card").hidden=true;$("#ctl").hidden=false;G.pads.forEach(p=>p.s.visible=true);setT(m||"Coba lagi! Tekan jawaban yang benar di layar 👇")}
 function cityAnswer(i){const pd=G.pads[i],S0=D.S[D.ci];if(!pd||D.st!=="ask")return;
@@ -2841,9 +2846,9 @@ function wInit(){const id=THEMES[S.theme].id;wKill();clearRoom();const g=new THR
  WB[id](W,QN());cur.position.set(0,0,0);cur.rotation.y=Math.PI;CAM.yaw=0;G.vy=0;if(scene.fog){scene.fog.near=40;scene.fog.far=id==="zombi"?95:130}W.begin(0);hud()}
 function wAsk(i){const W=G.W;W.goal=null;$("#nv").style.display="none";if(W.redo){reopts(G.q);W.redo=false}else{if(W.q0)W.q0=false;else G.q=nextQ();G.fc=0}
  const sl=W.slots(i);if(W.id==="daki")W.safe={x:sl[1][0],z:sl[1][1]+6};wPads(sl);W.ph="ask";G.rd=1.2;W.armed=false;sfx("ding");setT("Tekan jawaban yang benar di layar 👇");
- const show=()=>{$("#hq").innerHTML="❓ "+G.q.t+(G.q.ill?ILLR(G.q.ill,56):"");W.pads.forEach(p=>p.s.visible=true)};if(G.q.ill)openDg(G.q,show);else show()}
+ const show=()=>{$("#hq").innerHTML="❓ "+HL(G.q.t)+(G.q.ill?ILLR(G.q.ill,56):"");W.pads.forEach(p=>p.s.visible=true)};if(G.q.ill)openDg(G.q,show);else show()}
 function wRetry(m){const W=G.W;reopts(G.q);W.pads.forEach((pd,i)=>{const o=pd.s;W.root.remove(o);if(o.material){o.material.map&&o.material.map.dispose();o.material.dispose()}const s=lab(G.q.o[i]);s.position.set(pd.x,(W.H?W.H(pd.x,pd.z):0)+2.9,pd.z);W.root.add(s);pd.s=s;pd.dw=0;pd.m.material.color.setHex(pd.c)});
- W.ph="ask";W.armed=false;G.rd=0;G.mode="play";G.st="ask";$("#card").hidden=true;$("#ctl").hidden=false;$("#hq").innerHTML="❓ "+G.q.t+(G.q.ill?ILLR(G.q.ill,56):"");setT(m||"Coba lagi 👇")}
+ W.ph="ask";W.armed=false;G.rd=0;G.mode="play";G.st="ask";$("#card").hidden=true;$("#ctl").hidden=false;$("#hq").innerHTML="❓ "+HL(G.q.t)+(G.q.ill?ILLR(G.q.ill,56):"");setT(m||"Coba lagi 👇")}
 function wAnswer(i){const W=G.W,pd=W.pads[i],px=pd.x-W.wx,pz=pd.z-W.wz;
  if(i===G.q.ci){G.score+=10;G.fc=0;sfx("ok");flash("#2ecc71");pd.m.material.color.setHex(0x2ecc71);boom(25,px,2-W.hy,pz);fbSprite("✅ BENAR! +10",px,6-W.hy,pz,"#2e7d32");W.ph="rew";$("#hq").textContent="";hud();setTimeout(()=>G.W&&wClr(),700);WK[W.id].ok(G.room)}
  else{G.fc++;G.lives=Math.max(0,G.lives-1);pd.m.material.color.setHex(0xe74c3c);fbSprite("❌ SALAH",px,5-W.hy,pz,"#c62828");hud();if(G.lives<=0){W.dying=true;W.ph="scene";sfx("bad");flash("#e74c3c");WK[W.id].bad(G.room);if(W.id==="resto")wDie(1600);return}
@@ -3214,7 +3219,7 @@ function setPipes(){
  const lg=mw>230,spc=lg?232:Math.max(124,Math.min(170,mw+30)),hs=[56,72,88,64].slice(0,n).sort(()=>Math.random()-.5),c0=sg.qx+(lg?176:200);
  for(let i=0;i<n;i++){const p={opt:i,cx:c0+i*spc,h:hs[i],x:c0+i*spc-32,y:-hs[i],w:64,k:"pipe",born:M.t,pw:spc-8,flash:0,dw:0};M.pipes.push(p);M.sol.push(p)}
  if(M.hide===false&&M.pipes.some(p=>Math.abs(p.cx-M.x)<70))M.x=sg.qx-30}
-function qHtml(){return "❓ "+G.q.t+(G.q.ill?ILLR(G.q.ill,56):"")}
+function qHtml(){return "❓ "+HL(G.q.t)+(G.q.ill?ILLR(G.q.ill,56):"")}
 function mAsk(){G.q=nextQ();G.fc=0;M.ph="qwait";
  const show=()=>{$("#hq").innerHTML=qHtml();setPipes();M.ph="ask";M.fz=1.4;M.armed=false;M.hintAsk=false;M.qShown=true;sfx("ding");setT("👀 Baca soalnya dulu… lalu lompat & berdiri di pipa jawaban")};
  if(G.q.ill)openDg(G.q,show);else show()}
@@ -3294,7 +3299,7 @@ function mUpdate(dt){
    const onP=M.on&&M.stand&&M.stand.opt!==undefined&&Math.abs(M.x-M.stand.cx)<24;
    if(M.fz<=0&&!onP)M.armed=true;
    M.pipes.forEach(p=>{p.dw=0});
-   if(onP&&M.armed&&M.fz<=0){M.dwell+=dt*(I.dn?3:1);M.stand.dw=M.dwell;if(M.dwell>=.55)mAnswer(M.stand.opt)}else M.dwell=0}
+   if(onP&&M.armed&&M.fz<=0&&!(window.__RLK&&__RLK())){M.dwell+=dt*(I.dn?3:1);M.stand.dw=M.dwell;if(M.dwell>=.55)mAnswer(M.stand.opt)}else M.dwell=0}
   if(M.final&&ph==="go"){const sg=M.sg[M.sg.length-1];if(M.x+12>sg.pole-3&&M.y>-250){M.ph="flag";M.wt=0;M.fy0=Math.min(0,M.y);M.x=sg.pole-14;M.vx=0;M.vy=0;M.face=1;M.emo=null;msfx("flag");sfx("fan");$("#hq").textContent="🚩 Hebat!";setT("")}}
  }
  else if(ph==="bump"){mPhys(dt,I,false);M.wt-=dt;if(M.wt<=0)mAsk()}
@@ -3391,7 +3396,7 @@ function mNav(){const nv=$("#nv");if(!nv)return;let tg=null,nm="";
 /* ---------- siklus hidup tema ---------- */
 function mStart(i){
  detach();G.lvl=i;G.on=true;G.drive=false;G.mode="play";G.score=0;G.room=0;G.dirty=false;G.ttl="";G.bag=0;uiPlay();
- G.paused=false;G.dg=false;G.ord=[];G.seen=seenLoad();pickVar();au();cur=charObjs[S.char];clearHold();endEmote();G.fl=false;updFc();apClose();
+ G.paused=false;G.dg=false;G.ord=[];G.seen=seenLoad();window.sesNew&&sesNew();pickVar();au();cur=charObjs[S.char];clearHold();endEmote();G.fl=false;updFc();apClose();
  G.lives=1;G.inv=0;G.cd=0;G.fc=0;G.rec=null;G.aw=null;G.pads=[];G.q=null;G.st="mario";
  if(renderer&&!renderer._mp){const o=renderer.render.bind(renderer);renderer.render=function(a,b){if(G.M)return;return o(a,b)};renderer._mp=1}
  const W=mBuild();
@@ -3869,7 +3874,7 @@ function burst(x,y,n,cols,sc){for(let i=0;i<n;i++)X.pt.push({k:"sq",x,y,vx:XR(-1
 function pop(x,y,s,col){X.pt.push({k:"tx",x,y,vy:-40,t:0,life:1.3,s,col})}
 function xPart(dt){X.pt.forEach(p=>{p.t+=dt;if(p.k==="sq"){p.vy+=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}else p.y+=p.vy*dt});X.pt=X.pt.filter(p=>p.t<p.life)}
 function xFx(dt){X.ft=(X.ft||0)+dt;if(X.ft>.45){X.ft=0;const cl=["#ff5252","#ffd54f","#69f0ae","#40c4ff","#e040fb"];if(X.k==="mz")burst(XR(40,innerWidth-40),XR(90,innerHeight-100),16,cl,1.2);else burst(X.p.x+XR(-100,220),-XR(90,230),16,cl,1);sfx("tap")}}
-function qHtml(){return "❓ "+G.q.t+(G.q.ill?ILLR(G.q.ill,56):"")}
+function qHtml(){return "❓ "+HL(G.q.t)+(G.q.ill?ILLR(G.q.ill,56):"")}
 function gpos(g){return X.k==="mz"?{x:X.ox+g.tx*X.ts,y:X.oy+g.ty*X.ts-X.ts*1.2}:{x:g.x,y:g.y-100}}
 
 function xRoom(n){const k=X.k;X.t=0;X.asked=false;X.gt=null;X.pt=[];X.ci=-1;X.wk=null;
@@ -3928,7 +3933,7 @@ function xNav(){const nv=$("#nv");if(!nv)return;let dx=0,dy=0,nm="";
 /* ---------- siklus hidup tema ---------- */
 function xStart(i){
  detach();G.lvl=i;G.on=true;G.drive=false;G.mode="play";G.score=0;G.room=0;G.dirty=false;G.ttl="";G.bag=0;uiPlay();
- G.paused=false;G.dg=false;G.ord=[];G.seen=seenLoad();pickVar();au();cur=charObjs[S.char];clearHold();endEmote();G.fl=false;updFc();apClose();
+ G.paused=false;G.dg=false;G.ord=[];G.seen=seenLoad();window.sesNew&&sesNew();pickVar();au();cur=charObjs[S.char];clearHold();endEmote();G.fl=false;updFc();apClose();
  G.lives=1;G.inv=0;G.cd=0;G.fc=0;G.rec=null;G.aw=null;G.pads=[];G.q=null;
  if(G.W){try{wKill()}catch(e){}}
  if(G.M){G.M=null;const a=$("#mc"),b=$("#mbtn");if(a)a.style.display="none";if(b)b.hidden=true}
@@ -4129,6 +4134,116 @@ const _genQ=genQ;
 genQ=function(g,s,o){let q;for(let k=0;k<14;k++){q=_genQ(g,s,o);if(syncOK(q))return q}return q};
 })();
 
+/* ===== v4: ANTI-ASAL-KLIK · SESI ACAK · SOROTAN KATA KUNCI · BANK SOAL TAMBAHAN SD ===== */
+(function(){
+const strip=s=>String(s==null?"":s).replace(/<[^>]*>/g," ");
+const KWR=/\b(seluruhnya|semuanya|sisanya|sisa|paling|tidak|bukan|setelah|sebelum|masing-masing|setiap|total|selisih|berapa|manakah|altogether|left|not|except|before|after|each|every|more|less|than|because|why|how many|how much|which|wrong|correct|mistake|first|then|finally)\b/gi;
+const NUMR=/Rp\s?\d+(?:[.,]\d+)*|\d+(?:[.,]\d+)*(?:\s?(?:%|(?:cm|km|kg|ml|mm|m|g|l|liter|jam|menit|detik|hari)(?![A-Za-z])))?/g;
+window.HL=function(t){return String(t==null?"":t).split(/(<[^>]+>)/).map((p,i)=>i%2?p:p.replace(NUMR,'<mark class="kw">$&</mark>').replace(KWR,m=>'<b class="kw2">'+m+'</b>')).join("")};
+/* --- jeda baca 5–10 dtk (soal utama; Mario ikut terkunci) --- */
+const secs=q=>{if(!q)return 5;const n=strip(q.t).length+((q.ill&&q.ill.p)?String(q.ill.p).length:0)+(q.o||[]).join(" ").length*.5;return Math.round(Math.min(10,Math.max(5,4+n/30)))};
+const RL={q:null,left:0,tot:1,last:performance.now()};window.__RLK=()=>RL.left>0;
+const chip=document.createElement("div");chip.id="rl";chip.hidden=true;document.body.appendChild(chip);
+const aqE=()=>document.getElementById("aq"),bar=(l,t,s)=>s+' <b>'+Math.ceil(l)+'</b> dtk<i><u style="width:'+Math.round(100*(1-l/t))+'%"></u></i>';
+setInterval(()=>{const now=performance.now(),dt=Math.min(.3,(now-RL.last)/1000);RL.last=now;
+ const a=aqE(),mar=!!(G.M&&window.__M&&__M.ph()==="ask"),act=!!(G.on&&!G.paused&&!G.dg&&G.q&&(mar||(a&&!a.hidden)));
+ if(!act){chip.hidden=true;return}
+ if(G.q!==RL.q){RL.q=G.q;RL.tot=RL.left=secs(G.q)}
+ const on=RL.left>0;
+ if(on){RL.left=Math.max(0,RL.left-dt);chip.hidden=false;chip.innerHTML=bar(RL.left,RL.tot,"📖 Baca soalnya dulu…")}else chip.hidden=true;
+ if(a&&!mar)a.querySelectorAll("button").forEach(b=>{if(b.disabled!==on){b.disabled=on;b.classList.toggle("lock",on)}})},100);
+aqE().addEventListener("click",e=>{if(RL.left>0&&e.target.closest("button")){e.stopPropagation();e.preventDefault()}},true);
+/* --- soal penambah nyawa: tahan baca + salah = TIDAK ganti soal --- */
+const BL={left:0,tot:1,wrong:0};let bt=null;
+const bSecs=()=>BL.wrong?Math.min(10,5+2*(BL.wrong-1)):secs(G.bq);
+showBonus=function(m,warn){const q=G.bq,c=document.getElementById("card");
+ c.innerHTML='<h2>❤️ Soal Penambah Nyawa</h2>'+(warn?'<div class="hayo">⚠️ HAYO BACA DULU SOALNYA!<small>Jangan asal tebak. Baca pelan-pelan, lalu pilih jawaban dengan teliti.</small></div>':(m?'<div class="fs" style="color:#e74c3c">'+m+'</div>':''))+'<div class="fs"><b>'+HL(q.t)+'</b></div>'+(q.ill?ILLR(q.ill,56):'')+'<div class="rlb" id="bbar"></div><div class="grid" style="grid-template-columns:repeat(3,1fr)">'+q.o.map((o,i)=>'<button class="b lock" disabled data-b="'+i+'">'+o+'</button>').join('')+'</div>';
+ c.hidden=false;BL.tot=BL.left=bSecs();clearInterval(bt);
+ const tick=()=>{const bb=document.getElementById("bbar");if(!bb){clearInterval(bt);return}BL.left=Math.max(0,BL.left-.1);
+  if(BL.left>0)bb.innerHTML=bar(BL.left,BL.tot,warn?"⏳ Baca lagi dengan teliti…":"📖 Baca dulu…");
+  else{clearInterval(bt);bb.remove();c.querySelectorAll("[data-b]").forEach(b=>{b.disabled=false;b.classList.remove("lock")})}};
+ tick();bt=setInterval(tick,100)};
+bonusStart=function(){BL.wrong=0;G.bq=genQ(S.jenjang,S.semester,{lv:0,rand:1,avoid:[G.q&&G.q.top]});openDg(G.bq,()=>showBonus(""))};
+bonusPick=function(i){if(BL.left>0||!G.bq)return;
+ if(i===G.bq.ci){clearInterval(bt);sfx("life");flash("#ff4081");toast("❤️ Nyawa baru! Soal yang sama, jawaban diacak ulang.");resumeLife()}
+ else{BL.wrong++;sfx("bad");flash("#e74c3c");reopts(G.bq);showBonus("",true)}};
+/* --- tiap sesi Mulai: pola tipe soal berbeda dari sesi sebelumnya --- */
+window.sesNew=function(){G.sn=0;G.nowTop=[];let a=[];try{a=JSON.parse(localStorage.getItem("bbLastTop")||"[]")}catch(e){}G.lastTop=new Set(a)};
+const _gq=genQ;genQ=function(g,s,o){o=o||{};let q;for(let k=0;k<8;k++){q=_gq(g,s,o);if(o.rand||(G.sn||0)>=6||!G.lastTop||!G.lastTop.has(q.top))break}
+ if(!o.rand){G.sn=(G.sn||0)+1;if(G.nowTop&&G.sn<=8){G.nowTop.push(q.top);try{localStorage.setItem("bbLastTop",JSON.stringify(G.nowTop))}catch(e){}}}return q};
+
+/* ===== BANK TAMBAHAN · MATEMATIKA SD (cerita bertahap · pola/perbandingan · analisis kesalahan · satuan & konteks) ===== */
+const NMS=["Bu Rani","Pak Budi","Dina","Sari","Dimas","Bayu","Tika"],OBS=["kelereng","buku","permen","stiker","apel","jeruk"];
+const rp=n=>"Rp"+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const M=(t,a,w,top)=>{a=String(a);w=[...new Set(w.map(String))].filter(x=>x!==a);for(let i=1;w.length<3&&!isNaN(+a);i++)if(!w.includes(String(+a+i)))w.push(String(+a+i));return mt(t,a,w,top)};
+const ds=a=>[a+1,a-1,a+10,a-10,a+2].filter(v=>v>0&&v!==a);
+const sc=(g,s)=>[0,12,60,300,900,2500,6000][g]*(s===2?1.3:1)|0;
+const STEP=(g,s)=>lv=>{const n=pick(NMS),o=pick(OBS),m=sc(g,s),a=r(m>>1,m),b=r(2,Math.max(3,m>>2)),c=r(1,b),T="Cerita Bertahap";
+ if(lv===0)return M(`${n} punya ${a} ${o}. Lalu ${n} membeli ${b} ${o} lagi. Berapa ${o} ${n} sekarang?`,a+b,ds(a+b),T);
+ if(lv===1)return M(`${n} punya ${a} ${o}. Pagi hari ${n} membeli ${b} ${o} lagi, lalu memberikan ${c} ${o} kepada adiknya. Berapa ${o} ${n} sekarang?`,a+b-c,ds(a+b-c).concat([a+b+c,a-b+c]),T);
+ if(g<3)return M(`${n} punya ${a} ${o}. Pagi hari ${n} memberi ${c} ${o} kepada temannya, siang hari menerima ${b} ${o} dari kakaknya, dan sore hari memberi ${c} ${o} kepada adiknya. Berapa ${o} ${n} sekarang?`,a-c+b-c,ds(a-c+b-c).concat([a+b+c+c]),T);
+ const k=r(2,5),q=r(3,9),y=r(2,6),e=Math.ceil(k*q/y)+r(1,5),x=y*e-k*q;
+ return M(`${n} mengisi ${k} kantong dengan ${q} ${o} di tiap kantong. Kemudian ${n} mendapat ${x} ${o} lagi. Semua ${o} itu dibagi rata ke ${y} kotak. Berapa ${o} di setiap kotak?`,e,[e+1,e-1,k*q,k*q+x,e+x],T)};
+const PAT=(g,s)=>lv=>{const T="Pola Bilangan",k=g<3?1:g<5?2:3,d=r(2,4+k),s0=r(1,5*k),sq=n=>Array.from({length:n},(_,i)=>s0+i*d);
+ if(lv===0)return M(`Perhatikan pola: ${sq(4).join(", ")}, ... Bilangan berikutnya adalah ...`,s0+4*d,[s0+3*d,s0+5*d,s0+4*d+1,s0+4*d-1],T);
+ if(lv===1){const d2=r(1,d+2),q=[s0];for(let i=1;i<5;i++)q.push(q[i-1]+(i%2?d:d2));return M(`Pola bilangan: ${q.join(", ")}, ... Bilangan berikutnya adalah ...`,q[4]+d,[q[4]+d2,q[4]+d+d2,q[4]+1,q[4]+d2+1],T)}
+ if(g>=3&&Math.random()<.5){const f=r(2,3),c=r(0,2);let v=r(1,4);const q=[v];for(let i=0;i<3;i++){v=v*f+c;q.push(v)}const nx=v*f+c;return M(`Pola bilangan: ${q.join(", ")}, ... Bilangan berikutnya adalah ...`,nx,[nx+f,nx-c-1,q[3]*2,q[3]+q[2]],T)}
+ const n=g<3?6:8;return M(`Pola bilangan: ${sq(4).join(", ")}, ... Suku ke-${n} dari pola ini adalah ...`,s0+(n-1)*d,[s0+n*d,s0+(n-2)*d,n*d,s0+(n-1)*d+1],T)};
+const CMP=(g,s)=>lv=>{const T="Perbandingan Banyak",m=sc(g,s),n=shuf(NMS.slice()).slice(0,3),o=pick(OBS),b=r(m>>1,m),x=r(2,Math.max(3,m>>2)),y=r(1,x-1);
+ if(lv===0)return M(`${n[0]} punya ${b+x} ${o}. ${n[1]} punya ${b} ${o}. Berapa selisih ${o} ${n[0]} dan ${n[1]}?`,x,[x+1,x-1,b,b+x],T);
+ if(lv===1)return M(`${n[0]} punya ${x} ${o} lebih banyak daripada ${n[1]}. ${n[1]} punya ${b} ${o}. Berapa ${o} ${n[0]}?`,b+x,[b-x,b+x+1,x,b+x+10],T);
+ return M(`${n[0]} punya ${x} ${o} lebih banyak daripada ${n[1]}. ${n[2]} punya ${y} ${o} lebih sedikit daripada ${n[0]}. ${n[1]} punya ${b} ${o}. Berapa jumlah ${o} ketiga anak itu?`,3*b+2*x-y,[3*b+2*x+y,3*b+x-y,3*b+2*x,2*b+x],T)};
+const ERR=(g,s)=>lv=>{const n=pick(NMS),T="Analisis Kesalahan",h=g<2?20:g<4?99:g<5?999:9999;if(g<2)lv=Math.min(lv,1);
+ if(lv===0){const x=r(5,h>>1),y=r(2,h>>2),e=pick(h>=99?[1,-1,10,-10]:[1,-1]),w=x+y+e;return M(`${n} menghitung ${x} + ${y} dan mendapat ${w}. Hasil yang benar adalah ...`,x+y,[w,x+y+2,x+y-2],T)}
+ if(lv===1){if(g<2){const x=r(5,12),y=r(2,6);return M(`${n} diminta menghitung ${x} + ${y}, tetapi ${n} mengerjakan ${x} − ${y} dan mendapat ${x-y}. Hasil yang benar adalah ...`,x+y,[x-y,x+y+1,x+y-1],T)}
+  const o1=r(5,9),o2=r(10-o1,9),t=g<4?4:40,x=r(1,t)*10+o1,y=r(1,t)*10+o2,w=x+y-10;
+  return M(`${n} menghitung ${x} + ${y} dan mendapat ${w}. ${n} lupa menyimpan angka puluhan hasil menjumlahkan satuan. Hasil yang benar adalah ...`,x+y,[w,x+y+10,x+y+1],T)}
+ const a=r(2,9*(g>3?5:1)),b=r(2,9),c=r(2,g<3?3:9),d=r(1,Math.min(20,(a+b)*c-1)),k=r(0,3),dl=()=>pick([1,-1,10]);let t1=a+b,t2,t3;if(k===1)t1+=dl();t2=t1*c;if(k===2)t2+=dl();t3=t2-d;if(k===3)t3+=dl();
+ return M(`${n} menghitung (${a} + ${b}) × ${c} − ${d} dengan langkah berikut. Langkah 1: ${a} + ${b} = ${t1}. Langkah 2: ${t1} × ${c} = ${t2}. Langkah 3: ${t2} − ${d} = ${t3}. Pernyataan yang benar adalah ...`,k?"Langkah "+k+" salah":"Semua langkah sudah benar",["Langkah 1 salah","Langkah 2 salah","Langkah 3 salah","Semua langkah sudah benar"],T)};
+const UNIT=(g,s)=>lv=>{const n=pick(NMS),T="Satuan dan Konteks";
+ if(g<3){if(lv===0){const p=r(1,5)*100,k=r(2,5);return M(`Harga 1 permen ${rp(p)}. Harga ${k} permen adalah ...`,rp(p*k),[rp(p*k+p),rp(p*k-p),rp(p+k),rp(p*k*10)],T)}
+  if(lv===1){const P=r(5,9)*1000,k=r(2,4),p=r(1,9)*100;return M(`${n} membawa uang ${rp(P)}. ${n} membeli ${k} buah kue seharga ${rp(p)} per buah. Uang kembalian ${n} adalah ...`,rp(P-k*p),[rp(P+k*p),rp(P-p),rp(k*p),rp(P-k*p+100)],T)}
+  const P=r(9,10)*1000,k1=r(1,3),p1=r(10,20)*100,k2=r(2,4),p2=r(2,5)*100,sa=P-k1*p1-k2*p2;
+  return M(`${n} punya uang ${rp(P)}. ${n} membeli ${k1} buku seharga ${rp(p1)} per buku dan ${k2} pensil seharga ${rp(p2)} per pensil. Sisa uang ${n} adalah ...`,rp(sa),[rp(sa+p2),rp(sa-p1),rp(k1*p1+k2*p2),rp(P-p1-p2)],T)}
+ const U=pick([["kg","g",1000],["m","cm",100],["liter","ml",1000],["km","m",1000]]),a=r(2,9),f=U[2];
+ if(lv===0)return M(`${a} ${U[0]} sama dengan ... ${U[1]}.`,a*f,[a*f*10,a*f/10,a*10,a*f+a],T);
+ if(lv===1){const b=r(1,9)*f/10;return M(`Sebuah wadah berisi ${a} ${U[0]}. Kemudian ditambah ${b} ${U[1]}. Isi seluruhnya ada ... ${U[1]}.`,a*f+b,[a+b,a*f-b,(a+b)*10,a*f+b*10],T)}
+ const d=r(2,5),x=r(1,Math.floor(a*f/(2*d)/5))*5,sa=a*f-x*d;
+ return M(`${n} punya ${a} ${U[0]}. Setiap hari ${n} memakai ${x} ${U[1]} selama ${d} hari. Sisa seluruhnya ada ... ${U[1]}.`,sa,[a*f-x,a*f+x*d,a-x*d,sa+x],T)};
+/* ===== BANK TAMBAHAN · BAHASA INGGRIS SD (cerita bertahap · perbandingan/pola · analisis kesalahan · dialog/konteks) ===== */
+const PE=[["Mrs. Rani","she"],["Mr. Budi","he"],["Dina","she"],["Sari","she"],["Dimas","he"],["Bayu","he"]],cp=s=>s[0].toUpperCase()+s.slice(1);
+const ACT=["takes a bath","eats breakfast","brushes teeth","goes to school","does homework","reads a book","plays football","helps Mother"];
+const ESEQ=g=>lv=>{const[n,s]=pick(PE),S=cp(s),A=shuf(ACT.slice()).slice(0,4),T="Sequence of Events",tx=`${n} first ${A[0]}. Then ${s} ${A[1]}. After that, ${s} ${A[2]}. Finally, ${s} ${A[3]}.`,f=a=>S+" "+a;
+ if(g<2)lv=Math.min(lv,1);
+ if(lv===0)return ing(`${tx} What does ${n} do first?`,f(A[0]),[f(A[1]),f(A[2]),f(A[3])],T);
+ if(lv===1)return ing(`${tx} What does ${n} do after ${s} ${A[1]}?`,f(A[2]),[f(A[0]),f(A[3]),f(A[1])],T);
+ return ing(`${tx} Which sentence is true?`,`${S} ${A[2]} before ${s} ${A[3]}.`,[`${S} ${A[3]} before ${s} ${A[0]}.`,`${S} ${A[2]} before ${s} ${A[0]}.`,`${S} ${A[1]} after ${s} ${A[2]}.`],"Sequence Reasoning")};
+const ECMP=g=>lv=>{if(Math.random()<.5){const nn=shuf(["Dina","Sari","Tika","Dimas","Bayu"]).slice(0,3),H=shuf([130,135,140,145,150]).slice(0,3).sort((a,b)=>a-b),p=nn.map((x,i)=>({n:x,h:H[i]})),tx=shuf(p.slice()).map(x=>`${x.n} is ${x.h} cm tall.`).join(" "),w=p.map(x=>x.n),T="Comparison: Heights";
+  if(lv===0)return ing(`${tx} Who is the tallest?`,w[2],[w[0],w[1]],T);
+  if(lv===1)return ing(`${tx} Who is shorter than ${w[1]}?`,w[0],[w[1],w[2]],T);
+  return ing(`${tx} Who is taller than ${w[0]} but shorter than ${w[2]}?`,w[1],[w[0],w[2]],T)}
+ const T="Patterns";
+ if(lv===0){const d=pick([2,5,10]);return ing(`Look at the pattern: ${en(d)}, ${en(2*d)}, ${en(3*d)}, ___ . What comes next?`,en(4*d),[en(4*d+1),en(4*d-1),en(5*d)],T)}
+ if(lv===1){const i=r(0,6),st=pick([2,3]),q=j=>DAYS[(i+j*st)%7];return ing(`Look at the pattern: ${q(0)}, ${q(1)}, ${q(2)}, ___ . What comes next?`,q(3),DAYS.filter(d=>d!==q(3)&&d!==q(2)),T)}
+ const v=r(1,4);return ing(`Look at the pattern: ${v}, ${v*2}, ${v*4}, ${v*8}, ___ . What comes next?`,String(v*16),[String(v*10),String(v*8+v),String(v*16+2)],"Patterns (Reasoning)")};
+const SUBJ=[["I","am",["is","are"],"a student"],["She","is",["am","are"],"my teacher"],["They","are",["is","am"],"at school"],["He","has",["have","haves"],"a red bag"],["We","are",["is","am"],"good friends"]];
+const FIX=[["Rina don't like milk.","Rina doesn't like milk.",["Rina not like milk.","Rina isn't like milk."]],["Mr. Budi go to work by bus.","Mr. Budi goes to work by bus.",["Mr. Budi going to work by bus.","Mr. Budi gos to work by bus."]],["There is three cats in the garden.","There are three cats in the garden.",["There am three cats in the garden.","There be three cats in the garden."]],["Sari have a new bag.","Sari has a new bag.",["Sari haves a new bag.","Sari having a new bag."]],["They is playing football.","They are playing football.",["They am playing football.","They be playing football."]],["Dimas play football yesterday.","Dimas played football yesterday.",["Dimas plays football yesterday.","Dimas playing football yesterday."]]];
+const TXT=[[["Dimas has a bike.","It is blue.","He rides it every Sunday."],["Dimas have a bike.","It are blue.","He ride it every Sunday."]],[["Sari has two cats.","They are white.","She feeds them every morning."],["Sari have two cats.","They is white.","She feed them every morning."]],[["Mrs. Rani is a teacher.","She teaches English.","Her students like her class."],["Mrs. Rani are a teacher.","She teach English.","Her students likes her class."]],[["Bayu and Dino are friends.","They play football after school.","Bayu is the goalkeeper."],["Bayu and Dino is friends.","They plays football after school.","Bayu are the goalkeeper."]]];
+const EERR=g=>lv=>{if(g<2)lv=Math.min(lv,1);
+ if(lv===0){const x=pick(SUBJ),f=v=>`${x[0]} ${v} ${x[3]}.`;return ing("Which sentence is correct?",f(x[1]),x[2].map(f),"Grammar: Correct Sentence")}
+ if(lv===1){const x=pick(g<3?FIX.slice(0,3):FIX);return ing(`Find the mistake: "${x[0]}" Which sentence is correct?`,x[1],x[2],"Error Analysis")}
+ const x=pick(TXT),k=r(0,2),sn=x[0].map((v,i)=>i===k?x[1][i]:v);
+ return ing(`Read the text. (A) ${sn[0]} (B) ${sn[1]} (C) ${sn[2]} Which sentence has a grammar mistake?`,"Sentence "+"ABC"[k],["Sentence A","Sentence B","Sentence C"],"Error Analysis (Text)")};
+const R0=[["Can I help you?","Mrs. Rani","Dimas","Yes, I want two notebooks, please.",["No, I am a teacher.","It is Monday."]],["What time is it?","Bayu","Dina","It is half past seven.",["It is blue.","I am seven."]],["Here is your pencil.","Sari","Dimas","Thank you.",["You are welcome.","Sorry."]],["How are you?","Dina","Tika","I am fine, thank you.",["My name is Tika.","It is a book."]]];
+const D1=[[`Dina: "Excuse me, where is the library?" Bayu: "It is next to the canteen." Dina: "Thank you!"`,"What does Dina want to know?","Where the library is",["What time it is","Who the teacher is"]],[`Tika: "How much is this red bag?" Mr. Budi: "It is fifty thousand rupiah." Tika: "OK, I will take it."`,"What does Tika want to do?","Buy the bag",["Sell the bag","Borrow the bag"]],[`Sari: "Can I borrow your ruler, Dimas?" Dimas: "Sure, here you are." Sari: "Thanks!"`,"What does Dimas do?","He lends his ruler to Sari",["He buys a ruler","He loses his ruler"]]];
+const D2=[[`Dimas: "Oh no! I forgot my lunch box." Sari: "Don't worry. You can share my lunch." Dimas: "Thank you, Sari!"`,"Why does Sari share her lunch?","Because Dimas forgot his lunch box",["Because Dimas is her teacher","Because she is not hungry"]],[`Bayu: "Why are you wearing a raincoat, Dina?" Dina: "Because the sky is dark and I do not want to get wet."`,"What is the weather probably like?","It will rain soon",["It is very hot","It is windy and sunny"]],[`Mrs. Rani: "Open your books to page ten." Tika: "Excuse me, Mrs. Rani. I do not have my book." Mrs. Rani: "You can read with Sari."`,"Where are they probably?","In a classroom",["In a market","In a hospital"]],[`Mr. Budi: "Dino, you look pale. Do you feel sick?" Dino: "Yes, my head hurts." Mr. Budi: "Please go to the school clinic."`,"What does Mr. Budi advise Dino to do?","Go to the school clinic",["Play football","Go home and cook"]]];
+const EDLG=g=>lv=>{if(g<2)lv=Math.min(lv,1);
+ if(lv===0){const x=pick(R0);return ing(`${x[1]}: "${x[0]}" ${x[2]}: "___" What does ${x[2]} say?`,x[3],x[4],"Dialog: Responses")}
+ const x=pick(lv===1?D1:D2);return ing(`${x[0]} ${x[1]}`,x[2],x[3],lv===1?"Dialog: Understanding":"Dialog: Inference")};
+[1,2,3,4,5,6].forEach(g=>[1,2].forEach(s=>{const k="k"+g;MT[k]=MT[k]||{};EN_[k]=EN_[k]||{};
+ (MT[k][s]=MT[k][s]||[]).push(STEP(g,s),PAT(g,s),CMP(g,s),ERR(g,s),UNIT(g,s));
+ (EN_[k][s]=EN_[k][s]||[]).push(ESEQ(g),ECMP(g),EERR(g),EDLG(g))}));
+})();
 </script>
 </body>
 </html>
